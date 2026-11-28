@@ -1153,6 +1153,12 @@
   .story-item.locked{opacity:.55}
   .story-item h4{margin:0 0 4px; font-size:15.5px; color:var(--gold2)}
   .story-item.locked h4{color:var(--muted)}
+  .diary-progress{height:12px; background:#0d1330; border:1px solid var(--line); border-radius:99px; overflow:hidden; margin:10px 0 6px}
+  .diary-progress>div{height:100%; width:0; background:linear-gradient(90deg,var(--teal),var(--gold)); transition:width .6s ease}
+  #diaryList .story-item{margin-top:10px}
+  .diary-tag{display:inline-block; font-size:12px; font-weight:700; color:var(--teal); border:1px solid var(--teal); border-radius:99px; padding:1px 9px; margin:0 0 5px}
+  .diary-newtag{color:#141b3d; background:var(--gold); border-radius:99px; padding:1px 9px; font-size:12px; margin-left:6px; white-space:nowrap}
+  .story-item.newpage{border-color:var(--gold); box-shadow:0 0 0 1px var(--gold), 0 10px 24px rgba(0,0,0,.35)}
   /* --- Thẻ bài nhân vật --- */
   .cards-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:12px; margin-top:12px}
   .hist-card{border-radius:16px; padding:14px 12px; text-align:center; border:1.5px solid var(--gold); background:linear-gradient(180deg,#2a2140,#1a1430); box-shadow:0 8px 20px rgba(0,0,0,.35)}
@@ -1309,6 +1315,7 @@
       <button class="hub-btn gold" id="challengeBtn" type="button" title="Thử thách Vòng Xoáy Thời Gian: trọn 10 câu tổng hợp LSĐL 6–9 trong một màn, 25 giây/câu, tranh sao và lập kỷ lục">Thử thách 10 câu</button>
       <button class="hub-btn gold" id="levelsBtn" type="button" title="5 cấp Nhà Du Hành · 4 khối lớp 6–9 · 3 mức độ khó">Cấp độ &amp; Phân khối</button>
       <button class="hub-btn gold" id="guideBtn" type="button" title="5 bước thực hành: di chuyển · trả lời · cánh bướm · sao &amp; di sản · thư viện">Hướng dẫn chơi</button>
+      <button class="hub-btn" id="diaryBtn" type="button" title="Cuốn nhật ký nối liền với game: cứ trả lời đúng 5 câu trong thời kỳ, thế giới mở hoặc trận Boss là nhật ký viết thêm 1 trang chuyện thật trong lịch sử — sưu tầm đủ 20 trang thành cuốn sách của riêng bạn">📖 Nhật ký lịch sử</button>
     </div>
 <div class="pet-card" id="petCard"></div>
     <div class="pet-card daily-card" id="dailyCard" style="display:none"></div>
@@ -2001,6 +2008,20 @@
     <div class="dialog-nav">
       <button class="btn ghost" id="badgesHomeBtn" type="button">Về màn hình chính</button>
       <button class="btn ghost" id="badgesHubBtn" type="button">Vào sảnh thế giới mở — chinh phục tiếp</button>
+    </div>
+  </section>
+
+  <!-- ============ NHẬT KÝ LỊCH SỬ (NỐI LIỀN VỚI GAME) ============ -->
+  <section class="screen" id="screen-diary">
+    <h2 class="map-title">📖 Nhật ký lịch sử</h2>
+    <p class="map-sub">Đây là cuốn nhật ký <b style="color:var(--ink)">nối liền với chính chuyến đi của bạn</b>: cứ <b style="color:var(--ink)">trả lời đúng 5 câu</b> — trong các thời kỳ, các thế giới mở hay trận Boss cuối khối — là Nhà Du Hành và Tí Nị lại viết thêm <b style="color:var(--ink)">1 trang nhật ký</b> kể một câu chuyện thật trong lịch sử nước nhà và thế giới. Cứ thế, trang sau nối tiếp trang trước thành <b style="color:var(--ink)">một cuốn sách liền mạch của riêng bạn</b>: mở đủ <b style="color:var(--ink)">20 trang</b> là hoàn thành cuốn nhật ký. Nhật ký được lưu chung với tiến độ game trên máy này.</p>
+    <p class="shop-bal" id="diaryCount"></p>
+    <div class="diary-progress"><div id="diaryBar"></div></div>
+    <p style="color:var(--muted); line-height:1.6; margin:4px 0" id="diaryNext"></p>
+    <div id="diaryList"></div>
+    <div class="dialog-nav">
+      <button class="btn ghost" id="diaryHomeBtn" type="button">Về màn hình chính</button>
+      <button class="btn ghost" id="diaryHubBtn" type="button">Vào sảnh thế giới mở — trả lời đúng để viết tiếp nhật ký</button>
     </div>
   </section>
 </div>
@@ -4358,7 +4379,7 @@ function setLibraryGrade(g){
 function backHome(){
   sndClick();
   if($("hud").style.display==="flex") renderMap();
-  else { show("screen-start"); if(typeof renderHomeLB==="function") renderHomeLB(); if(typeof renderPetCard==="function") renderPetCard(); if(typeof renderDailyCard==="function") renderDailyCard(); }
+  else { show("screen-start"); if(typeof renderHomeLB==="function") renderHomeLB(); if(typeof renderPetCard==="function") renderPetCard(); if(typeof renderDailyCard==="function") renderDailyCard(); if(typeof refreshDiaryBtn==="function") refreshDiaryBtn(); }
 }
 $("levelsBtn").addEventListener("click", function(){ sndClick(); openLevels(); });
 $("mapLevelsBtn").addEventListener("click", function(){ sndClick(); openLevels(); });
@@ -10807,6 +10828,7 @@ function enterGame(){
   if(typeof renderHomeLB==="function") renderHomeLB();
   if(typeof renderPetCard==="function") renderPetCard();
   if(typeof renderDailyCard==="function") renderDailyCard();
+  if(typeof refreshDiaryBtn==="function") refreshDiaryBtn();
   refreshPlayerUI();
 }
 function doAuth(){
@@ -10887,6 +10909,7 @@ function initAuthGate(){
     if(typeof renderHomeLB==="function") renderHomeLB();
     if(typeof renderPetCard==="function") renderPetCard();
     if(typeof renderDailyCard==="function") renderDailyCard();
+    if(typeof refreshDiaryBtn==="function") refreshDiaryBtn();
     refreshPlayerUI();
   } else {
     show("screen-login");
@@ -10902,7 +10925,7 @@ function freshEX(){
     costumes:{}, costume:"", spent:0,
     daily:{date:"", correct:0, levels:0, npcs:0, npcIds:[], claimed:{}, allBonus:false},
     login:{last:"", streak:0, claimed:"", gift:""},
-    badges:{} };
+    badges:{}, diary:{correct:0, seen:0} };
 }
 var EX = freshEX();
 function cleanEX(obj){
@@ -10942,6 +10965,10 @@ function cleanEX(obj){
   }
   if(obj.badges && typeof obj.badges==="object"){
     ["khoi6","khoi7","khoi8","khoi9","perfect10","shards5","boss1","cards12"].forEach(function(id){ if(obj.badges[id]) out.badges[id]=true; });
+  }
+  if(obj.diary && typeof obj.diary==="object"){
+    var dcor=parseInt(obj.diary.correct,10); out.diary.correct=(dcor>=0 && dcor<=1000000)?dcor:0;
+    var dsn=parseInt(obj.diary.seen,10); out.diary.seen=(dsn>=0 && dsn<=20)?dsn:0;
   }
   return out;
 }
@@ -11396,6 +11423,7 @@ function dailyProgress(kind, npcKey){
   var d=dailyState(), changed=false, justDone=null;
   if(kind==="correct"){
     d.correct++; changed=true;
+    if(typeof diaryNoteCorrect==="function") diaryNoteCorrect();
     if(d.correct===5) justDone="correct";
   } else if(kind==="levels"){
     if(d.levels<1){ d.levels=1; changed=true; justDone="levels"; }
@@ -11604,6 +11632,92 @@ function renderBadges(){
   $("badgesGrid").innerHTML=html;
 }
 
+/* ---------- NHẬT KÝ LỊCH SỬ: NỐI LIỀN VỚI GAME ---------- */
+/* Cuốn nhật ký viết tiếp theo chính chuyến đi của người chơi: cứ trả lời
+   đúng 5 câu (thời kỳ · thế giới mở · trận Boss — cùng điểm đếm với nhiệm
+   vụ hằng ngày, qua dailyProgress("correct")) là nhật ký mở thêm 1 trang
+   chuyện thật. Đủ 20 trang = trọn cuốn sách. Trạng thái nằm trong
+   EX.diary {correct, seen} và lưu chung bản lưu trên máy. */
+var DIARY_PER_PAGE=5;
+var DIARY_ENTRIES=[
+  {title:"Buổi đầu dựng nước — Văn Lang và các vua Hùng", tag:"Lịch sử Việt Nam · Thời kỳ dựng nước", text:"Theo truyền thuyết và sử sách, nhà nước đầu tiên của người Việt là Văn Lang, do các vua Hùng dựng nên cách đây khoảng 2.500–3.000 năm, đóng đô ở Phong Châu (Phú Thọ ngày nay). Cư dân Văn Lang trồng lúa nước, đúc đồng, làm gốm và tổ chức thành các bộ lạc — nền tảng đầu tiên của dân tộc Việt Nam. Ngày Giỗ Tổ Hùng Vương (mùng 10 tháng 3 âm lịch) là dịp cả nước tưởng nhớ công ơn dựng nước."},
+  {title:"Cổ Loa và chiếc nỏ thần của An Dương Vương", tag:"Lịch sử Việt Nam · Thế kỉ III TCN", text:"Sau khi đánh bại vua Hùng, An Dương Vương lập nước Âu Lạc và xây thành Cổ Loa (Đông Anh, Hà Nội) với ba vòng thành xoáy ốc độc đáo, nay vẫn còn dấu tích. Truyền thuyết kể ông có nỏ thần bắn một phát trăm mũi tên nhờ vuốt rùa vàng. Nhưng vì mất cảnh giác trước mưu kế của Triệu Đà qua cuộc hôn nhân Mỵ Châu — Trọng Thủy, nước Âu Lạc rơi vào tay giặc — bài học muôn đời về việc giữ nước phải luôn cảnh giác."},
+  {title:"Bà Triệu — cưỡi cơn gió mạnh, đạp đường sóng dữ (năm 248)", tag:"Lịch sử Việt Nam · Thế kỉ III", text:"Năm 248, Triệu Thị Trinh — tức Bà Triệu — mới 19 tuổi đã cùng anh trai Triệu Quốc Đạt dựng cờ khởi nghĩa ở Cửu Chân (Thanh Hóa) chống ách đô hộ của Đông Ngô. Bà nổi tiếng với câu nói khát vọng tự do: muốn cưỡi cơn gió mạnh, đạp đường sóng dữ, chém cá kình ở biển Đông, chứ không chịu cúi đầu làm tì thiếp cho người ta. Cuộc khởi nghĩa bị đàn áp sau nửa năm, nhưng khí phách của Bà Triệu còn sáng mãi."},
+  {title:"Lý Bí và nước Vạn Xuân (năm 544)", tag:"Lịch sử Việt Nam · Thế kỉ VI", text:"Năm 542, Lý Bí lãnh đạo nhân dân Giao Châu nổi dậy đánh bại nhà Lương. Năm 544, ông xưng đế (Lý Nam Đế), đặt tên nước là Vạn Xuân — mong đất nước trường tồn như mùa xuân mãi mãi — và dựng chùa Khai Quốc ở Hà Nội, tiền thân của chùa Trấn Quốc ngày nay. Vạn Xuân là một trong những nhà nước độc lập đầu tiên sau thời Bắc thuộc, khẳng định ý chí tự chủ của người Việt."},
+  {title:"Khúc Thừa Dụ giành lại quyền tự chủ (năm 905)", tag:"Lịch sử Việt Nam · Thế kỉ X", text:"Cuối thời Đường, triều đình Trung Quốc suy yếu. Năm 905, Khúc Thừa Dụ — một hào trưởng ở Hồng Châu (Hải Dương) — nhân cơ hội đem quân vào chiếm thành Tống Bình (Hà Nội), tự xưng Tiết độ sứ, cai quản đất nước một cách hòa bình, không đổ máu. Sự kiện này mở đầu thời kỳ tự chủ: người Việt bắt đầu tự cai trị đất nước sau gần một nghìn năm Bắc thuộc, đặt nền móng cho nền độc lập hoàn toàn năm 938."},
+  {title:"Hoa Lư — kinh đô giữa núi đá và đồng tiền đầu tiên (năm 968)", tag:"Lịch sử Việt Nam · Thế kỉ X", text:"Sau khi dẹp yên 12 sứ quân, Đinh Bộ Lĩnh lên ngôi hoàng đế năm 968, đặt quốc hiệu Đại Cồ Việt và đóng đô ở Hoa Lư (Ninh Bình) — vùng núi đá vôi hiểm trở, dễ thủ khó công. Triều Đinh còn cho đúc đồng tiền “Thái Bình hưng bảo” — đồng tiền đầu tiên của nước ta, khẳng định chủ quyền kinh tế của một quốc gia độc lập vừa ra đời."},
+  {title:"Lê Hoàn — vị vua vừa đánh giặc vừa xuống ruộng cày (năm 981)", tag:"Lịch sử Việt Nam · Thế kỉ X", text:"Năm 981, nhà Tống đem quân xâm lược Đại Cồ Việt. Thập đạo tướng quân Lê Hoàn được suy tôn lên ngôi, chỉ huy quân dân đánh tan quân Tống ở Chi Lăng và trên sông Bạch Đằng. Ông cũng là vị vua đầu tiên tổ chức lễ cày tịch điền — tự mình xuống ruộng cày để khuyến khích nông nghiệp, mở ra truyền thống đẹp được các triều đại sau noi theo."},
+  {title:"Chiếu dời đô — vì sao Thăng Long được chọn? (năm 1010)", tag:"Lịch sử Việt Nam · Thế kỉ XI", text:"Năm 1010, Lý Công Uẩn ban Chiếu dời đô, dời kinh đô từ Hoa Lư về thành Đại La. Trong chiếu, ông viết Đại La nằm ở “trung tâm của trời đất”, đất rộng bằng phẳng, dân cư không khổ vì ngập lụt, muôn vật phong phú tốt tươi — đúng là nơi “thắng địa” để dựng kinh đô muôn đời. Tương truyền khi thuyền vua tới nơi, có rồng vàng bay lên, nên ông đặt tên mới là Thăng Long — kinh đô nghìn năm văn hiến của nước ta."},
+  {title:"Quốc Tử Giám — trường đại học đầu tiên của nước ta (năm 1076)", tag:"Lịch sử Việt Nam · Thế kỉ XI", text:"Nhà Lý rất coi trọng việc học: năm 1070 dựng Văn Miếu thờ Khổng Tử, năm 1075 mở khoa thi đầu tiên chọn người tài, và năm 1076 lập Quốc Tử Giám — trường đại học đầu tiên của Việt Nam, ban đầu dành cho con vua và quan lại, sau mở rộng cho học trò giỏi cả nước. 82 tấm bia tiến sĩ ở Văn Miếu — Quốc Tử Giám ngày nay đã được UNESCO công nhận là Di sản tư liệu thế giới."},
+  {title:"Sông Bạch Đằng dậy sóng lần nữa (năm 1288)", tag:"Lịch sử Việt Nam · Thế kỉ XIII", text:"Năm 1288, trong lần xâm lược thứ ba của quân Nguyên – Mông, Trần Hưng Đạo cho quân đóng cọc gỗ bịt sắt nhọn dưới cửa sông Bạch Đằng như cách Ngô Quyền từng làm 350 năm trước. Khi thủy triều lên, quân ta dụ thuyền giặc vào bãi cọc; triều rút xuống, thuyền giặc mắc cạn và bị tiêu diệt, tướng giặc Ô Mã Nhi bị bắt sống. Chiến thắng Bạch Đằng 1288 kết thúc thắng lợi cuộc kháng chiến chống Nguyên – Mông của quân dân nhà Trần."},
+  {title:"Bình Ngô đại cáo — áng văn bất hủ (năm 1428)", tag:"Lịch sử Việt Nam · Thế kỉ XV", text:"Sau 10 năm khởi nghĩa Lam Sơn đánh đuổi quân Minh, Nguyễn Trãi thay Lê Lợi viết Bình Ngô đại cáo để tuyên cáo thắng lợi với toàn dân. Bài cáo mở đầu bằng tư tưởng nhân nghĩa sâu sắc: “Việc nhân nghĩa cốt ở yên dân” và khẳng định nước ta có nền văn hiến riêng, cương vực riêng từ lâu đời. Bình Ngô đại cáo được coi như bản tuyên ngôn độc lập thứ hai và là áng “thiên cổ hùng văn” của văn học Việt Nam."},
+  {title:"Lê Thánh Tông và bộ luật Hồng Đức (thế kỉ XV)", tag:"Lịch sử Việt Nam · Thế kỉ XV", text:"Lê Thánh Tông là vị vua tại vị lâu nhất thời Lê sơ (1460–1497) và đưa Đại Việt vào thời kỳ thịnh trị: mở mang bờ cõi về phía nam, vẽ bản đồ Hồng Đức của cả nước, lập Hội Tao Đàn thơ văn. Đặc biệt, bộ Quốc triều hình luật (luật Hồng Đức) ban hành dưới triều ông có nhiều điều tiến bộ hiếm có thời phong kiến, như bảo vệ quyền lợi của phụ nữ trong việc thừa kế tài sản và hôn nhân."},
+  {title:"Quang Trung — ăn Tết sớm để ra trận (năm 1789)", tag:"Lịch sử Việt Nam · Thế kỉ XVIII", text:"Cuối năm 1788, 29 vạn quân Thanh tràn vào Thăng Long. Nguyễn Huệ lên ngôi hoàng đế Quang Trung, cho quân ăn Tết sớm ngay trong đêm giao thừa rồi hành quân thần tốc ra Bắc. Chỉ trong 5 ngày (từ 30 Tết đến mùng 5 Tết Kỷ Dậu 1789), quân Tây Sơn đánh tan quân Thanh ở Ngọc Hồi — Đống Đa, giải phóng Thăng Long. Chiến thắng mùa xuân năm ấy trở thành biểu tượng của tốc độ, trí tuệ và lòng yêu nước."},
+  {title:"Quốc hiệu “Việt Nam” ra đời (năm 1804)", tag:"Lịch sử Việt Nam · Thế kỉ XIX", text:"Năm 1802, Nguyễn Ánh đánh bại Tây Sơn, lập triều Nguyễn. Ông xin nhà Thanh đặt quốc hiệu là “Nam Việt”, nhưng vua Thanh e ngại trùng với nước Nam Việt thời xưa nên đổi ngược lại thành “Việt Nam” và chính thức công nhận năm 1804. Cái tên Việt Nam bắt đầu từ đó — dù đến năm 1838 vua Minh Mệnh đổi quốc hiệu thành Đại Nam, thì sau này đất nước ta vẫn trở lại với tên gọi Việt Nam thân thuộc."},
+  {title:"Tiếng súng đầu tiên chống Pháp ở Đà Nẵng (năm 1858)", tag:"Lịch sử Việt Nam · Thế kỉ XIX", text:"Ngày 1/9/1858, liên quân Pháp — Tây Ban Nha nổ súng tấn công Đà Nẵng, mở đầu cuộc xâm lược Việt Nam của thực dân Pháp. Quân dân ta dưới sự chỉ huy của Nguyễn Tri Phương kiên cường chống giữ nhiều tháng. Sau này, khi Pháp đánh vào Gia Định, phong trào kháng chiến lan rộng với những tấm gương như Trương Định — vị tướng thà chống lệnh triều đình bãi binh chứ không chịu đầu hàng giặc."},
+  {title:"Bến Nhà Rồng — người thanh niên ra đi tìm đường cứu nước (năm 1911)", tag:"Lịch sử Việt Nam · Thế kỉ XX", text:"Ngày 5/6/1911, người thanh niên 21 tuổi Nguyễn Tất Thành rời bến Nhà Rồng (Sài Gòn) trên con tàu buôn của Pháp, nhận làm phụ bếp để ra nước ngoài. Suốt 30 năm bôn ba qua nhiều châu lục, vừa lao động vừa học hỏi, ông tìm ra con đường cứu nước đúng đắn cho dân tộc. Người thanh niên ấy chính là Nguyễn Ái Quốc — Chủ tịch Hồ Chí Minh sau này. Bến Nhà Rồng nay là Bảo tàng Hồ Chí Minh tại TP. Hồ Chí Minh."},
+  {title:"Mùa thu lịch sử — Tuyên ngôn Độc lập (năm 1945)", tag:"Lịch sử Việt Nam · Thế kỉ XX", text:"Tháng 8/1945, nhân dân cả nước vùng lên Tổng khởi nghĩa, giành chính quyền trong Cách mạng tháng Tám. Ngày 2/9/1945, tại Quảng trường Ba Đình (Hà Nội), Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa. Bản tuyên ngôn mở đầu bằng những chân lý bất hủ về quyền sống, quyền tự do và quyền mưu cầu hạnh phúc của con người."},
+  {title:"Đại thắng mùa Xuân (năm 1975)", tag:"Lịch sử Việt Nam · Thế kỉ XX", text:"Mùa xuân 1975, cuộc Tổng tiến công và nổi dậy diễn ra thần tốc: chiến thắng Tây Nguyên mở màn (tháng 3), rồi Huế — Đà Nẵng được giải phóng, và cuối cùng là Chiến dịch Hồ Chí Minh lịch sử. Trưa 30/4/1975, xe tăng quân giải phóng tiến vào Dinh Độc Lập, Sài Gòn được giải phóng, đất nước hoàn toàn thống nhất sau hơn một thế kỷ chia cắt và chiến tranh. Non sông thu về một mối, Bắc — Nam sum họp một nhà."},
+  {title:"Sông Mê Kông — dòng sông chín rồng", tag:"Địa lí Việt Nam · Sông ngòi", text:"Sông Mê Kông là một trong những con sông lớn nhất thế giới: dài khoảng 4.500 km, chảy qua 6 nước là Trung Quốc, Mi-an-ma, Lào, Thái Lan, Cam-pu-chia và Việt Nam. Vào nước ta, sông chia thành hai nhánh chính là sông Tiền và sông Hậu, rồi đổ ra biển bằng nhiều cửa — xưa gọi là Cửu Long (chín rồng). Lượng phù sa khổng lồ của Mê Kông đã bồi đắp nên đồng bằng sông Cửu Long, vựa lúa lớn nhất của Việt Nam."},
+  {title:"Năm 1492 — chuyến hải trình làm thay đổi bản đồ thế giới", tag:"Lịch sử thế giới · Thời kỳ Phát kiến địa lí", text:"Năm 1492, nhà hàng hải Cô-lôm-bô (Christopher Columbus) dẫn đoàn thuyền của Tây Ban Nha vượt Đại Tây Dương để tìm đường sang Ấn Độ. Sau hơn hai tháng lênh đênh, đoàn thuyền đặt chân lên một vùng đất hoàn toàn mới với người châu Âu: châu Mỹ. Chuyến đi mở đầu thời kỳ Phát kiến địa lí — các châu lục được nối liền, nhưng cũng mở ra giai đoạn thực dân hóa đầy đau thương cho các dân tộc bản địa."}
+];
+function diaryUnlockedCount(){
+  var c=(EX.diary && EX.diary.correct) || 0;
+  var n=Math.floor(c/DIARY_PER_PAGE);
+  return n>DIARY_ENTRIES.length ? DIARY_ENTRIES.length : n;
+}
+function diaryNoteCorrect(){
+  if(!EX.diary) EX.diary={correct:0, seen:0};
+  var before=diaryUnlockedCount();
+  EX.diary.correct++;
+  var after=diaryUnlockedCount();
+  if(after>before){
+    var entry=DIARY_ENTRIES[after-1];
+    setTimeout(function(){
+      toast("📖 Nhật ký lịch sử vừa viết thêm trang "+after+": “"+entry.title+"” — về màn hình chính, mở “Nhật ký lịch sử” để đọc nhé!", 3800);
+      sndGood();
+    }, 700);
+  }
+}
+function refreshDiaryBtn(){
+  var b=$("diaryBtn"); if(!b) return;
+  var u=diaryUnlockedCount(), seen=(EX.diary && EX.diary.seen) || 0;
+  b.innerHTML="📖 Nhật ký lịch sử ("+u+"/"+DIARY_ENTRIES.length+" trang)"+(seen<u ? " — có trang mới!" : "");
+}
+function openDiary(){
+  show("screen-diary");
+  renderDiary();
+  var u=diaryUnlockedCount();
+  if(EX.diary && EX.diary.seen<u){ EX.diary.seen=u; saveProgress(); }
+  refreshDiaryBtn();
+}
+function renderDiary(){
+  var u=diaryUnlockedCount(), total=DIARY_ENTRIES.length;
+  var c=(EX.diary && EX.diary.correct) || 0;
+  var dc=$("diaryCount");
+  if(dc) dc.innerHTML="Đã viết <b>"+u+"/"+total+" trang</b> · Tổng số câu bạn đã trả lời đúng trong các thời kỳ, thế giới mở và trận Boss: <b>"+c+" câu</b>";
+  var bar=$("diaryBar"); if(bar) bar.style.width=(total ? (u/total*100) : 0)+"%";
+  var rem=c%DIARY_PER_PAGE, need=(rem===0 ? DIARY_PER_PAGE : DIARY_PER_PAGE-rem);
+  var nx=$("diaryNext");
+  if(nx){
+    if(u>=total) nx.innerHTML="🎉 Bạn đã viết trọn cuốn <b style=\"color:var(--ink)\">Nhật ký lịch sử</b> — 20 trang chuyện thật đã thành cuốn sách liền mạch của riêng bạn. Tiếp tục chơi để ôn lại bất cứ lúc nào nhé!";
+    else nx.innerHTML="Trang tiếp theo — trang "+(u+1)+" — sẽ được viết khi bạn trả lời đúng thêm <b style=\"color:var(--ink)\">"+need+" câu</b> nữa. Cứ đúng "+DIARY_PER_PAGE+" câu là thêm 1 trang!";
+  }
+  var seen=(EX.diary && EX.diary.seen) || 0;
+  var html="";
+  DIARY_ENTRIES.forEach(function(en, i){
+    if(i<u){
+      var isNew=(i===u-1 && seen<u);
+      html+='<div class="story-item'+(isNew ? " newpage" : "")+'"><h4>Trang '+(i+1)+": "+en.title+(isNew ? '<span class="diary-newtag">Trang mới!</span>' : "")+'</h4><div class="diary-tag">'+en.tag+'</div><div>'+en.text+"</div></div>";
+    } else if(i===u){
+      html+='<div class="story-item locked"><h4>Trang '+(i+1)+": ???</h4><div>Trang này chưa được viết. Hãy trả lời đúng thêm "+need+" câu nữa trong các thời kỳ, thế giới mở hoặc trận Boss để Nhà Du Hành viết tiếp trang này.</div></div>";
+    } else {
+      html+='<div class="story-item locked"><h4>Trang '+(i+1)+": ???</h4><div>Trang này còn nằm ở phía trước của chuyến đi — hãy mở các trang trước đã, cứ đúng "+DIARY_PER_PAGE+" câu là nhật ký lại viết thêm 1 trang.</div></div>";
+    }
+  });
+  var list=$("diaryList"); if(list) list.innerHTML=html;
+}
+
 /* ---------- NỐI NÚT BẤM CỦA 3 TÍNH NĂNG MỚI ---------- */
 $("dailyBtn").addEventListener("click", function(){ sndClick(); openDaily(); });
 $("badgesBtn").addEventListener("click", function(){ sndClick(); openBadges(); });
@@ -11611,6 +11725,10 @@ $("dailyHomeBtn").addEventListener("click", backHome);
 $("dailyHubBtn").addEventListener("click", function(){ sndClick(); openGHub(); });
 $("badgesHomeBtn").addEventListener("click", backHome);
 $("badgesHubBtn").addEventListener("click", function(){ sndClick(); openGHub(); });
+$("diaryBtn").addEventListener("click", function(){ sndClick(); openDiary(); });
+$("diaryHomeBtn").addEventListener("click", backHome);
+$("diaryHubBtn").addEventListener("click", function(){ sndClick(); openGHub(); });
+refreshDiaryBtn();
 
 /* ---------- NỐI NÚT BẤM CỦA 7 TÍNH NĂNG MỚI ---------- */
 $("wheelBtn").addEventListener("click", function(){ sndClick(); openWheel(); });
