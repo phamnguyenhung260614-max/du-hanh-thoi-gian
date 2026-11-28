@@ -1137,9 +1137,14 @@
   @keyframes wxFog{from{transform:translateX(-4%)}to{transform:translateX(5%)}}
   .wx-sun{position:absolute; top:-70px; right:-70px; width:230px; height:230px; border-radius:50%; background:radial-gradient(circle, rgba(255,233,168,.5), rgba(255,233,168,0) 65%); animation:wxSunPulse 5s ease-in-out infinite alternate}
   @keyframes wxSunPulse{from{opacity:.75}to{opacity:1}}
-  .hero-umbrella{display:none; position:absolute; left:50%; top:-24px; transform:translateX(-50%); z-index:7; pointer-events:none; filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
-  .hero-w.umbrella .hero-umbrella{display:block; animation:umbBob 1.1s ease-in-out infinite alternate}
-  @keyframes umbBob{from{transform:translateX(-50%) rotate(-3deg)}to{transform:translateX(-50%) rotate(3deg)}}
+  /* Dù phải SÁT TAY nhân vật: cán dù dịch sang đúng vị trí bàn tay phải và kéo dài
+     xuống tận tay cầm (móc cong ở cuối cán), trục lắc của dù nằm ngay điểm tay cầm
+     nên dù đung đưa quanh tay như được cầm thật, không còn bay lơ lửng trên đầu. */
+  .hero-umbrella{display:none; position:absolute; left:4px; top:-22px; z-index:7; pointer-events:none; filter:drop-shadow(0 3px 4px rgba(0,0,0,.4)); transform-origin:43px 67px}
+  .hero-w.umbrella .hero-umbrella{display:block; animation:umbBob 2.8s ease-in-out infinite}
+  @keyframes umbBob{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg) translateY(-1px)}}
+  .hero-w.umbrella.walking .hero-umbrella{animation:umbWalk .58s ease-in-out infinite}
+  @keyframes umbWalk{0%,50%,100%{transform:rotate(-1deg) translateY(0)}25%{transform:rotate(1.4deg) translateY(-2.6px)}75%{transform:rotate(-2.2deg) translateY(-2.6px)}}
   @media (prefers-reduced-motion: reduce){ .wx-drop,.wx-flake,.wx-fogbank,.wx-sun,.hero-w.umbrella .hero-umbrella{animation:none} }
   /* --- Vòng quay may mắn --- */
   .wheel-wrap{position:relative; width:min(330px,84vw); margin:8px auto 4px}
@@ -1159,6 +1164,38 @@
   .diary-tag{display:inline-block; font-size:12px; font-weight:700; color:var(--teal); border:1px solid var(--teal); border-radius:99px; padding:1px 9px; margin:0 0 5px}
   .diary-newtag{color:#141b3d; background:var(--gold); border-radius:99px; padding:1px 9px; font-size:12px; margin-left:6px; white-space:nowrap}
   .story-item.newpage{border-color:var(--gold); box-shadow:0 0 0 1px var(--gold), 0 10px 24px rgba(0,0,0,.35)}
+  /* --- Nhật ký: NHÂN VẬT NỔI BẬT của từng thời kỳ hiện lên trong mỗi trang ---
+     Mỗi trang đã mở có 1 NPC của đúng thời kỳ đó (vẽ bằng khuôn personSvg chung
+     của game nên có sẵn chớp mắt, đầu nghiêng, tay đung đưa) đứng chào ở đầu trang:
+     nhân vật XUẤT HIỆN bằng animation nảy lên lần lượt từng trang, đứng NHÚN NHẢY
+     liên tục, làm CỬ CHỈ riêng (vẫy tay / cúi chào / gật đầu / chỉ tay theo dữ liệu
+     gest của từng nhân vật) và có bong bóng lời thoại. Bấm vào nhân vật → nhân vật
+     NHẢY lên ăn mừng + bong bóng thoại nảy theo. Trang chưa mở thì nhân vật còn là
+     BÓNG MỜ bí ẩn "???" đung đưa nhẹ — mở khóa trang là gặp được người thật. */
+  .dnpc{display:flex; gap:12px; align-items:flex-start; margin:4px 0 10px; padding:10px 12px; border-radius:12px; background:linear-gradient(135deg, rgba(245,185,66,.12), rgba(45,212,191,.07)); border:1px dashed rgba(245,185,66,.5); animation:dnpcIn .55s cubic-bezier(.2,1.35,.4,1) both}
+  @keyframes dnpcIn{from{opacity:0; transform:translateY(18px) scale(.92)} to{opacity:1; transform:none}}
+  .dnpc-fig{flex:0 0 auto; text-align:center; cursor:pointer; position:relative; border-radius:12px; outline:none; -webkit-tap-highlight-color:transparent}
+  .dnpc-fig svg{width:66px; height:auto; display:block; margin:0 auto; filter:drop-shadow(0 6px 6px rgba(0,0,0,.45)); animation:npcIdle 2.8s ease-in-out infinite; transform-origin:50% 100%}
+  .dnpc-fig:hover svg{filter:drop-shadow(0 0 9px rgba(245,185,66,.75)) drop-shadow(0 6px 6px rgba(0,0,0,.45))}
+  .dnpc-fig:focus-visible{box-shadow:0 0 0 2px var(--gold2)}
+  .dnpc-fig.cheer svg{animation:cheerJump .55s ease-in-out 2}
+  .dnpc-shadow{width:46px; height:8px; margin:1px auto 0; border-radius:50%; background:rgba(0,0,0,.45)}
+  .dnpc-name{display:inline-block; margin-top:4px; font-size:11.5px; font-weight:800; background:rgba(5,8,20,.85); color:var(--gold2); padding:2px 9px; border-radius:999px; max-width:118px; line-height:1.35}
+  .dnpc-body{flex:1; min-width:0; padding-top:2px}
+  .dnpc-role{font-size:12px; font-weight:900; letter-spacing:.4px; color:var(--teal); margin-bottom:4px}
+  .dnpc-line{position:relative; background:rgba(5,8,20,.55); border:1px solid var(--line); border-radius:12px; padding:8px 11px; font-size:13.5px; line-height:1.55; color:var(--ink)}
+  .dnpc-line::before{content:""; position:absolute; left:-7px; top:16px; border:7px solid transparent; border-right-color:var(--line); border-left:none}
+  .dnpc-line.pop{animation:dnpcPop .45s ease}
+  @keyframes dnpcPop{0%{transform:scale(1)} 40%{transform:scale(1.045)} 100%{transform:scale(1)}}
+  .dnpc-hint{font-size:11.5px; color:var(--muted); margin-top:5px}
+  .dnpc.mystery{background:rgba(5,8,20,.35); border-color:var(--line)}
+  .dnpc.mystery .dnpc-fig{cursor:default}
+  .dnpc.mystery .dnpc-fig svg{filter:brightness(.32) saturate(.25) drop-shadow(0 6px 6px rgba(0,0,0,.45)); animation:npcIdle 3.6s ease-in-out infinite}
+  .dnpc.mystery .dnpc-name{color:var(--muted)}
+  .dnpc.mystery .dnpc-role{color:var(--muted)}
+  .dnpc.mystery .dnpc-line{color:var(--muted)}
+  @media (max-width:560px){ .dnpc{gap:9px; padding:9px 10px} .dnpc-fig svg{width:54px} .dnpc-name{font-size:10.5px; max-width:96px} .dnpc-line{font-size:13px} }
+  @media (prefers-reduced-motion: reduce){ .dnpc,.dnpc-fig svg,.dnpc-fig.cheer svg,.dnpc-line.pop{animation:none} }
   /* --- Thẻ bài nhân vật --- */
   .cards-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(158px,1fr)); gap:12px; margin-top:12px}
   .hist-card{border-radius:16px; padding:14px 12px; text-align:center; border:1.5px solid var(--gold); background:linear-gradient(180deg,#2a2140,#1a1430); box-shadow:0 8px 20px rgba(0,0,0,.35)}
@@ -1218,6 +1255,23 @@
   .badge-card.locked{border-color:var(--line); background:linear-gradient(180deg,#1c2656,#141b3d); filter:grayscale(.9); opacity:.62}
   .badge-card.locked .bc-name{color:var(--muted)}
   .badge-card.locked .bc-state{background:#2c376e; color:#8b93bd}
+  /* ---------- Map demo: Làng trung cổ châu Âu (kiểu làng Greenvale) ---------- */
+  .fv-ripple{transform-box:fill-box; transform-origin:center; animation:fvRipple 2.8s ease-out infinite}
+  .fv-ripple.r2{animation-delay:1.4s}
+  @keyframes fvRipple{0%{transform:scale(.45); opacity:.9}100%{transform:scale(1.25); opacity:0}}
+  .fv-flow{stroke-dasharray:16 20; animation:fvFlow 1.5s linear infinite}
+  .fv-fall{stroke-dasharray:9 13; animation:fvFlow .8s linear infinite}
+  @keyframes fvFlow{to{stroke-dashoffset:-36}}
+  .fv-smoke{animation:fvSmoke 4.2s ease-in-out infinite}
+  .fv-smoke.s2{animation-delay:1.4s}.fv-smoke.s3{animation-delay:2.7s}
+  @keyframes fvSmoke{0%{transform:translateY(0) scale(.8); opacity:0}25%{opacity:.55}100%{transform:translateY(-30px) scale(1.5); opacity:0}}
+  .fv-sails{transform-box:view-box; transform-origin:1060px 108px; animation:fvSpin 16s linear infinite}
+  @keyframes fvSpin{to{transform:rotate(360deg)}}
+  .fv-forgeglow{animation:flicker 1.15s ease-in-out infinite}
+  .fv-flag{transform-box:fill-box; transform-origin:0 50%; animation:flagWave 1.7s ease-in-out infinite}
+  @media (prefers-reduced-motion: reduce){
+    .fv-ripple,.fv-flow,.fv-fall,.fv-smoke,.fv-sails{animation:none}
+  }
 </style>
 </head>
 <body>
@@ -1316,6 +1370,7 @@
       <button class="hub-btn gold" id="levelsBtn" type="button" title="5 cấp Nhà Du Hành · 4 khối lớp 6–9 · 3 mức độ khó">Cấp độ &amp; Phân khối</button>
       <button class="hub-btn gold" id="guideBtn" type="button" title="5 bước thực hành: di chuyển · trả lời · cánh bướm · sao &amp; di sản · thư viện">Hướng dẫn chơi</button>
       <button class="hub-btn" id="diaryBtn" type="button" title="Cuốn nhật ký nối liền với game: cứ trả lời đúng 5 câu trong thời kỳ, thế giới mở hoặc trận Boss là nhật ký viết thêm 1 trang chuyện thật trong lịch sử — sưu tầm đủ 20 trang thành cuốn sách của riêng bạn">📖 Nhật ký lịch sử</button>
+      <button class="hub-btn gold" id="villageBtn" type="button" title="Map demo vẽ chi tiết kiểu làng trong ảnh mẫu: quảng trường với đài phun nước ở giữa, sông và cầu gỗ, chợ phiên, ruộng điền trang, nhà thờ, lò rèn, cối xay gió và đường đất — đi tự do bằng WASD và trả lời 5 câu về châu Âu trung đại">🏘️ Map demo: Làng trung cổ châu Âu</button>
     </div>
 <div class="pet-card" id="petCard"></div>
     <div class="pet-card daily-card" id="dailyCard" style="display:none"></div>
@@ -1530,7 +1585,7 @@
         <div class="world-ground"></div>
         <div id="worldItems"></div>
         <div class="hero-w" id="heroW">
-          <div class="hero-umbrella" aria-hidden="true"><svg width="86" height="40" viewBox="0 0 86 40"><path d="M4 26 Q43 -6 82 26 Q71 19 62 26 Q53 19 43 26 Q34 19 24 26 Q14 19 4 26 Z" fill="#d64541"/><path d="M4 26 Q43 -6 82 26" stroke="#8a2323" stroke-width="2" fill="none"/><rect x="41.6" y="24" width="2.8" height="15" rx="1.4" fill="#5d3a17"/></svg></div>
+          <div class="hero-umbrella" aria-hidden="true"><svg width="86" height="76" viewBox="0 0 86 76"><path d="M4 26 Q43 -6 82 26 Q71 19 62 26 Q53 19 43 26 Q34 19 24 26 Q14 19 4 26 Z" fill="#d64541"/><path d="M4 26 Q43 -6 82 26" stroke="#8a2323" stroke-width="2" fill="none"/><path d="M43 11 L24 26 M43 11 L43 26 M43 11 L62 26" stroke="#8a2323" stroke-width="1.2" opacity=".45" fill="none"/><rect x="41.7" y="24" width="2.6" height="43" rx="1.3" fill="#5d3a17"/><path d="M43 67 v2.5 q0 5.5 -5.5 5.5 q-5 0 -5.2 -4.6" stroke="#5d3a17" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div>
           <div class="hero-shadow" aria-hidden="true"></div>
           <div id="heroSvg"><svg width="62" height="70" viewBox="0 0 104 118" aria-hidden="true"><g class="leg leg-l"><rect x="38.5" y="90" width="11" height="13" rx="5.5" fill="#1b5a74"/><path d="M44.2 92 v9.5" stroke="#0a2e3f" stroke-width="1.6" stroke-linecap="round" opacity=".35"/><ellipse cx="41.6" cy="96" rx="1.8" ry="4.2" fill="#ffffff" opacity=".12"/><g class="shin shin-l"><rect x="39" y="101" width="10" height="10" rx="5" fill="#164e63"/><path d="M46.5 102.5 v7" stroke="#000000" stroke-width="2.6" stroke-linecap="round" opacity=".14"/><rect x="36.5" y="109.5" width="15.5" height="6" rx="3" fill="#0d2a3d"/><rect x="36.5" y="113.6" width="15.5" height="1.9" rx=".95" fill="#000000" opacity=".45"/><path d="M40 111.2 h5 M40.4 113 h5" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".5"/><ellipse cx="40" cy="110.6" rx="2.2" ry="1" fill="#ffffff" opacity=".18"/></g></g><g class="leg leg-r"><rect x="54.5" y="90" width="11" height="13" rx="5.5" fill="#17506a"/><path d="M60.2 92 v9.5" stroke="#0a2e3f" stroke-width="1.6" stroke-linecap="round" opacity=".35"/><ellipse cx="57.6" cy="96" rx="1.8" ry="4.2" fill="#ffffff" opacity=".10"/><g class="shin shin-r"><rect x="55" y="101" width="10" height="10" rx="5" fill="#123a52"/><path d="M62.5 102.5 v7" stroke="#000000" stroke-width="2.6" stroke-linecap="round" opacity=".16"/><rect x="52" y="109.5" width="15.5" height="6" rx="3" fill="#0d2a3d"/><rect x="52" y="113.6" width="15.5" height="1.9" rx=".95" fill="#000000" opacity=".45"/><path d="M55.5 111.2 h5 M55.9 113 h5" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".5"/><ellipse cx="55.5" cy="110.6" rx="2.2" ry="1" fill="#ffffff" opacity=".16"/></g></g><g class="hero-bob-group"><g class="hero-pack"><rect x="17" y="54" width="17" height="30" rx="7" fill="#7c4a21"/><rect x="17" y="54" width="17" height="11" rx="5.5" fill="#96622c"/><path d="M17 65.5 h17" stroke="#5d3717" stroke-width="1.6" opacity=".6"/><rect x="19.6" y="69" width="4.4" height="6.5" rx="1.8" fill="#5d3717"/><path d="M21.8 57.2 l1.9 2.5 -1.9 2.5 -1.9 -2.5 z" fill="#2dd4bf"/></g><path class="hero-scarf" d="M38 49 q-14 2 -19.5 12.5 q10.5 3.5 19.5 -0.5 z" fill="#2dd4bf"/><path class="hero-scarf scarf-b" d="M41 51.5 q-10.5 5 -12.5 14.5 q8.5 -.5 13.5 -5.5 z" fill="#2dd4bf" opacity=".82"/><path d="M36.5 51.5 q-8 2.5 -12 8" stroke="#000000" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".14"/><g class="arm arm-l"><rect x="24" y="54" width="10.5" height="16" rx="5.25" fill="#eaa92e"/><rect x="24" y="54" width="3.6" height="16" rx="1.8" fill="#ffffff" opacity=".14"/><g class="fore fore-l"><rect x="24.5" y="68" width="9.5" height="13" rx="4.75" fill="#d9941f"/><rect x="24.5" y="66.8" width="9.5" height="3.8" rx="1.9" fill="#2dd4bf" data-hrole="band"/><circle cx="29.2" cy="82.5" r="4.9" fill="#ffd9a0"/><path d="M26.6 84.6 q2.6 1.2 5.2 0 M27.2 81 q2 -1 4 0" stroke="#d99a5b" stroke-width="1" fill="none" stroke-linecap="round" opacity=".65"/></g></g><g class="arm arm-r"><rect x="69.5" y="54" width="10.5" height="16" rx="5.25" fill="#eaa92e"/><rect x="76.4" y="54" width="3.6" height="16" rx="1.8" fill="#000000" opacity=".12"/><g class="fore fore-r"><rect x="70" y="68" width="9.5" height="13" rx="4.75" fill="#d9941f"/><rect x="70" y="66.8" width="9.5" height="3.8" rx="1.9" fill="#2dd4bf" data-hrole="band"/><circle cx="74.8" cy="82.5" r="4.9" fill="#ffd9a0"/><path d="M72.2 84.6 q2.6 1.2 5.2 0 M72.8 81 q2 -1 4 0" stroke="#d99a5b" stroke-width="1" fill="none" stroke-linecap="round" opacity=".65"/><circle cx="74.8" cy="77.5" r="3.1" fill="#0d2a3d"/><circle cx="74.8" cy="77.5" r="1.7" fill="#2dd4bf"/><path d="M74.8 76.4 v1.1 l.9 .6" stroke="#0a0f24" stroke-width=".8" fill="none" stroke-linecap="round"/></g></g><rect x="34" y="51" width="36" height="41" rx="10" fill="#f5b942"/><rect x="35.2" y="53" width="7" height="37" rx="3.5" fill="#ffffff" opacity=".13"/><rect x="61.8" y="53" width="7" height="37" rx="3.5" fill="#000000" opacity=".12"/><rect x="34" y="51" width="36" height="12" rx="6" fill="#2dd4bf"/><path d="M34.8 57.5 L69.2 84" stroke="#7c4a21" stroke-width="4.2" stroke-linecap="round" opacity=".75"/><rect x="49" y="67.5" width="6" height="5" rx="1.4" fill="#c8ccd8" transform="rotate(38 52 70)"/><path d="M52 63.5 v19" stroke="#000000" stroke-width="1.5" stroke-dasharray="2.4 1.8" opacity=".28"/><rect x="58.5" y="77" width="9" height="8.5" rx="2" fill="#000000" opacity=".13"/><path d="M58.5 80 h9" stroke="#000000" stroke-width="1.2" opacity=".18"/><rect x="34" y="86.5" width="36" height="5.8" fill="#5d3a17"/><rect x="46.8" y="87.3" width="10.4" height="4.4" rx="1.6" fill="none" stroke="#ffd97a" stroke-width="1.7"/><circle cx="52" cy="75" r="6.5" fill="#0a0f24" stroke="#2dd4bf" stroke-width="2.4"/><circle cx="52" cy="75" r="2.9" fill="#2dd4bf" opacity=".85"/><circle cx="50.9" cy="73.9" r="1" fill="#ffffff" opacity=".8"/><rect x="46.5" y="43" width="11" height="11" rx="4" fill="#f0be82"/><ellipse cx="52" cy="45.5" rx="5.4" ry="2.1" fill="#000000" opacity=".16"/><g class="head-joint"><circle cx="34.8" cy="31.5" r="4.2" fill="#ffd9a0"/><circle cx="69.2" cy="31.5" r="4.2" fill="#ffd9a0"/><path d="M36.8 29.5 q1.8 1.6 .6 3.4 M67.2 29.5 q-1.8 1.6 -.6 3.4" stroke="#d99a5b" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="52" cy="29.5" r="17.5" fill="#ffd9a0"/><ellipse cx="43.5" cy="21" rx="8.5" ry="5" fill="#ffffff" opacity=".16"/><ellipse cx="52" cy="45.8" rx="9" ry="2.4" fill="#000000" opacity=".05"/><path d="M34.5 28 Q34.5 11.5 52 11.5 Q69.5 11.5 69.5 28 Q52 21.5 34.5 28 Z" fill="#164e63"/><path d="M40.5 14.8 q2.8 3.8 2 8 M52 12.3 q.4 3.8 -.4 7 M62.5 14.8 q-2.6 3.8 -1.8 8" stroke="#0a3548" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".5"/><path d="M43 13.2 q7 -2.2 13 -.6" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".22"/><rect x="29.5" y="22.5" width="45" height="6" rx="3" fill="#2dd4bf"/><rect x="29.5" y="22.5" width="45" height="2.4" rx="1.2" fill="#ffffff" opacity=".22"/><g class="hero-face"><path class="brow brow-l" d="M39 25.4 q5.2 -3.2 9.5 -.8" stroke="#12203a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path class="brow brow-r" d="M55.5 24.6 q4.3 -2.4 9.5 .8" stroke="#12203a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M41.3 27.8 q4.2 -2.4 8.4 0 M54.3 27.8 q4.2 -2.4 8.4 0" stroke="#12203a" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".45"/><g class="hero-eyes"><g class="eye eye-l"><ellipse cx="45.5" cy="31.5" rx="3.9" ry="4.4" fill="#ffffff"/><circle cx="45.5" cy="31.9" r="3" fill="#3f6186"/><circle cx="45.5" cy="32.2" r="1.9" fill="#12203a"/><circle cx="46.6" cy="29.9" r=".95" fill="#ffffff"/><circle cx="44.2" cy="33.6" r=".45" fill="#ffffff" opacity=".8"/></g><g class="eye eye-r"><ellipse cx="58.5" cy="31.5" rx="3.9" ry="4.4" fill="#ffffff"/><circle cx="58.5" cy="31.9" r="3" fill="#3f6186"/><circle cx="58.5" cy="32.2" r="1.9" fill="#12203a"/><circle cx="59.6" cy="29.9" r=".95" fill="#ffffff"/><circle cx="57.2" cy="33.6" r=".45" fill="#ffffff" opacity=".8"/></g></g><path class="hero-nose" d="M52.4 33.4 q1.4 2.6 -.5 3.8" stroke="#d99a5b" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse class="cheek" cx="38.2" cy="37.5" rx="3.3" ry="1.9" fill="#ff9d76" opacity=".5"/><ellipse class="cheek" cx="65.8" cy="37.5" rx="3.3" ry="1.9" fill="#ff9d76" opacity=".5"/><path class="mouth mouth-idle" d="M46.5 40.8 q5.5 3.6 11 0" stroke="#12203a" stroke-width="2.3" fill="none" stroke-linecap="round"/><path class="mouth mouth-happy" d="M44.8 39.6 q7.2 6.8 14.4 0 q-1.4 5.4 -7.2 5.4 q-5.8 0 -7.2 -5.4z" fill="#8a3b26" stroke="#12203a" stroke-width="1.7" stroke-linejoin="round"/><path class="mouth mouth-sad" d="M46.5 44.2 q5.5 -4 11 0" stroke="#12203a" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle class="mouth mouth-o" cx="52" cy="42.5" r="2.8" fill="#8a3b26" stroke="#12203a" stroke-width="1.5"/><path d="M47.5 45.6 q4.5 1.8 9 0" stroke="#d99a5b" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".45"/></g><path class="hero-back-hair" d="M34.6 28.5 a17.4 17.4 0 0 1 34.8 0 l-.6 8.5 q-8.4 -3.2 -16.8 -3.2 q-8.4 0 -16.8 3.2 z" fill="#164e63"/><path class="hero-back-hair" d="M41 17 q10.5 -4.5 22 0" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".18"/></g></g></svg></div>
           <div><span class="hname">Nhà Du Hành (Bạn)</span></div>
@@ -1802,7 +1857,7 @@
         <div class="world-ground"></div>
         <div id="gWorldItems"></div>
         <div class="hero-w" id="gHeroW">
-          <div class="hero-umbrella" aria-hidden="true"><svg width="86" height="40" viewBox="0 0 86 40"><path d="M4 26 Q43 -6 82 26 Q71 19 62 26 Q53 19 43 26 Q34 19 24 26 Q14 19 4 26 Z" fill="#d64541"/><path d="M4 26 Q43 -6 82 26" stroke="#8a2323" stroke-width="2" fill="none"/><rect x="41.6" y="24" width="2.8" height="15" rx="1.4" fill="#5d3a17"/></svg></div>
+          <div class="hero-umbrella" aria-hidden="true"><svg width="86" height="76" viewBox="0 0 86 76"><path d="M4 26 Q43 -6 82 26 Q71 19 62 26 Q53 19 43 26 Q34 19 24 26 Q14 19 4 26 Z" fill="#d64541"/><path d="M4 26 Q43 -6 82 26" stroke="#8a2323" stroke-width="2" fill="none"/><path d="M43 11 L24 26 M43 11 L43 26 M43 11 L62 26" stroke="#8a2323" stroke-width="1.2" opacity=".45" fill="none"/><rect x="41.7" y="24" width="2.6" height="43" rx="1.3" fill="#5d3a17"/><path d="M43 67 v2.5 q0 5.5 -5.5 5.5 q-5 0 -5.2 -4.6" stroke="#5d3a17" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div>
           <div class="hero-shadow" aria-hidden="true"></div>
           <div id="gHeroSvg"><svg width="62" height="70" viewBox="0 0 104 118" aria-hidden="true"><g class="leg leg-l"><rect x="38.5" y="90" width="11" height="13" rx="5.5" fill="#1b5a74"/><path d="M44.2 92 v9.5" stroke="#0a2e3f" stroke-width="1.6" stroke-linecap="round" opacity=".35"/><ellipse cx="41.6" cy="96" rx="1.8" ry="4.2" fill="#ffffff" opacity=".12"/><g class="shin shin-l"><rect x="39" y="101" width="10" height="10" rx="5" fill="#164e63"/><path d="M46.5 102.5 v7" stroke="#000000" stroke-width="2.6" stroke-linecap="round" opacity=".14"/><rect x="36.5" y="109.5" width="15.5" height="6" rx="3" fill="#0d2a3d"/><rect x="36.5" y="113.6" width="15.5" height="1.9" rx=".95" fill="#000000" opacity=".45"/><path d="M40 111.2 h5 M40.4 113 h5" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".5"/><ellipse cx="40" cy="110.6" rx="2.2" ry="1" fill="#ffffff" opacity=".18"/></g></g><g class="leg leg-r"><rect x="54.5" y="90" width="11" height="13" rx="5.5" fill="#17506a"/><path d="M60.2 92 v9.5" stroke="#0a2e3f" stroke-width="1.6" stroke-linecap="round" opacity=".35"/><ellipse cx="57.6" cy="96" rx="1.8" ry="4.2" fill="#ffffff" opacity=".10"/><g class="shin shin-r"><rect x="55" y="101" width="10" height="10" rx="5" fill="#123a52"/><path d="M62.5 102.5 v7" stroke="#000000" stroke-width="2.6" stroke-linecap="round" opacity=".16"/><rect x="52" y="109.5" width="15.5" height="6" rx="3" fill="#0d2a3d"/><rect x="52" y="113.6" width="15.5" height="1.9" rx=".95" fill="#000000" opacity=".45"/><path d="M55.5 111.2 h5 M55.9 113 h5" stroke="#ffffff" stroke-width="1.1" stroke-linecap="round" opacity=".5"/><ellipse cx="55.5" cy="110.6" rx="2.2" ry="1" fill="#ffffff" opacity=".16"/></g></g><g class="hero-bob-group"><g class="hero-pack"><rect x="17" y="54" width="17" height="30" rx="7" fill="#7c4a21"/><rect x="17" y="54" width="17" height="11" rx="5.5" fill="#96622c"/><path d="M17 65.5 h17" stroke="#5d3717" stroke-width="1.6" opacity=".6"/><rect x="19.6" y="69" width="4.4" height="6.5" rx="1.8" fill="#5d3717"/><path d="M21.8 57.2 l1.9 2.5 -1.9 2.5 -1.9 -2.5 z" fill="#2dd4bf"/></g><path class="hero-scarf" d="M38 49 q-14 2 -19.5 12.5 q10.5 3.5 19.5 -0.5 z" fill="#2dd4bf"/><path class="hero-scarf scarf-b" d="M41 51.5 q-10.5 5 -12.5 14.5 q8.5 -.5 13.5 -5.5 z" fill="#2dd4bf" opacity=".82"/><path d="M36.5 51.5 q-8 2.5 -12 8" stroke="#000000" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".14"/><g class="arm arm-l"><rect x="24" y="54" width="10.5" height="16" rx="5.25" fill="#eaa92e"/><rect x="24" y="54" width="3.6" height="16" rx="1.8" fill="#ffffff" opacity=".14"/><g class="fore fore-l"><rect x="24.5" y="68" width="9.5" height="13" rx="4.75" fill="#d9941f"/><rect x="24.5" y="66.8" width="9.5" height="3.8" rx="1.9" fill="#2dd4bf" data-hrole="band"/><circle cx="29.2" cy="82.5" r="4.9" fill="#ffd9a0"/><path d="M26.6 84.6 q2.6 1.2 5.2 0 M27.2 81 q2 -1 4 0" stroke="#d99a5b" stroke-width="1" fill="none" stroke-linecap="round" opacity=".65"/></g></g><g class="arm arm-r"><rect x="69.5" y="54" width="10.5" height="16" rx="5.25" fill="#eaa92e"/><rect x="76.4" y="54" width="3.6" height="16" rx="1.8" fill="#000000" opacity=".12"/><g class="fore fore-r"><rect x="70" y="68" width="9.5" height="13" rx="4.75" fill="#d9941f"/><rect x="70" y="66.8" width="9.5" height="3.8" rx="1.9" fill="#2dd4bf" data-hrole="band"/><circle cx="74.8" cy="82.5" r="4.9" fill="#ffd9a0"/><path d="M72.2 84.6 q2.6 1.2 5.2 0 M72.8 81 q2 -1 4 0" stroke="#d99a5b" stroke-width="1" fill="none" stroke-linecap="round" opacity=".65"/><circle cx="74.8" cy="77.5" r="3.1" fill="#0d2a3d"/><circle cx="74.8" cy="77.5" r="1.7" fill="#2dd4bf"/><path d="M74.8 76.4 v1.1 l.9 .6" stroke="#0a0f24" stroke-width=".8" fill="none" stroke-linecap="round"/></g></g><rect x="34" y="51" width="36" height="41" rx="10" fill="#f5b942"/><rect x="35.2" y="53" width="7" height="37" rx="3.5" fill="#ffffff" opacity=".13"/><rect x="61.8" y="53" width="7" height="37" rx="3.5" fill="#000000" opacity=".12"/><rect x="34" y="51" width="36" height="12" rx="6" fill="#2dd4bf"/><path d="M34.8 57.5 L69.2 84" stroke="#7c4a21" stroke-width="4.2" stroke-linecap="round" opacity=".75"/><rect x="49" y="67.5" width="6" height="5" rx="1.4" fill="#c8ccd8" transform="rotate(38 52 70)"/><path d="M52 63.5 v19" stroke="#000000" stroke-width="1.5" stroke-dasharray="2.4 1.8" opacity=".28"/><rect x="58.5" y="77" width="9" height="8.5" rx="2" fill="#000000" opacity=".13"/><path d="M58.5 80 h9" stroke="#000000" stroke-width="1.2" opacity=".18"/><rect x="34" y="86.5" width="36" height="5.8" fill="#5d3a17"/><rect x="46.8" y="87.3" width="10.4" height="4.4" rx="1.6" fill="none" stroke="#ffd97a" stroke-width="1.7"/><circle cx="52" cy="75" r="6.5" fill="#0a0f24" stroke="#2dd4bf" stroke-width="2.4"/><circle cx="52" cy="75" r="2.9" fill="#2dd4bf" opacity=".85"/><circle cx="50.9" cy="73.9" r="1" fill="#ffffff" opacity=".8"/><rect x="46.5" y="43" width="11" height="11" rx="4" fill="#f0be82"/><ellipse cx="52" cy="45.5" rx="5.4" ry="2.1" fill="#000000" opacity=".16"/><g class="head-joint"><circle cx="34.8" cy="31.5" r="4.2" fill="#ffd9a0"/><circle cx="69.2" cy="31.5" r="4.2" fill="#ffd9a0"/><path d="M36.8 29.5 q1.8 1.6 .6 3.4 M67.2 29.5 q-1.8 1.6 -.6 3.4" stroke="#d99a5b" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".7"/><circle cx="52" cy="29.5" r="17.5" fill="#ffd9a0"/><ellipse cx="43.5" cy="21" rx="8.5" ry="5" fill="#ffffff" opacity=".16"/><ellipse cx="52" cy="45.8" rx="9" ry="2.4" fill="#000000" opacity=".05"/><path d="M34.5 28 Q34.5 11.5 52 11.5 Q69.5 11.5 69.5 28 Q52 21.5 34.5 28 Z" fill="#164e63"/><path d="M40.5 14.8 q2.8 3.8 2 8 M52 12.3 q.4 3.8 -.4 7 M62.5 14.8 q-2.6 3.8 -1.8 8" stroke="#0a3548" stroke-width="1.7" fill="none" stroke-linecap="round" opacity=".5"/><path d="M43 13.2 q7 -2.2 13 -.6" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".22"/><rect x="29.5" y="22.5" width="45" height="6" rx="3" fill="#2dd4bf"/><rect x="29.5" y="22.5" width="45" height="2.4" rx="1.2" fill="#ffffff" opacity=".22"/><g class="hero-face"><path class="brow brow-l" d="M39 25.4 q5.2 -3.2 9.5 -.8" stroke="#12203a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path class="brow brow-r" d="M55.5 24.6 q4.3 -2.4 9.5 .8" stroke="#12203a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M41.3 27.8 q4.2 -2.4 8.4 0 M54.3 27.8 q4.2 -2.4 8.4 0" stroke="#12203a" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".45"/><g class="hero-eyes"><g class="eye eye-l"><ellipse cx="45.5" cy="31.5" rx="3.9" ry="4.4" fill="#ffffff"/><circle cx="45.5" cy="31.9" r="3" fill="#3f6186"/><circle cx="45.5" cy="32.2" r="1.9" fill="#12203a"/><circle cx="46.6" cy="29.9" r=".95" fill="#ffffff"/><circle cx="44.2" cy="33.6" r=".45" fill="#ffffff" opacity=".8"/></g><g class="eye eye-r"><ellipse cx="58.5" cy="31.5" rx="3.9" ry="4.4" fill="#ffffff"/><circle cx="58.5" cy="31.9" r="3" fill="#3f6186"/><circle cx="58.5" cy="32.2" r="1.9" fill="#12203a"/><circle cx="59.6" cy="29.9" r=".95" fill="#ffffff"/><circle cx="57.2" cy="33.6" r=".45" fill="#ffffff" opacity=".8"/></g></g><path class="hero-nose" d="M52.4 33.4 q1.4 2.6 -.5 3.8" stroke="#d99a5b" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse class="cheek" cx="38.2" cy="37.5" rx="3.3" ry="1.9" fill="#ff9d76" opacity=".5"/><ellipse class="cheek" cx="65.8" cy="37.5" rx="3.3" ry="1.9" fill="#ff9d76" opacity=".5"/><path class="mouth mouth-idle" d="M46.5 40.8 q5.5 3.6 11 0" stroke="#12203a" stroke-width="2.3" fill="none" stroke-linecap="round"/><path class="mouth mouth-happy" d="M44.8 39.6 q7.2 6.8 14.4 0 q-1.4 5.4 -7.2 5.4 q-5.8 0 -7.2 -5.4z" fill="#8a3b26" stroke="#12203a" stroke-width="1.7" stroke-linejoin="round"/><path class="mouth mouth-sad" d="M46.5 44.2 q5.5 -4 11 0" stroke="#12203a" stroke-width="2.3" fill="none" stroke-linecap="round"/><circle class="mouth mouth-o" cx="52" cy="42.5" r="2.8" fill="#8a3b26" stroke="#12203a" stroke-width="1.5"/><path d="M47.5 45.6 q4.5 1.8 9 0" stroke="#d99a5b" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".45"/></g><path class="hero-back-hair" d="M34.6 28.5 a17.4 17.4 0 0 1 34.8 0 l-.6 8.5 q-8.4 -3.2 -16.8 -3.2 q-8.4 0 -16.8 3.2 z" fill="#164e63"/><path class="hero-back-hair" d="M41 17 q10.5 -4.5 22 0" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".18"/></g></g></svg></div>
           <div><span class="hname">Nhà Du Hành (Bạn)</span></div>
@@ -1832,6 +1887,61 @@
     <p class="explore-help">Trên điện thoại: dùng bàn phím mũi tên ảo ở góc trái và nút “Trả lời” ở góc phải. Mỗi câu có 25 giây; đúng được 100 điểm + điểm tốc độ, sai bị trừ 1 tim và kích hoạt hiệu ứng cánh bướm — đáp án sai bạn chọn sẽ bị ghi vào trang sử và trở thành “sự thật” trong thế giới này. Đúng ít nhất 6/10 câu để thu hồi Mảnh Thời Gian phụ của khối.</p>
     <div class="dialog-nav">
       <button class="btn ghost" id="gQuitWorldBtn" type="button">Thoát về sảnh thế giới mở</button>
+    </div>
+  </section>
+
+  <!-- ============ MAP DEMO: LÀNG TRUNG CỔ CHÂU ÂU ============ -->
+  <section class="screen" id="screen-village">
+    <div class="era-banner" style="background:linear-gradient(135deg,#3a2f10,#6b5518)">
+      <div class="eyebrow">Map demo · Châu Âu trung đại</div>
+      <h2>Làng Greenvale — làng phong kiến Tây Âu</h2>
+      <p>Một ngôi làng trung đại vẽ chi tiết kiểu top-down: quảng trường lát đá với <b>đài phun nước</b> ở chính giữa, dòng sông và <b>cầu gỗ</b> ở phía đông, <b>chợ phiên</b>, <b>nhà thờ</b>, <b>lò rèn</b>, <b>cối xay gió</b> và những thửa <b>ruộng điền trang</b> nối nhau bằng đường đất. Đây là map mẫu để xem phong cách vẽ mới — tiến độ của bản demo không tính vào hành trình chính.</p>
+    </div>
+    <div class="explore-bar">
+      <div>
+        <div class="explore-era">Đi dạo trong làng &amp; trả lời 5 câu hỏi</div>
+        <div class="explore-sub">Dùng phím <b style="color:var(--ink)">W A S D</b> hoặc phím mũi tên để đi khắp làng. Tìm 5 điểm thử thách <b style="color:var(--gold2)">?</b> ở đài phun nước, chợ phiên, nhà thờ, ruộng và đầu cầu — lại gần rồi nhấn <b style="color:var(--ink)">E</b> để trả lời. Ghé thăm dân làng để nghe họ mách nước!</div>
+      </div>
+      <div style="display:grid; gap:8px; justify-items:end">
+        <div class="explore-prog" id="vProg">Đã trả lời: 0/5</div>
+        <div class="explore-prog" id="vScoreChip">Điểm demo: 0</div>
+      </div>
+    </div>
+    <div class="world-viewport" id="vWorldVp">
+      <div class="world" id="vWorld">
+        <div class="world-bg" id="vWorldBg"></div>
+        <div id="vWorldItems"></div>
+        <div class="hero-w" id="vHeroW">
+          <div class="hero-shadow" aria-hidden="true"></div>
+          <div id="vHeroSvg"></div>
+          <div><span class="hname">Nhà Du Hành (Bạn)</span></div>
+        </div>
+      </div>
+      <div class="npc-bubble" id="vNpcBubble" style="display:none"></div>
+      <div class="interact-hint" id="vInteractHint" style="display:none">Nhấn E hoặc chạm nút “Trả lời” để mở câu hỏi</div>
+      <div class="touch-pad" id="vTouchPad">
+        <span></span><button type="button" data-k="up" aria-label="Đi lên">▲</button><span></span>
+        <button type="button" data-k="left" aria-label="Đi sang trái">◀</button><span></span><button type="button" data-k="right" aria-label="Đi sang phải">▶</button>
+        <span></span><button type="button" data-k="down" aria-label="Đi xuống">▼</button><span></span>
+      </div>
+      <button class="touch-act" id="vTouchAct" type="button">Trả lời</button>
+      <div class="q-overlay" id="vQOverlay" style="display:none">
+        <div class="qinner">
+          <div class="qmeta">
+            <span id="vQCount">Câu 1/5</span>
+            <span class="hearts" id="vHearts"></span>
+            <span id="vQTimerText">25 giây</span>
+          </div>
+          <div class="timerbar" id="vTimerBar"><i style="width:100%"></i></div>
+          <div class="qcard" id="vQCard"></div>
+        </div>
+      </div>
+    </div>
+    <div id="vResult" style="display:none; margin-top:14px"></div>
+    <p class="explore-help">Trên điện thoại: dùng bàn phím mũi tên ảo ở góc trái và nút “Trả lời” ở góc phải. Mỗi câu có 25 giây và bạn có 3 tim; đúng được 100 điểm + điểm tốc độ, sai bị trừ 1 tim. Đúng ít nhất 3/5 câu là qua được bản demo.</p>
+    <div class="dialog-nav">
+      <button class="btn ghost" id="vQuitBtn" type="button">← Về màn hình chính</button>
+      <button class="btn ghost" id="vHubBtn" type="button">Về sảnh thế giới mở</button>
     </div>
   </section>
 
@@ -2014,7 +2124,7 @@
   <!-- ============ NHẬT KÝ LỊCH SỬ (NỐI LIỀN VỚI GAME) ============ -->
   <section class="screen" id="screen-diary">
     <h2 class="map-title">📖 Nhật ký lịch sử</h2>
-    <p class="map-sub">Đây là cuốn nhật ký <b style="color:var(--ink)">nối liền với chính chuyến đi của bạn</b>: cứ <b style="color:var(--ink)">trả lời đúng 5 câu</b> — trong các thời kỳ, các thế giới mở hay trận Boss cuối khối — là Nhà Du Hành và Tí Nị lại viết thêm <b style="color:var(--ink)">1 trang nhật ký</b> kể một câu chuyện thật trong lịch sử nước nhà và thế giới. Cứ thế, trang sau nối tiếp trang trước thành <b style="color:var(--ink)">một cuốn sách liền mạch của riêng bạn</b>: mở đủ <b style="color:var(--ink)">20 trang</b> là hoàn thành cuốn nhật ký. Nhật ký được lưu chung với tiến độ game trên máy này.</p>
+    <p class="map-sub">Đây là cuốn nhật ký <b style="color:var(--ink)">nối liền với chính chuyến đi của bạn</b>: cứ <b style="color:var(--ink)">trả lời đúng 5 câu</b> — trong các thời kỳ, các thế giới mở hay trận Boss cuối khối — là Nhà Du Hành và Tí Nị lại viết thêm <b style="color:var(--ink)">1 trang nhật ký</b> kể một câu chuyện thật trong lịch sử nước nhà và thế giới. Cứ thế, trang sau nối tiếp trang trước thành <b style="color:var(--ink)">một cuốn sách liền mạch của riêng bạn</b>: mở đủ <b style="color:var(--ink)">20 trang</b> là hoàn thành cuốn nhật ký. Mỗi trang đã mở còn có <b style="color:var(--ink)">một nhân vật nổi bật của chính thời kỳ đó</b> hiện lên chào bạn — Vua Hùng, Bà Triệu, Trần Hưng Đạo, Bác Hồ… — cứ <b style="color:var(--ink)">bấm vào nhân vật</b> là họ nhảy lên chào và kể câu chuyện của mình; trang chưa mở thì nhân vật còn là bóng mờ bí ẩn chờ bạn khám phá. Nhật ký được lưu chung với tiến độ game trên máy này.</p>
     <p class="shop-bal" id="diaryCount"></p>
     <div class="diary-progress"><div id="diaryBar"></div></div>
     <p style="color:var(--muted); line-height:1.6; margin:4px 0" id="diaryNext"></p>
@@ -3586,8 +3696,247 @@ var STATION_POS=[{x:170,y:210},{x:760,y:150},{x:1330,y:230},{x:300,y:600},{x:920
 var NPC_POS=[{x:520,y:330,who:"npc"},{x:1060,y:720,who:"npc2"}];
 var WV={keys:{},x:750,y:820,raf:null,running:false,overlay:false,near:-1,last:0,face:1,moving:false,stepT:0,dir:"dir-down",thiefPos:null};
 
+/* ================= LÀNG CHI TIẾT CHO MỌI MAP (kiểu làng trong ảnh mẫu) =================
+   Mọi thế giới mở (5 thời kỳ chính + 51 thế giới khối 6/7/8/9) nay được vẽ thành
+   một ngôi làng chi tiết: nền đất có mảng cỏ, đường đất nối các trạm câu hỏi,
+   quảng trường lát đá ở giữa với công trình biểu tượng của thời kỳ, ruộng vườn,
+   ao nước, quầy chợ — và nhà cửa, cây cối, vật trang trí đặt rải quanh làng
+   theo đúng kiến trúc của từng thời kỳ (châu Âu: nhà khung gỗ + đài phun nước;
+   Trung Quốc: mái ngói cong + chùa tháp; Ấn Độ: tháp stupa; Đông Nam Á & Văn Lang:
+   nhà sàn + ruộng lúa; Ai Cập & sa mạc: nhà đất nung + tháp obelisk, ốc đảo;
+   Hi Lạp/La Mã: nhà cột đá trắng; Nhật Bản: hoa anh đào; Mông Cổ: lều yurt;
+   châu Phi: nhà tròn đất; châu Mỹ cổ: kim tự tháp đá; thời hiện đại: nhà gạch,
+   cột cờ quảng trường…). Vị trí trạm "?", NPC và lối chơi giữ nguyên như cũ. */
+var VTHEMES={
+  europe:{g1:"#7fae52",g2:"#74a348",g3:"#67953c",patch:"#86b45e",patch2:"#5d8a38",roadE:"#b08c52",road:"#dec084",plaza:"#b9bdc4",ring:"#878d96",wat1:"#7cc4ea",wat2:"#3d84bd",wall:"#efe3c2",wall2:"#e2d3ac",roof:"#3d5a80",roof2:"#b3502e",trim:"#7c4a21",house:"timber",tree:"leafy",field:"wheat",center:"fountain"},
+  renaissance:{g1:"#82b057",g2:"#77a84c",g3:"#6a9a41",patch:"#8ab963",patch2:"#5f8c3a",roadE:"#b08c52",road:"#dec084",plaza:"#c2c6cc",ring:"#8d939c",wat1:"#7cc4ea",wat2:"#3d84bd",wall:"#f2e7c8",wall2:"#e8d9b4",roof:"#8f3a20",roof2:"#3d5a80",trim:"#6e4525",house:"timber",tree:"leafy",field:"veg",center:"fountain"},
+  colonial:{g1:"#7fae52",g2:"#74a348",g3:"#67953c",patch:"#86b45e",patch2:"#5d8a38",roadE:"#a8823f",road:"#d9ba76",plaza:"#c9cdd2",ring:"#9399a1",wat1:"#7cc4ea",wat2:"#3d84bd",wall:"#f5efe0",wall2:"#e8e0c8",roof:"#5b6fa6",roof2:"#8f3a20",trim:"#4a3a30",house:"timber",tree:"leafy",field:"wheat",center:"flag"},
+  china:{g1:"#79a84e",g2:"#6d9c44",g3:"#5f8c3a",patch:"#85b45c",patch2:"#557f33",roadE:"#a8823f",road:"#d9ba76",plaza:"#b5a98f",ring:"#8d8271",wat1:"#7cc4ea",wat2:"#3d84bd",wall:"#f2ead8",wall2:"#e6dbc2",roof:"#374151",roof2:"#7a2d20",trim:"#a83226",house:"china",tree:"bamboo",field:"tea",center:"pagoda"},
+  india:{g1:"#8aa84e",g2:"#7c9c44",g3:"#6b8a38",patch:"#96b45e",patch2:"#5f7f31",roadE:"#b08c52",road:"#dec084",plaza:"#cfc0a0",ring:"#a89a7c",wat1:"#7cc4ea",wat2:"#2f8a9c",wall:"#f3d9ae",wall2:"#eac894",roof:"#b85c14",roof2:"#8a3033",trim:"#8a5a2b",house:"india",tree:"banyan",field:"veg",center:"stupa"},
+  sea:{g1:"#6fae52",g2:"#62a047",g3:"#54903b",patch:"#7cb95e",patch2:"#4a8233",roadE:"#a8823f",road:"#d9ba76",plaza:"#c4b28a",ring:"#9c8a64",wat1:"#7cc4ea",wat2:"#2f7ea6",wall:"#d9a05a",wall2:"#c98d54",roof:"#b08c3e",roof2:"#8f3a20",trim:"#6e4f27",house:"stilt",tree:"palm",field:"rice",center:"shrine"},
+  voyage:{g1:"#77ab54",g2:"#6a9e4a",g3:"#5c8c3f",patch:"#83b45f",patch2:"#527f36",roadE:"#a8823f",road:"#d9ba76",plaza:"#bfc4cb",ring:"#878d96",wat1:"#7cc4ea",wat2:"#2c639c",wall:"#efe3c2",wall2:"#e2d3ac",roof:"#b3502e",roof2:"#3d5a80",trim:"#7c4a21",house:"port",tree:"pine",field:"garden",center:"fountain",sea:true},
+  egypt:{g1:"#e3c47c",g2:"#dbba6a",g3:"#cfa855",patch:"#ecd08c",patch2:"#c29e46",roadE:"#b8934a",road:"#e8cc85",plaza:"#d9c08a",ring:"#b39a5f",wat1:"#7cc4ea",wat2:"#2f7ea6",wall:"#e8d5a0",wall2:"#dcc084",roof:"#c9a24a",roof2:"#b98a1d",trim:"#8a6d1f",house:"mud",tree:"palm",field:"nile",center:"obelisk"},
+  mesopotamia:{g1:"#dec078",g2:"#d4b264",g3:"#c6a24e",patch:"#e8cc8c",patch2:"#b8934a",roadE:"#b08c52",road:"#e2c078",plaza:"#d9c08a",ring:"#b39a5f",wat1:"#7cc4ea",wat2:"#2f7ea6",wall:"#e2c88f",wall2:"#d4b878",roof:"#a8823c",roof2:"#93702f",trim:"#7a5a20",house:"mud",tree:"palm",field:"veg",center:"zig"},
+  greece:{g1:"#a8ad5e",g2:"#9aa24f",g3:"#87913f",patch:"#b5b96e",patch2:"#77843a",roadE:"#b09a62",road:"#ddd0a0",plaza:"#e3ded0",ring:"#b8b2a0",wat1:"#7cc4ea",wat2:"#3d84bd",wall:"#f7f3e6",wall2:"#efe9d8",roof:"#b3502e",roof2:"#8f3a20",trim:"#a89a7c",house:"classical",tree:"leafy",field:"veg",center:"column"},
+  rome:{g1:"#9aa854",g2:"#8c9c4a",g3:"#7c8c3f",patch:"#a8b45e",patch2:"#6f8036",roadE:"#b08c52",road:"#dec084",plaza:"#d8d2c2",ring:"#aaa28e",wat1:"#7cc4ea",wat2:"#3d84bd",wall:"#f2eee0",wall2:"#e6e0cc",roof:"#a84a2a",roof2:"#8f3a20",trim:"#8a7a5c",house:"classical",tree:"pine",field:"wheat",center:"column"},
+  vnancient:{g1:"#6fae52",g2:"#62a047",g3:"#54903b",patch:"#7cb95e",patch2:"#4a8233",roadE:"#a8823f",road:"#d9ba76",plaza:"#c9b184",ring:"#a08c5f",wat1:"#7cc4ea",wat2:"#2f7ea6",wall:"#d9b264",wall2:"#c9a24a",roof:"#a87f34",roof2:"#93702f",trim:"#6e4f27",house:"stilt",tree:"banyan",field:"rice",center:"drum"},
+  vnfeudal:{g1:"#6fae52",g2:"#62a047",g3:"#54903b",patch:"#7cb95e",patch2:"#4a8233",roadE:"#a8823f",road:"#d9ba76",plaza:"#c4b28a",ring:"#9c8a64",wat1:"#7cc4ea",wat2:"#2f7ea6",wall:"#efe3c2",wall2:"#e2d3ac",roof:"#8f3a20",roof2:"#6e4525",trim:"#7c4a21",house:"vn",tree:"banyan",field:"rice",center:"shrine"},
+  japan:{g1:"#7cab58",g2:"#6fa04e",g3:"#619244",patch:"#89b968",patch2:"#588238",roadE:"#a8823f",road:"#d9ba76",plaza:"#c9c2b4",ring:"#9d968a",wat1:"#7cc4ea",wat2:"#3d84bd",wall:"#e8dcc0",wall2:"#d9c8a4",roof:"#4a5568",roof2:"#374151",trim:"#3a2c1c",house:"japan",tree:"sakura",field:"tea",center:"pagoda"},
+  steppe:{g1:"#a8ad5e",g2:"#9aa24f",g3:"#87913f",patch:"#b5b96e",patch2:"#77843a",roadE:"#b09a62",road:"#ddd0a0",plaza:"#cfc0a0",ring:"#a89a7c",wat1:"#7cc4ea",wat2:"#3d84bd",wall:"#f2eee0",wall2:"#e6e0cc",roof:"#c9b184",roof2:"#a83226",trim:"#8a5a2b",house:"yurt",tree:"pine",field:"steppe",center:"fire"},
+  silk:{g1:"#d9b96e",g2:"#cdae5c",g3:"#bd9c4a",patch:"#e5cc84",patch2:"#ad8c3e",roadE:"#b08c52",road:"#e2c078",plaza:"#d9c08a",ring:"#b39a5f",wat1:"#7cc4ea",wat2:"#2f7ea6",wall:"#e8d5a0",wall2:"#dcc084",roof:"#a85a2a",roof2:"#8f3a20",trim:"#7a4a2a",house:"mud",tree:"palm",field:"veg",center:"well"},
+  africa:{g1:"#c2a254",g2:"#b29448",g3:"#9c803c",patch:"#cdb065",patch2:"#8f7434",roadE:"#a8823f",road:"#d9ba76",plaza:"#d9c08a",ring:"#b39a5f",wat1:"#7cc4ea",wat2:"#2f7ea6",wall:"#c98d54",wall2:"#b87f45",roof:"#a87f34",roof2:"#93702f",trim:"#6e4f27",house:"hut",tree:"acacia",field:"veg",center:"fire"},
+  americas:{g1:"#5f9c46",g2:"#52903c",g3:"#468034",patch:"#6cab52",patch2:"#3c7030",roadE:"#a8823f",road:"#cdb184",plaza:"#b8ac8e",ring:"#948a6e",wat1:"#7cc4ea",wat2:"#2f7ea6",wall:"#c9b184",wall2:"#b8a276",roof:"#8a7a5c",roof2:"#6e6248",trim:"#5f5340",house:"adobe",tree:"leafy",field:"veg",center:"totem"},
+  oceania:{g1:"#77b45e",g2:"#6aa854",g3:"#5c9c4a",patch:"#84c06e",patch2:"#4f8c3e",roadE:"#c9a86a",road:"#e8d5a0",plaza:"#e0d0a0",ring:"#c0aa78",wat1:"#7cc4ea",wat2:"#2c7ea6",wall:"#d9b264",wall2:"#c9a24a",roof:"#a87f34",roof2:"#93702f",trim:"#6e4f27",house:"stilt",tree:"palm",field:"garden",center:"totem",sea:true},
+  port19:{g1:"#7a9c50",g2:"#6d8f47",g3:"#5f803c",patch:"#86a85c",patch2:"#557539",roadE:"#8a7a5c",road:"#c9bda6",plaza:"#b9bdc4",ring:"#878d96",wat1:"#7cc4ea",wat2:"#2c639c",wall:"#b87a52",wall2:"#a86a44",roof:"#4a5568",roof2:"#374151",trim:"#5d3a17",house:"brick",tree:"leafy",field:"garden",center:"fountain",sea:true},
+  city19:{g1:"#7f9c58",g2:"#73914e",g3:"#678544",patch:"#8aa864",patch2:"#5b783c",roadE:"#8a7a5c",road:"#c9bda6",plaza:"#c2c6cc",ring:"#8d939c",wat1:"#7cc4ea",wat2:"#3d84bd",wall:"#c2a184",wall2:"#b08e6e",roof:"#5b6fa6",roof2:"#4a5568",trim:"#4a3a30",house:"brick",tree:"leafy",field:"garden",center:"column"},
+  modernvn:{g1:"#74a84e",g2:"#68a047",g3:"#5b8c3c",patch:"#80b45c",patch2:"#4f7f36",roadE:"#8a8a7a",road:"#cfc9b8",plaza:"#c9ccd0",ring:"#9a9ea4",wat1:"#7cc4ea",wat2:"#3d84bd",wall:"#f0ead8",wall2:"#e2d9c2",roof:"#b3502e",roof2:"#8f3a20",trim:"#7c4a21",house:"modern",tree:"leafy",field:"veg",center:"flag"},
+  warvn:{g1:"#7d9c4e",g2:"#70903f",g3:"#628234",patch:"#89a85c",patch2:"#55702f",roadE:"#a8823f",road:"#d9ba76",plaza:"#c4bfae",ring:"#9c988a",wat1:"#7cc4ea",wat2:"#3d84bd",wall:"#e8dcc0",wall2:"#d9c8a4",roof:"#8f4a2a",roof2:"#6e4525",trim:"#5d3a17",house:"vn",tree:"banyan",field:"rice",center:"flag"},
+  nature:{g1:"#6fae52",g2:"#62a047",g3:"#54903b",patch:"#7cb95e",patch2:"#4a8233",roadE:"#a8823f",road:"#d9ba76",plaza:"#bfc4cb",ring:"#878d96",wat1:"#7cc4ea",wat2:"#2f8ab5",wall:"#efe3c2",wall2:"#e2d3ac",roof:"#6e4525",roof2:"#5d3a17",trim:"#7c4a21",house:"timber",tree:"pine",field:"veg",center:"well"},
+  prehistoric:{g1:"#6d9c46",g2:"#61913e",g3:"#548034",patch:"#79ab52",patch2:"#4a7030",roadE:"#9c7a44",road:"#c9a86a",plaza:"#b8ac8e",ring:"#948a6e",wat1:"#7cc4ea",wat2:"#3d84bd",wall:"#b09a72",wall2:"#a08a62",roof:"#8a6d42",roof2:"#77592f",trim:"#5d4526",house:"tent",tree:"pine",field:"steppe",center:"fire"}
+};
+var ID_THEME={europe:"europe",china:"china",india:"india",sea:"sea",voyage:"voyage",
+  g6:"egypt",g6b:"greece",g6c:"vnancient",g6d:"prehistoric",g6e:"mesopotamia",g6f:"india",g6g:"china",g6h:"rome",g6i:"vnancient",g6j:"sea",g6k:"nature",g6l:"nature",g6m:"nature",
+  g7a:"vnfeudal",g7b:"vnfeudal",g7c:"japan",g7d:"steppe",g7e:"silk",g7f:"renaissance",g7g:"voyage",g7h:"africa",g7i:"americas",g7j:"oceania",g7k:"vnfeudal",g7l:"sea",
+  g8:"port19",g8b:"city19",g8c:"modernvn",g8d:"colonial",g8e:"renaissance",g8f:"modernvn",g8g:"vnfeudal",g8h:"port19",g8i:"japan",g8j:"nature",g8k:"nature",g8l:"oceania",g8m:"nature",
+  g9:"warvn",g9b:"warvn",g9c:"modernvn",g9d:"city19",g9e:"city19",g9f:"modernvn",g9g:"warvn",g9h:"city19",g9i:"africa",g9j:"modernvn",g9k:"vnfeudal",g9l:"port19",g9m:"nature"};
+function villageThemeFor(w){
+  var key=(w && ID_THEME[w.id]) || "europe";
+  var th=VTHEMES[key] || VTHEMES.europe;
+  th.k=key;
+  if(!th.css) th.css="linear-gradient(180deg,"+th.g1+" 0%,"+th.g2+" 55%,"+th.g3+" 100%)";
+  return th;
+}
+function villageSeedFor(w){
+  var s=w && w.grade ? w.grade*131+7 : 999;
+  if(w && w.id){ for(var i=0;i<w.id.length;i++) s+=w.id.charCodeAt(i)*37; }
+  return s;
+}
+function vFieldSvg(x,y,w,h,type,th){
+  var base = type==="wheat" ? "#caa64f" : (type==="rice" ? "#79a86b" : (type==="tea" ? "#4e7d3a" : (type==="nile" ? "#6f9c46" : "#5d8f3e")));
+  var s='<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="6" fill="'+base+'"/>';
+  var i, fx, fy;
+  if(type==="wheat"){
+    s+='<g stroke="#a9853a" stroke-width="3" opacity=".85">';
+    for(fx=x+16; fx<x+w-8; fx+=24) s+='<path d="M'+fx+' '+(y+h-8)+' V'+(y+10)+'"/>';
+    s+='</g><g fill="#e8c96a">';
+    for(i=0;i<8;i++) s+='<circle cx="'+(x+20+(i%4)*52)+'" cy="'+(y+24+Math.floor(i/4)*52)+'" r="4"/>';
+    s+='</g>';
+  } else if(type==="rice"){
+    s+='<rect x="'+(x+6)+'" y="'+(y+6)+'" width="'+(w-12)+'" height="'+(h-12)+'" rx="5" fill="#8fc7bd" opacity=".45"/><g stroke="#3e7d33" stroke-width="3" stroke-linecap="round">';
+    for(fy=y+22; fy<y+h-10; fy+=26){ for(fx=x+16; fx<x+w-10; fx+=30) s+='<path d="M'+fx+' '+fy+' q2 -10 -2 -15 M'+fx+' '+fy+' q5 -8 8 -11"/>'; }
+    s+='</g>';
+  } else if(type==="tea"){
+    s+='<g stroke="#3a6128" stroke-width="5" fill="none" opacity=".8">';
+    for(fy=y+20; fy<y+h-6; fy+=24) s+='<path d="M'+(x+8)+' '+fy+' q'+(w/4)+' -8 '+(w/2)+' 0 t'+(w/2)+' 0"/>';
+    s+='</g>';
+  } else {
+    s+='<g fill="#7fbf5a">';
+    for(fy=y+24; fy<y+h-8; fy+=34){ for(fx=x+22; fx<x+w-10; fx+=42) s+='<circle cx="'+fx+'" cy="'+fy+'" r="7"/>'; }
+    s+='</g>';
+    if(type==="nile") s+='<rect x="'+x+'" y="'+y+'" width="10" height="'+h+'" fill="#3d84bd" opacity=".8"/>';
+  }
+  s+='<g stroke="#8a6a42" stroke-width="4"><path d="M'+(x-4)+' '+(y-6)+' H'+(x+w+4)+'"/></g><g fill="#6e4f27">';
+  for(fx=x; fx<=x+w; fx+=52) s+='<rect x="'+fx+'" y="'+(y-16)+'" width="6" height="18"/>';
+  s+='</g></g>';
+  return s;
+}
+function vCenterSvg(th){
+  var c=th.center, s='<g transform="translate(750,470)">';
+  if(c==="fountain"){
+    s+='<circle cx="0" cy="12" r="36" fill="#8d97a5" stroke="#6e7784" stroke-width="5"/><circle cx="0" cy="12" r="26" fill="'+th.wat1+'"/><circle class="fv-ripple" cx="0" cy="12" r="17" fill="none" stroke="#dff6ff" stroke-width="2.2"/><rect x="-4" y="-16" width="8" height="26" rx="3" fill="#7d838d"/><circle cx="0" cy="-22" r="6" fill="#aeb6c0"/><g stroke="#bfe9ff" stroke-width="2.6" fill="none" stroke-linecap="round"><path class="fv-flow" d="M-3 -12 q-16 4 -20 16"/><path class="fv-flow" d="M3 -12 q16 4 20 16"/></g>';
+  } else if(c==="pagoda"){
+    s+='<rect x="-20" y="2" width="40" height="14" fill="#8d8271"/><polygon points="-30,2 0,-12 30,2" fill="'+th.roof+'"/><rect x="-14" y="-16" width="28" height="12" fill="'+th.wall+'"/><polygon points="-23,-16 0,-28 23,-16" fill="'+th.roof+'"/><rect x="-8" y="-32" width="16" height="10" fill="'+th.wall+'"/><polygon points="-15,-32 0,-42 15,-32" fill="'+th.roof2+'"/><rect x="-1.6" y="-52" width="3.2" height="11" fill="#ffd97a"/><circle cx="0" cy="-54" r="3" fill="#ffd97a"/>';
+  } else if(c==="stupa"){
+    s+='<rect x="-30" y="6" width="60" height="9" fill="#d9cdb2"/><rect x="-23" y="-3" width="46" height="9" fill="#e6dcc2"/><path d="M-17 12 a17 17 0 0 1 34 0 Z" fill="#f7f3e6" transform="translate(0,-15)"/><rect x="-1.6" y="-34" width="3.2" height="12" fill="#d9a83f"/><circle cx="0" cy="-37" r="3.4" fill="#f5b942"/>';
+  } else if(c==="shrine"){
+    s+='<rect x="-26" y="14" width="52" height="6" fill="#8a6a42"/><rect x="-21" y="-8" width="5" height="24" fill="#6e4f27"/><rect x="16" y="-8" width="5" height="24" fill="#6e4f27"/><path d="M-34 -6 Q0 -30 34 -6 Q16 -13 0 -13 Q-16 -13 -34 -6 Z" fill="'+th.roof+'"/><rect x="-9" y="0" width="18" height="14" fill="'+th.roof2+'"/><circle class="flicker" cx="0" cy="6" r="3" fill="#ffd97a"/>';
+  } else if(c==="obelisk"){
+    s+='<rect x="-20" y="8" width="40" height="10" fill="#b39a5f"/><polygon points="-8,8 -4,-38 4,-38 8,8" fill="#d9bc72"/><polygon points="-4,-38 0,-50 4,-38" fill="#f5b942"/><g stroke="#8a6d1f" stroke-width="1.8"><path d="M-3 -26 h6 M-3 -16 h6"/></g>';
+  } else if(c==="zig"){
+    s+='<rect x="-32" y="2" width="64" height="14" fill="#c9a86a"/><rect x="-23" y="-11" width="46" height="13" fill="#d4b878"/><rect x="-14" y="-24" width="28" height="13" fill="#e2c88f"/><rect x="-6" y="-36" width="12" height="12" fill="#f2ead8"/><polygon points="-9,-36 0,-44 9,-36" fill="'+th.roof+'"/>';
+  } else if(c==="column"){
+    s+='<rect x="-16" y="8" width="32" height="8" fill="#cac2ae"/><rect x="-6" y="-30" width="12" height="38" fill="#f7f3e6"/><g stroke="#d8d2c2" stroke-width="1.6"><path d="M-2 -30 V8 M2 -30 V8"/></g><rect x="-9" y="-36" width="18" height="6" fill="#e6e0cc"/><circle cx="0" cy="-44" r="6" fill="#d9c98a"/><path d="M0 -50 v-6 M-4 -53 h8" stroke="#d9c98a" stroke-width="2.4" stroke-linecap="round"/>';
+  } else if(c==="drum"){
+    s+='<g stroke="#6e4f27" stroke-width="4" stroke-linecap="round"><path d="M-16 16 L14 -8 M16 16 L-14 -8"/></g><circle cx="0" cy="-4" r="17" fill="#b0793a" stroke="#7a4a1e" stroke-width="3"/><circle cx="0" cy="-4" r="10" fill="#c98d45"/><path d="M0 -11 l2 4.4 4.8.6 -3.5 3.3 1 4.7 -4.3 -2.4 -4.3 2.4 1 -4.7 -3.5 -3.3 4.8 -.6 Z" fill="#7a4a1e"/>';
+  } else if(c==="fire"){
+    s+='<g fill="#8d97a5"><circle cx="-16" cy="12" r="5"/><circle cx="0" cy="16" r="5.4"/><circle cx="16" cy="12" r="5"/><circle cx="-8" cy="17" r="4.4"/><circle cx="9" cy="17" r="4.4"/></g><g stroke="#6e4f27" stroke-width="4.4" stroke-linecap="round"><path d="M-12 14 L10 4 M12 14 L-10 4"/></g><path class="flicker" d="M0 -14 C7 -4 9 2 0 12 C-9 2 -7 -4 0 -14 Z" fill="#ff9d45"/><path class="flicker" d="M0 -5 C4 0 4 5 0 10 C-4 5 -4 0 0 -5 Z" fill="#ffd97a"/>';
+  } else if(c==="totem"){
+    s+='<rect x="-7" y="-38" width="14" height="52" rx="3" fill="#8a5a34"/><g fill="#6e4525"><path d="M-7 -30 l-14 -6 3 10 Z"/><path d="M7 -30 l14 -6 -3 10 Z"/></g><circle cx="-3" cy="-18" r="2" fill="#ffd97a"/><circle cx="3" cy="-18" r="2" fill="#ffd97a"/><path d="M-4 -8 h8" stroke="#ffd97a" stroke-width="2"/><circle cx="0" cy="4" r="3" fill="#ff9d9d"/>';
+  } else if(c==="well"){
+    s+='<circle cx="0" cy="10" r="15" fill="#8d97a5" stroke="#6e7784" stroke-width="4"/><circle cx="0" cy="9" r="9" fill="#2c4a66"/><rect x="-19" y="-14" width="4.4" height="26" fill="#6e4f27"/><rect x="15" y="-14" width="4.4" height="26" fill="#6e4f27"/><polygon points="-24,-12 0,-25 24,-12" fill="'+th.roof+'"/>';
+  } else { /* flag */
+    s+='<rect x="-17" y="12" width="34" height="6" rx="2" fill="#8d97a5"/><rect x="-1.8" y="-58" width="3.6" height="72" fill="#d8d8d8"/><g class="flagWave"><path d="M1.8 -58 l30 6 -30 7 Z" fill="#d64541"/></g><circle cx="0" cy="-61" r="3.2" fill="#ffd97a"/>';
+  }
+  return s+'</g>';
+}
+function villageBgSvg(th, seed, uid){
+  function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
+  var s='<svg width="1500" height="950" viewBox="0 0 1500 950" aria-hidden="true">'
+  +'<defs><linearGradient id="'+uid+'Ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+th.g1+'"/><stop offset=".55" stop-color="'+th.g2+'"/><stop offset="1" stop-color="'+th.g3+'"/></linearGradient>'
+  +'<linearGradient id="'+uid+'Water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+th.wat1+'"/><stop offset="1" stop-color="'+th.wat2+'"/></linearGradient></defs>'
+  +'<rect width="1500" height="950" fill="url(#'+uid+'Ground)"/>';
+  var i, px, py;
+  s+='<g fill="'+th.patch+'" opacity=".5">';
+  for(i=0;i<8;i++){ px=90+rnd()*1320; py=70+rnd()*810; s+='<ellipse cx="'+px+'" cy="'+py+'" rx="'+(70+rnd()*110)+'" ry="'+(26+rnd()*30)+'"/>'; }
+  s+='</g><g fill="'+th.patch2+'" opacity=".45">';
+  for(i=0;i<6;i++){ px=90+rnd()*1320; py=70+rnd()*810; s+='<ellipse cx="'+px+'" cy="'+py+'" rx="'+(60+rnd()*100)+'" ry="'+(22+rnd()*26)+'"/>'; }
+  s+='</g>';
+  if(th.field!=="steppe"){
+    s+=vFieldSvg(390,660,210,130,th.field,th);
+    s+=vFieldSvg(30,640,170,160,th.field==="rice"?"veg":th.field,th);
+    s+=vFieldSvg(850,58,350,82,th.field==="wheat"?"wheat":"veg",th);
+  }
+  var pondRx = th.k==="egypt"||th.k==="mesopotamia"||th.k==="silk"||th.k==="africa" ? 46 : 66;
+  s+='<ellipse cx="70" cy="58" rx="'+pondRx+'" ry="'+(pondRx*0.55)+'" fill="url(#'+uid+'Water)"/><ellipse cx="52" cy="48" rx="'+(pondRx*0.4)+'" ry="7" fill="#ffffff" opacity=".65"/>';
+  if(th.sea){
+    s+='<ellipse cx="1415" cy="895" rx="95" ry="50" fill="url(#'+uid+'Water)"/><ellipse cx="1380" cy="878" rx="34" ry="8" fill="#ffffff" opacity=".6"/>'
+      +'<g transform="translate(1418,892)"><path d="M-26 8 h52 l-8 10 H-18 Z" fill="#6e4525"/><rect x="-1.6" y="-24" width="3.2" height="30" fill="#5d3a17"/><path d="M1.6 -24 L20 4 H1.6 Z" fill="#f2eee0"/><path d="M-1.6 -18 L-15 4 H-1.6 Z" fill="#e8dcc0"/></g>';
+  } else {
+    s+='<ellipse cx="1435" cy="908" rx="72" ry="36" fill="url(#'+uid+'Water)"/><ellipse cx="1412" cy="896" rx="26" ry="6" fill="#ffffff" opacity=".6"/>';
+  }
+  var roads="M30 470 H1470 M750 40 V920 M170 470 V210 M560 470 V120 M1330 470 V230 M300 470 V600 M1290 470 V800 M700 470 V830 M920 470 V540 M520 470 V330 M1060 470 V720";
+  s+='<g fill="none" stroke-linecap="round"><path d="'+roads+'" stroke="'+th.roadE+'" stroke-width="46"/><path d="'+roads+'" stroke="'+th.road+'" stroke-width="38"/><path d="'+roads+'" stroke="#ffffff" stroke-width="38" stroke-dasharray="2 34" opacity=".28"/></g>';
+  s+='<g><circle cx="750" cy="470" r="118" fill="'+th.plaza+'"/><circle cx="750" cy="470" r="118" fill="none" stroke="'+th.ring+'" stroke-width="5"/><circle cx="750" cy="470" r="86" fill="none" stroke="'+th.ring+'" stroke-width="3" opacity=".65"/>'
+    +'<g fill="'+th.ring+'" opacity=".5"><circle cx="706" cy="426" r="5"/><circle cx="794" cy="426" r="5"/><circle cx="706" cy="514" r="5"/><circle cx="794" cy="514" r="5"/><circle cx="750" cy="382" r="5"/><circle cx="750" cy="558" r="5"/></g></g>'
+    + vCenterSvg(th);
+  var lampPos=[[648,372],[852,372],[648,568],[852,568]];
+  s+='<g>';
+  lampPos.forEach(function(lp){ s+='<rect x="'+(lp[0]-1.6)+'" y="'+(lp[1]-26)+'" width="3.2" height="26" fill="#3a342c"/><circle class="flicker" cx="'+lp[0]+'" cy="'+(lp[1]-30)+'" r="4" fill="#ffd97a"/><circle cx="'+lp[0]+'" cy="'+(lp[1]-30)+'" r="9" fill="#ffd97a" opacity=".18"/>'; });
+  s+='</g>';
+  s+='<g>';
+  [930,1014,1098].forEach(function(sx,idx){
+    var awn = idx%2 ? th.roof2 : th.roof;
+    s+='<g><rect x="'+sx+'" y="368" width="5" height="40" fill="#6e4f27"/><rect x="'+(sx+58)+'" y="368" width="5" height="40" fill="#6e4f27"/>'
+      +'<polygon points="'+(sx-8)+',370 '+(sx+72)+',370 '+(sx+60)+',346 '+(sx+4)+',346" fill="'+awn+'" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/>'
+      +'<path d="M'+(sx+14)+' 346 L'+(sx+22)+' 370 M'+(sx+32)+' 346 L'+(sx+40)+' 370 M'+(sx+50)+' 346 L'+(sx+56)+' 370" stroke="#f5efe0" stroke-width="4" opacity=".7"/>'
+      +'<rect x="'+sx+'" y="398" width="64" height="9" rx="2" fill="#8a6535"/><g transform="translate('+sx+',394)"><circle cx="10" cy="0" r="4.6" fill="#d64541"/><circle cx="22" cy="1" r="4.6" fill="#f2c14e"/><circle cx="36" cy="0" r="4.6" fill="#7fbf5a"/><circle cx="50" cy="1" r="4.6" fill="#e88ca0"/></g></g>';
+  });
+  s+='</g>';
+  var fcols=["#ffd97a","#ff9d9d","#f5f0ff","#a5f3ea"];
+  s+='<g>';
+  for(i=0;i<40;i++){ px=30+rnd()*1440; py=50+rnd()*870; s+='<path d="M'+px+' '+py+' q1 -10 -3 -15 M'+(px+6)+' '+py+' q0 -11 3 -16" stroke="'+th.patch2+'" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="'+(px+13)+'" cy="'+(py-3)+'" r="2.3" fill="'+fcols[i%4]+'"/>'; }
+  s+='</g></svg>';
+  return s;
+}
+function vHouseSvg(th, v){
+  var W=118+(v*10), H=104+(v*6), roof=v%2?th.roof2:th.roof, wall=v%2?th.wall2:th.wall, wall2=th.wall2, trim=th.trim;
+  var sh='<ellipse cx="60" cy="106" rx="52" ry="4.4" fill="rgba(0,0,0,.25)"/>';
+  var inner="";
+  if(th.house==="timber"){
+    inner=sh+'<rect x="22" y="52" width="76" height="54" fill="'+wall+'"/><g stroke="'+trim+'" stroke-width="4"><path d="M22 52 H98 M22 106 H98 M22 52 V106 M98 52 V106 M60 52 V106 M22 79 H98"/></g><polygon points="12,52 60,13 108,52" fill="'+roof+'"/><rect x="82" y="21" width="10" height="19" fill="#8d97a5"/><path d="M52 106 V84 a8 8 0 0 1 16 0 V106 Z" fill="#5d3a17"/><rect x="30" y="61" width="13" height="13" fill="#ffd97a" stroke="'+trim+'" stroke-width="2.4"/><rect x="77" y="61" width="13" height="13" fill="#ffd97a" stroke="'+trim+'" stroke-width="2.4"/>';
+  } else if(th.house==="china"){
+    inner=sh+'<rect x="20" y="56" width="80" height="50" fill="'+wall+'"/><path d="M6 58 L22 36 H98 L114 58 L102 58 L106 48 H14 L18 58 Z" fill="'+th.roof+'"/><path d="M36 36 L45 22 H75 L84 36 Z" fill="'+th.roof+'"/><rect x="52" y="80" width="16" height="26" fill="#a83226"/><rect x="29" y="66" width="13" height="13" fill="#ffd97a" stroke="'+trim+'" stroke-width="2.2"/><rect x="78" y="66" width="13" height="13" fill="#ffd97a" stroke="'+trim+'" stroke-width="2.2"/><circle cx="24" cy="62" r="4" fill="#d64541"/><circle cx="96" cy="62" r="4" fill="#d64541"/>';
+  } else if(th.house==="india"){
+    inner=sh+'<rect x="24" y="50" width="72" height="56" fill="'+wall+'"/><rect x="19" y="43" width="82" height="8" fill="'+roof+'"/><path d="M60 43 c-11 -2 -15 -11 -13 -21 c7 -5 19 -5 26 0 c2 10 -2 19 -13 21 Z" fill="'+th.roof2+'"/><circle cx="60" cy="15" r="3.4" fill="#f5b942"/><path d="M52 106 V82 a8 9 0 0 1 16 0 V106 Z" fill="#6e4525"/><path d="M31 74 a5.4 6.4 0 0 1 11 0 V84 H31 Z" fill="#ffd97a"/><path d="M78 74 a5.4 6.4 0 0 1 11 0 V84 H78 Z" fill="#ffd97a"/>';
+  } else if(th.house==="stilt"){
+    inner=sh+'<g fill="#6e4f27"><rect x="30" y="72" width="6" height="34"/><rect x="84" y="72" width="6" height="34"/><rect x="57" y="76" width="6" height="30"/></g><rect x="19" y="66" width="82" height="7" fill="#8a6535"/><rect x="26" y="38" width="68" height="29" fill="'+wall+'"/><polygon points="11,40 60,7 109,40" fill="'+roof+'"/><g stroke="#8a6535" stroke-width="2.6"><path d="M44 106 l14 -26 M50 106 l13 -24"/></g><rect x="53" y="48" width="14" height="19" fill="#5d3a17"/><rect x="31" y="47" width="11" height="11" fill="#ffd97a" opacity=".9"/>';
+  } else if(th.house==="mud"){
+    inner=sh+'<rect x="22" y="48" width="76" height="58" fill="'+wall+'"/><rect x="17" y="41" width="86" height="8" fill="'+trim+'"/>'+(v===1?'<path d="M42 41 a18 13 0 0 1 36 0 Z" fill="'+th.wall2+'"/>':'')+'<path d="M52 106 V82 a8 8 0 0 1 16 0 V106 Z" fill="#4a3418"/><rect x="31" y="60" width="10" height="12" fill="#5d4a26"/><rect x="79" y="60" width="10" height="12" fill="#5d4a26"/>';
+  } else if(th.house==="classical"){
+    inner=sh+'<rect x="18" y="96" width="84" height="6" fill="#d8d2c2"/><rect x="23" y="88" width="74" height="8" fill="#e6e0cc"/><rect x="26" y="36" width="68" height="52" fill="'+wall+'"/><g fill="#fbf8ee"><rect x="31" y="40" width="7" height="48"/><rect x="46" y="40" width="7" height="48"/><rect x="67" y="40" width="7" height="48"/><rect x="82" y="40" width="7" height="48"/></g><rect x="20" y="32" width="80" height="7" fill="#e6e0cc"/><polygon points="13,32 60,10 107,32" fill="'+roof+'"/><rect x="54" y="58" width="12" height="30" fill="#5d4a26"/>';
+  } else if(th.house==="vn"){
+    inner=sh+'<rect x="24" y="58" width="72" height="48" fill="'+wall+'"/><path d="M8 60 Q60 20 112 60 Q94 49 60 51 Q26 49 8 60 Z" fill="'+roof+'"/><rect x="52" y="80" width="16" height="26" fill="#5d3a17"/><rect x="31" y="66" width="13" height="13" fill="#ffd97a" stroke="'+trim+'" stroke-width="2.2"/><rect x="76" y="66" width="13" height="13" fill="#ffd97a" stroke="'+trim+'" stroke-width="2.2"/><path d="M24 58 h72" stroke="'+trim+'" stroke-width="3"/>';
+  } else if(th.house==="japan"){
+    inner=sh+'<rect x="24" y="54" width="72" height="52" fill="'+wall+'"/><g stroke="'+trim+'" stroke-width="3"><path d="M24 54 H96 M24 106 H96 M48 54 V106 M72 54 V106"/></g><path d="M8 56 L24 34 H96 L112 56 L100 56 L104 46 H16 L20 56 Z" fill="'+th.roof+'"/><rect x="52" y="78" width="16" height="28" fill="#f5efe0" stroke="'+trim+'" stroke-width="2.2"/><rect x="30" y="64" width="12" height="12" fill="#ffd97a" opacity=".85"/>';
+  } else if(th.house==="yurt"){
+    inner=sh+'<path d="M20 106 V68 a40 27 0 0 1 80 0 V106 Z" fill="'+wall+'"/><polygon points="13,70 60,29 107,70" fill="'+roof+'"/><rect x="57" y="20" width="6" height="13" fill="#8d97a5"/><path d="M20 82 H100 M20 94 H100" stroke="#c9b184" stroke-width="2.6"/><rect x="52" y="82" width="16" height="24" fill="#a83226"/><circle cx="60" cy="52" r="4.6" fill="#f5b942"/>';
+  } else if(th.house==="hut"){
+    inner=sh+'<ellipse cx="60" cy="84" rx="37" ry="24" fill="'+wall+'"/><polygon points="14,74 60,24 106,74" fill="'+roof+'"/><g stroke="#93702f" stroke-width="2.4" opacity=".7"><path d="M34 52 L60 24 L86 52 M26 64 L60 24 L94 64"/></g><path d="M52 106 V84 a8 8 0 0 1 16 0 V106 Z" fill="#3a2410"/>';
+  } else if(th.house==="adobe"){
+    inner=sh+'<polygon points="28,106 36,44 84,44 92,106" fill="'+wall+'"/><rect x="32" y="34" width="56" height="10" fill="'+wall2+'"/><g stroke="#948a6e" stroke-width="2.4" opacity=".8"><path d="M34 62 H86 M32 80 H88 M31 96 H89"/></g><path d="M52 106 V78 a8 8 0 0 1 16 0 V106 Z" fill="#2e2416"/><rect x="40" y="52" width="9" height="10" fill="#2e2416"/>';
+  } else if(th.house==="brick"){
+    inner=sh+'<rect x="24" y="38" width="72" height="68" fill="'+wall+'"/><g stroke="rgba(0,0,0,.16)" stroke-width="2"><path d="M24 58 H96 M24 78 H96 M24 96 H96"/></g><polygon points="17,39 60,13 103,39" fill="'+roof+'"/><rect x="80" y="19" width="10" height="18" fill="#7d838d"/><g fill="#5d3a17"><circle class="fv-smoke" cx="85" cy="13" r="4.6"/><circle class="fv-smoke s2" cx="88" cy="10" r="5.6"/></g><rect x="31" y="48" width="12" height="13" fill="#ffd97a" stroke="'+trim+'" stroke-width="2"/><rect x="77" y="48" width="12" height="13" fill="#ffd97a" stroke="'+trim+'" stroke-width="2"/><rect x="31" y="72" width="12" height="13" fill="#e8f2ff" stroke="'+trim+'" stroke-width="2"/><path d="M53 106 V80 a7 7 0 0 1 14 0 V106 Z" fill="#3a2c1c"/>';
+  } else if(th.house==="modern"){
+    inner=sh+'<rect x="26" y="32" width="68" height="74" fill="'+wall+'"/><rect x="20" y="25" width="80" height="8" fill="'+roof+'"/><rect x="33" y="42" width="14" height="14" fill="#9fc6e8" stroke="'+trim+'" stroke-width="2"/><rect x="73" y="42" width="14" height="14" fill="#9fc6e8" stroke="'+trim+'" stroke-width="2"/><rect x="33" y="66" width="14" height="14" fill="#9fc6e8" stroke="'+trim+'" stroke-width="2"/><rect x="53" y="78" width="14" height="28" fill="#5d3a17"/><rect x="26" y="62" width="68" height="3.4" fill="'+trim+'" opacity=".6"/>';
+  } else if(th.house==="tent"){
+    inner=sh+'<polygon points="13,106 60,32 107,106" fill="'+wall+'"/><g stroke="'+trim+'" stroke-width="3" stroke-linecap="round"><path d="M60 32 L34 82 M60 32 L86 82 M60 32 V66"/></g><polygon points="45,106 60,64 75,106" fill="#2e2113"/><g fill="#8d97a5"><circle cx="22" cy="104" r="4"/><circle cx="99" cy="104" r="4.6"/></g>';
+  } else { /* port warehouse */
+    inner=sh+'<rect x="14" y="54" width="92" height="52" fill="'+wall+'"/><g stroke="'+trim+'" stroke-width="3.4"><path d="M14 54 H106 M14 106 H106 M14 54 V106 M106 54 V106"/></g><polygon points="7,54 60,25 113,54" fill="'+roof+'"/><rect x="44" y="70" width="32" height="36" fill="#5d3a17"/><path d="M44 70 L76 106 M76 70 L44 106" stroke="#3a2410" stroke-width="3"/><rect x="16" y="88" width="15" height="14" rx="2" fill="#b98a1d"/><rect x="90" y="88" width="15" height="14" rx="2" fill="#96622c"/>';
+  }
+  return '<svg width="'+W+'" height="'+H+'" viewBox="0 0 120 112">'+inner+'</svg>';
+}
+function vTreeSvg(th, v){
+  if(th.tree==="palm") return '<svg width="62" height="86" viewBox="0 0 62 86"><ellipse cx="31" cy="82" rx="17" ry="3.4" fill="rgba(0,0,0,.28)"/><path d="M29 82 C27 58 28 40 33 24" stroke="#7a5a34" stroke-width="6" fill="none" stroke-linecap="round"/><g stroke="#2c8a50" stroke-width="4.6" fill="none" stroke-linecap="round"><path d="M33 24 Q16 12 5 20"/><path d="M33 24 Q30 6 42 3"/><path d="M33 24 Q48 12 58 19"/><path d="M33 24 Q20 22 12 30"/><path d="M33 24 Q46 24 53 31"/></g><circle cx="29" cy="28" r="3.6" fill="#8a5a2b"/><circle cx="37" cy="29" r="3.2" fill="#a06c35"/></svg>';
+  if(th.tree==="sakura") return '<svg width="58" height="66" viewBox="0 0 58 66"><ellipse cx="29" cy="62" rx="16" ry="3.4" fill="rgba(0,0,0,.28)"/><rect x="26" y="40" width="6" height="21" rx="2" fill="#5a3d22"/><circle cx="17" cy="28" r="13" fill="#e88ca0"/><circle cx="40" cy="24" r="14" fill="#f0a3b5"/><circle cx="29" cy="14" r="11" fill="#f5b8c6"/><circle cx="21" cy="20" r="2.4" fill="#fff0f3"/><circle cx="38" cy="30" r="2.2" fill="#fff0f3"/><circle cx="45" cy="44" r="2" fill="#f5b8c6"/><circle cx="12" cy="48" r="1.8" fill="#f5b8c6"/></svg>';
+  if(th.tree==="bamboo") return '<svg width="46" height="72" viewBox="0 0 46 72"><ellipse cx="23" cy="68" rx="15" ry="3.2" fill="rgba(0,0,0,.26)"/><g stroke="#3e8a4f" stroke-width="4.6" stroke-linecap="round"><path d="M12 68 V16 M23 68 V8 M34 68 V20"/></g><g stroke="#7fbf5a" stroke-width="2.6" stroke-linecap="round"><path d="M12 22 q-8 -3 -11 -9 M23 16 q7 -5 12 -4 M34 28 q8 -2 10 -8 M23 30 q-8 -1 -12 -6"/></g><g stroke="#2c6a3c" stroke-width="1.8"><path d="M12 34 H12 M23 28 H23 M34 40 H34"/></g></svg>';
+  if(th.tree==="banyan") return '<svg width="72" height="68" viewBox="0 0 72 68"><ellipse cx="36" cy="64" rx="22" ry="3.6" fill="rgba(0,0,0,.28)"/><path d="M32 64 V34 M40 64 V34 M36 64 V30" stroke="#6e4f27" stroke-width="5" stroke-linecap="round"/><g stroke="#7a5a34" stroke-width="2.2" opacity=".8"><path d="M14 30 V48 M58 30 V46 M24 34 V50"/></g><circle cx="16" cy="26" r="13" fill="#1d6a3c"/><circle cx="36" cy="18" r="15" fill="#227544"/><circle cx="56" cy="26" r="13" fill="#1d6a3c"/><circle cx="36" cy="28" r="11" fill="#2c8a50"/></svg>';
+  if(th.tree==="acacia") return '<svg width="70" height="62" viewBox="0 0 70 62"><ellipse cx="35" cy="58" rx="19" ry="3.4" fill="rgba(0,0,0,.28)"/><path d="M35 58 V34 M35 40 L22 28 M35 38 L49 27" stroke="#6e4f27" stroke-width="4.4" fill="none" stroke-linecap="round"/><ellipse cx="35" cy="22" rx="30" ry="9" fill="#5d8a38"/><ellipse cx="24" cy="18" rx="16" ry="6" fill="#6f9c46"/><ellipse cx="47" cy="18" rx="15" ry="6" fill="#67953c"/></svg>';
+  if(th.tree==="pine") return '<svg width="48" height="64" viewBox="0 0 48 64"><ellipse cx="24" cy="60" rx="15" ry="3.4" fill="rgba(0,0,0,.3)"/><rect x="21" y="44" width="6" height="16" rx="2" fill="#5a3d22"/><path d="M24 2 L39 27 H31 L42 46 H6 L17 27 H9 Z" fill="#14532d"/><path d="M24 2 L39 27 H31 L42 46 H24 Z" fill="#1d6a3c"/><path d="M24 8 L31 21 H24 Z" fill="#2c8a50"/></svg>';
+  return '<svg width="54" height="62" viewBox="0 0 54 62"><ellipse cx="27" cy="58" rx="16" ry="3.4" fill="rgba(0,0,0,.3)"/><rect x="24" y="40" width="6" height="18" rx="2" fill="#5a3d22"/><circle cx="18" cy="27" r="13" fill="#175c33"/><circle cx="36" cy="23" r="15" fill="#1d6a3c"/><circle cx="27" cy="14" r="11" fill="#258049"/><circle cx="21" cy="19" r="3" fill="#ffd97a" opacity=".85"/><circle cx="35" cy="29" r="2.6" fill="#ff9d9d" opacity=".85"/></svg>';
+}
+function vRockSvg(){ return '<svg width="46" height="30" viewBox="0 0 46 30"><ellipse cx="23" cy="27" rx="19" ry="2.8" fill="rgba(0,0,0,.3)"/><path d="M5 27 L12 10 L24 4 L36 9 L42 27 Z" fill="#5b6a8c"/><path d="M12 10 L24 4 L36 9 L30 27 L14 27 Z" fill="#71809f"/><path d="M24 4 L36 9 L30 27 Z" fill="#8494b3"/></svg>'; }
+function vTuftSvg(){ return '<svg width="40" height="26" viewBox="0 0 40 26"><path d="M6 26 q1 -12 -4 -18 M13 26 q0 -13 4 -19 M20 26 q-1 -11 2 -18 M27 26 q1 -12 6 -17 M34 26 q0 -10 -3 -15" stroke="#2c8a50" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="10" cy="12" r="2.6" fill="#ffd97a"/><circle cx="24" cy="9" r="2.4" fill="#ff9d9d"/><circle cx="33" cy="14" r="2.2" fill="#a5f3ea"/></svg>'; }
+function vPropSvg(th, kind){
+  if(kind===0){ /* cột đèn / đèn lồng theo thời kỳ */
+    var asia = th.house==="china"||th.house==="japan"||th.house==="vn"||th.house==="stilt";
+    return '<svg width="30" height="58" viewBox="0 0 30 58"><ellipse cx="15" cy="55" rx="10" ry="2.6" fill="rgba(0,0,0,.3)"/><rect x="13.4" y="16" width="3.2" height="39" fill="#2e2a26"/>'+(asia?'<rect x="7" y="2" width="16" height="13" rx="4" fill="#d64541"/><path d="M15 15 v4" stroke="#8a2323" stroke-width="2"/><circle class="flicker" cx="15" cy="8.5" r="3" fill="#ffd97a"/>':'<rect x="9" y="0" width="12" height="14" rx="2" fill="#3a342c" stroke="#15120e" stroke-width="1.4"/><circle class="flicker" cx="15" cy="7" r="3.4" fill="#ffd97a"/><circle cx="15" cy="7" r="8.4" fill="#ffd97a" opacity=".18"/>')+'</svg>';
+  }
+  if(kind===1){ /* xe / thùng hàng */
+    return '<svg width="64" height="44" viewBox="0 0 64 44"><ellipse cx="32" cy="41" rx="26" ry="3" fill="rgba(0,0,0,.28)"/><rect x="10" y="12" width="38" height="17" rx="3" fill="#96622c"/><path d="M10 20 H48" stroke="#6e4f27" stroke-width="3"/><circle cx="18" cy="33" r="7.4" fill="#5d3a17"/><circle cx="18" cy="33" r="3" fill="#c9a24a"/><circle cx="42" cy="33" r="7.4" fill="#5d3a17"/><circle cx="42" cy="33" r="3" fill="#c9a24a"/><path d="M48 16 L60 10" stroke="#6e4f27" stroke-width="3.6" stroke-linecap="round"/><circle cx="22" cy="7" r="5" fill="#d64541"/><circle cx="33" cy="6" r="5.4" fill="#f2c14e"/><rect x="40" y="2" width="11" height="10" rx="2" fill="#7fb6d9"/></svg>';
+  }
+  return '<svg width="52" height="40" viewBox="0 0 52 40"><ellipse cx="26" cy="37" rx="21" ry="2.8" fill="rgba(0,0,0,.28)"/><rect x="4" y="20" width="19" height="15" rx="2" fill="#a87f45"/><path d="M4 27 H23" stroke="#7a5a2b" stroke-width="2.6"/><ellipse cx="38" cy="22" rx="9" ry="3.4" fill="#6e4f27"/><rect x="29" y="22" width="18" height="13" fill="#96622c"/><ellipse cx="38" cy="35" rx="9" ry="3.4" fill="#5d3a17"/><rect x="14" y="6" width="17" height="13" rx="2" fill="#8a6535"/><path d="M14 12 H31" stroke="#6e4f27" stroke-width="2.4"/></svg>';
+}
+function villageDecor(box, th, rnd, placeFn, placeBigFn, artHtml){
+  var plan=["house","tree","prop","tree","house","tuft","tree","house","prop","tree","rock","house","tree","prop","house","tree","tuft","house","tree","prop","tree","house","rock","tree","prop","art"];
+  for(var i=0;i<plan.length;i++){
+    var kind=plan[i];
+    var d=document.createElement("div"); d.className="decor";
+    var dp = kind==="house" ? placeBigFn() : placeFn();
+    d.style.left=dp.x+"px"; d.style.top=dp.y+"px";
+    if(kind==="house") d.innerHTML=vHouseSvg(th, Math.floor(rnd()*3));
+    else if(kind==="tree") d.innerHTML=vTreeSvg(th, Math.floor(rnd()*2));
+    else if(kind==="prop") d.innerHTML=vPropSvg(th, i%3);
+    else if(kind==="rock") d.innerHTML=vRockSvg();
+    else if(kind==="art") d.innerHTML='<div style="background:linear-gradient(180deg, rgba(24,32,66,.88), rgba(6,8,20,.88)); border:1px solid rgba(255,217,122,.35); border-radius:12px; padding:6px; display:inline-block; box-shadow:0 6px 14px rgba(0,0,0,.4)">'+artHtml+'</div>';
+    else d.innerHTML=vTuftSvg();
+    box.appendChild(d);
+  }
+}
+
 function buildWorld(era){
-  $("worldBg").style.background = era.scene;
+  var vth=villageThemeFor(era);
+  $("worldBg").style.background = vth.css;
+  $("worldBg").innerHTML = villageBgSvg(vth, (S.era+1)*77+13, "e");
   var box=$("worldItems"); box.innerHTML="";
   var seed=(S.era+1)*77+13;
   function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
@@ -3608,21 +3957,23 @@ function buildWorld(era){
     while(hitsZone(x-34, y-70, x+34, y+6) && tries<80);
     return {x:x, y:y};
   }
+  function placeDecorBig(){
+    var x=750, y=500, tries=0;
+    do{ x=90+rnd()*1320; y=180+rnd()*720; tries++; }
+    while(hitsZone(x-82, y-130, x+82, y+8) && tries<120);
+    return {x:x, y:y};
+  }
+  function placeDecorBig(){
+    var x=750, y=500, tries=0;
+    do{ x=90+rnd()*1320; y=180+rnd()*720; tries++; }
+    while(hitsZone(x-82, y-130, x+82, y+8) && tries<120);
+    return {x:x, y:y};
+  }
   var treeSvg='<svg width="48" height="62" viewBox="0 0 48 62"><ellipse cx="24" cy="58" rx="15" ry="3.4" fill="rgba(0,0,0,.3)"/><rect x="21" y="42" width="6" height="16" rx="2" fill="#5a3d22"/><path d="M24 2 L39 26 H31 L42 44 H6 L17 26 H9 Z" fill="#14532d"/><path d="M24 2 L39 26 H31 L42 44 H24 Z" fill="#1d6a3c"/><path d="M24 8 L31 20 H24 Z" fill="#2c8a50"/></svg>';
   var tree2Svg='<svg width="54" height="60" viewBox="0 0 54 60"><ellipse cx="27" cy="56" rx="16" ry="3.4" fill="rgba(0,0,0,.3)"/><rect x="24" y="38" width="6" height="18" rx="2" fill="#5a3d22"/><circle cx="18" cy="26" r="13" fill="#175c33"/><circle cx="36" cy="22" r="15" fill="#1d6a3c"/><circle cx="27" cy="13" r="11" fill="#258049"/><circle cx="21" cy="18" r="3" fill="#ffd97a" opacity=".85"/><circle cx="35" cy="28" r="2.6" fill="#ff9d9d" opacity=".85"/></svg>';
   var rockSvg='<svg width="46" height="30" viewBox="0 0 46 30"><ellipse cx="23" cy="27" rx="19" ry="2.8" fill="rgba(0,0,0,.3)"/><path d="M5 27 L12 10 L24 4 L36 9 L42 27 Z" fill="#5b6a8c"/><path d="M12 10 L24 4 L36 9 L30 27 L14 27 Z" fill="#71809f"/><path d="M24 4 L36 9 L30 27 Z" fill="#8494b3"/></svg>';
   var tuftSvg='<svg width="40" height="26" viewBox="0 0 40 26"><path d="M6 26 q1 -12 -4 -18 M13 26 q0 -13 4 -19 M20 26 q-1 -11 2 -18 M27 26 q1 -12 6 -17 M34 26 q0 -10 -3 -15" stroke="#2c8a50" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="10" cy="12" r="2.6" fill="#ffd97a"/><circle cx="24" cy="9" r="2.4" fill="#ff9d9d"/><circle cx="33" cy="14" r="2.2" fill="#a5f3ea"/></svg>';
-  for(var i=0;i<20;i++){
-    var d=document.createElement("div"); d.className="decor";
-    var dp=placeDecor();
-    d.style.left=dp.x+"px"; d.style.top=dp.y+"px";
-    var kind=i%4;
-    if(kind===0){ d.innerHTML='<div style="background:linear-gradient(180deg, rgba(24,32,66,.88), rgba(6,8,20,.88)); border:1px solid rgba(255,217,122,.35); border-radius:12px; padding:6px; display:inline-block; box-shadow:0 6px 14px rgba(0,0,0,.4)">'+era.art+'</div>'; }
-    else if(kind===1){ d.innerHTML=(i%8===1)?tree2Svg:treeSvg; }
-    else if(kind===2){ d.innerHTML=rockSvg; }
-    else { d.innerHTML=tuftSvg; }
-    box.appendChild(d);
-  }
+  villageDecor(box, vth, rnd, placeDecor, placeDecorBig, era.art);
   if(era.landmark){
     var lm=document.createElement("div"); lm.className="decor landmark";
     lm.style.left=(era.landmarkPos?era.landmarkPos.x:1080)+"px";
@@ -10171,7 +10522,9 @@ function startGPlay(){
   toast("Đã tới "+w.name+"! Tìm 10 điểm ? và thu hồi "+w.artifact+".");
 }
 function buildGWorld(w){
-  $("gWorldBg").style.background=w.scene;
+  var vth=villageThemeFor(w);
+  $("gWorldBg").style.background=vth.css;
+  $("gWorldBg").innerHTML=villageBgSvg(vth, villageSeedFor(w), "g");
   var box=$("gWorldItems"); box.innerHTML="";
   var seed=(w.grade*131)+7; for(var hi=0; hi<w.id.length; hi++) seed+=w.id.charCodeAt(hi)*37;
   function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
@@ -10188,17 +10541,7 @@ function buildGWorld(w){
   var tree2Svg='<svg width="54" height="60" viewBox="0 0 54 60"><ellipse cx="27" cy="56" rx="16" ry="3.4" fill="rgba(0,0,0,.3)"/><rect x="24" y="38" width="6" height="18" rx="2" fill="#5a3d22"/><circle cx="18" cy="26" r="13" fill="#175c33"/><circle cx="36" cy="22" r="15" fill="#1d6a3c"/><circle cx="27" cy="13" r="11" fill="#258049"/><circle cx="21" cy="18" r="3" fill="#ffd97a" opacity=".85"/><circle cx="35" cy="28" r="2.6" fill="#ff9d9d" opacity=".85"/></svg>';
   var rockSvg='<svg width="46" height="30" viewBox="0 0 46 30"><ellipse cx="23" cy="27" rx="19" ry="2.8" fill="rgba(0,0,0,.3)"/><path d="M5 27 L12 10 L24 4 L36 9 L42 27 Z" fill="#5b6a8c"/><path d="M12 10 L24 4 L36 9 L30 27 L14 27 Z" fill="#71809f"/><path d="M24 4 L36 9 L30 27 Z" fill="#8494b3"/></svg>';
   var tuftSvg='<svg width="40" height="26" viewBox="0 0 40 26"><path d="M6 26 q1 -12 -4 -18 M13 26 q0 -13 4 -19 M20 26 q-1 -11 2 -18 M27 26 q1 -12 6 -17 M34 26 q0 -10 -3 -15" stroke="#2c8a50" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="10" cy="12" r="2.6" fill="#ffd97a"/><circle cx="24" cy="9" r="2.4" fill="#ff9d9d"/><circle cx="33" cy="14" r="2.2" fill="#a5f3ea"/></svg>';
-  for(var i=0; i<20; i++){
-    var d=document.createElement("div"); d.className="decor";
-    var dp=placeDecor();
-    d.style.left=dp.x+"px"; d.style.top=dp.y+"px";
-    var kind=i%4;
-    if(kind===0){ d.innerHTML='<div style="background:linear-gradient(180deg, rgba(24,32,66,.88), rgba(6,8,20,.88)); border:1px solid rgba(255,217,122,.35); border-radius:12px; padding:6px; display:inline-block; box-shadow:0 6px 14px rgba(0,0,0,.4)">'+w.art+'</div>'; }
-    else if(kind===1){ d.innerHTML=(i%8===1)?tree2Svg:treeSvg; }
-    else if(kind===2){ d.innerHTML=rockSvg; }
-    else { d.innerHTML=tuftSvg; }
-    box.appendChild(d);
-  }
+  villageDecor(box, vth, rnd, placeDecor, placeDecorBig, w.art);
   if(w.landmark){
     var lm=document.createElement("div"); lm.className="decor landmark";
     lm.style.left=(w.landmarkPos?w.landmarkPos.x:1080)+"px";
@@ -11304,12 +11647,25 @@ function exAutoCostume(text){
 
 /* ---------- Ý 6: HIỆU ỨNG THỜI TIẾT TRONG MAP ---------- */
 /* Thời tiết của mỗi vùng đất được định sẵn theo chính vùng đất đó (mưa, nắng,
-   tuyết hay sương mù); trời mưa thì Nhà Du Hành tự che ô khi đi trong map. */
+   tuyết hay sương mù); trời mưa thì Nhà Du Hành tự che ô khi đi trong map.
+   Mưa rất hiếm — tỉ lệ đúng 1 trên 10 vùng đất — và CHỈ rơi ở nơi hợp khí hậu:
+   các vùng sa mạc / khô hạn (Ai Cập bên sông Nin, Lưỡng Hà, Con đường Tơ lụa qua
+   sa mạc Gô-bi, Sahara – Mali) không bao giờ có mưa, lúc nào cũng nắng khô;
+   thảo nguyên Mông Cổ khô cũng không mưa nhưng mùa đông có tuyết. Tuyết chỉ rơi
+   ở nơi thật sự lạnh, sương mù chỉ ở nơi ẩm — không còn cảnh sa mạc có mưa. */
+var WX_ALWAYS_SUN={g6:1, g6e:1, g7e:1, g7h:1}; /* sa mạc: nắng quanh năm — không mưa, không tuyết, không sương mù */
+var WX_NO_RAIN={g7d:1}; /* thảo nguyên Mông Cổ khô: không mưa (nhưng có tuyết mùa đông) */
+var WX_SNOW_OK={g7d:1, g7c:1, g8b:1, g9e:1, europe:1, china:1, g6m:1, g8j:1}; /* nơi đủ lạnh mới có tuyết */
 function wxTypeFor(key){
-  var h=0; key=String(key||"");
+  key=String(key||"");
+  if(WX_ALWAYS_SUN[key]) return "sun";
+  var h=0;
   for(var i=0;i<key.length;i++) h=(h*31+key.charCodeAt(i))>>>0;
   var r=h%10;
-  return r<4 ? "sun" : (r<7 ? "rain" : (r<9 ? "fog" : "snow"));
+  if(r===9) return WX_NO_RAIN[key] ? "sun" : "rain"; /* mưa: đúng 1 trên 10 vùng đất hợp khí hậu */
+  if(r===8) return WX_SNOW_OK[key] ? "snow" : "sun";
+  if(r===7) return "fog";
+  return "sun";
 }
 function applyWeather(layerId, chipId, heroId, key){
   var layer=$(layerId); if(!layer) return;
@@ -11661,6 +12017,75 @@ var DIARY_ENTRIES=[
   {title:"Sông Mê Kông — dòng sông chín rồng", tag:"Địa lí Việt Nam · Sông ngòi", text:"Sông Mê Kông là một trong những con sông lớn nhất thế giới: dài khoảng 4.500 km, chảy qua 6 nước là Trung Quốc, Mi-an-ma, Lào, Thái Lan, Cam-pu-chia và Việt Nam. Vào nước ta, sông chia thành hai nhánh chính là sông Tiền và sông Hậu, rồi đổ ra biển bằng nhiều cửa — xưa gọi là Cửu Long (chín rồng). Lượng phù sa khổng lồ của Mê Kông đã bồi đắp nên đồng bằng sông Cửu Long, vựa lúa lớn nhất của Việt Nam."},
   {title:"Năm 1492 — chuyến hải trình làm thay đổi bản đồ thế giới", tag:"Lịch sử thế giới · Thời kỳ Phát kiến địa lí", text:"Năm 1492, nhà hàng hải Cô-lôm-bô (Christopher Columbus) dẫn đoàn thuyền của Tây Ban Nha vượt Đại Tây Dương để tìm đường sang Ấn Độ. Sau hơn hai tháng lênh đênh, đoàn thuyền đặt chân lên một vùng đất hoàn toàn mới với người châu Âu: châu Mỹ. Chuyến đi mở đầu thời kỳ Phát kiến địa lí — các châu lục được nối liền, nhưng cũng mở ra giai đoạn thực dân hóa đầy đau thương cho các dân tộc bản địa."}
 ];
+/* NHÂN VẬT NỔI BẬT của từng trang nhật ký — song song với DIARY_ENTRIES:
+   trang nào mở là nhân vật của đúng thời kỳ đó hiện lên trong trang, vẽ bằng
+   khuôn personSvg chung của game (chớp mắt, đầu nghiêng, tay đung đưa) cộng
+   cử chỉ riêng theo trường gest: gest-wave = vẫy tay chào · gest-bow = cúi
+   chào · gest-nod = gật đầu · gest-point = chỉ tay về phía trước. Lời thoại
+   là câu nói nổi tiếng của nhân vật (Bà Triệu, Nguyễn Trãi, Bác Hồ…) hoặc
+   lời tự giới thiệu bám đúng sự kiện trong trang nhật ký. */
+var DIARY_FIGURES=[
+  {name:"Vua Hùng Vương", role:"Vị vua dựng nước Văn Lang", gest:"gest-bow",
+   line:"Ta là Hùng Vương. Nước Văn Lang là nhà nước đầu tiên của người Việt — các con nhớ công ơn dựng nước nhé!",
+   look:{robe:"#a83226", trim:"#f5b942", stripe:"#f5b942", hat:'<path d="M29.5 25 Q29.5 10.5 45 10.5 Q60.5 10.5 60.5 25 L52.5 19.5 L45 24.5 L37.5 19.5 Z" fill="#b98a1d"/><circle cx="45" cy="9" r="2.6" fill="#f5b942"/>'}},
+  {name:"An Dương Vương", role:"Vua Âu Lạc · xây thành Cổ Loa", gest:"gest-point",
+   line:"Thành Cổ Loa của ta có ba vòng thành xoáy ốc và chiếc nỏ thần bắn một phát trăm mũi tên. Nhưng nhớ nhé: giữ nước thì lúc nào cũng phải cảnh giác!",
+   look:{robe:"#1f6f6b", trim:"#f5b942", hat:'<path d="M29.5 25 Q29.5 10.5 45 10.5 Q60.5 10.5 60.5 25 L52.5 19.5 L45 24.5 L37.5 19.5 Z" fill="#8a6d1f"/><circle cx="45" cy="9" r="2.6" fill="#ffd97a"/>', prop:'<path d="M60 58 L79 47 M60 58 L76 71" stroke="#7a4a21" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M79 47 l-7 .8 M79 47 l-.8 7" stroke="#d9d9d9" stroke-width="2.2" fill="none" stroke-linecap="round"/>'}},
+  {name:"Bà Triệu", role:"Nữ anh hùng khởi nghĩa năm 248", gest:"gest-wave",
+   line:"Tôi muốn cưỡi cơn gió mạnh, đạp đường sóng dữ, chém cá kình ở biển Đông — chứ không chịu cúi đầu làm tì thiếp cho người ta!",
+   look:{shield:true, robe:"#c0452f", trim:"#f5b942", sleeve:"#8a3324", pants:"#5b3a8a", shoe:"#3a2410", hat:'<circle cx="45" cy="9.5" r="5.5" fill="#2b1a12"/><path d="M29 26.5 Q29 12.5 45 12.5 Q61 12.5 61 26.5 Q45 20 29 26.5 Z" fill="#2b1a12"/><rect x="28.5" y="23" width="33" height="3.4" rx="1.7" fill="#b98a1d"/>'}},
+  {name:"Lý Nam Đế", role:"Lý Bí · lập nước Vạn Xuân năm 544", gest:"gest-bow",
+   line:"Ta là Lý Bí. Ta đặt tên nước là Vạn Xuân — mong đất nước trường tồn như mùa xuân mãi mãi!",
+   look:{robe:"#7a4a12", stripe:"#f5b942", hat:'<rect x="30.5" y="10.5" width="29" height="9.5" rx="4" fill="#12203a"/><circle cx="45" cy="9" r="2.6" fill="#12203a"/><rect x="24" y="15" width="7" height="4.6" rx="2.3" fill="#12203a"/><rect x="59" y="15" width="7" height="4.6" rx="2.3" fill="#12203a"/>'}},
+  {name:"Khúc Thừa Dụ", role:"Người giành lại quyền tự chủ năm 905", gest:"gest-nod",
+   line:"Ta là Khúc Thừa Dụ. Năm 905, ta giành lại quyền tự cai quản đất nước một cách hòa bình, mở đầu thời kỳ tự chủ cho người Việt.",
+   look:{robe:"#5b6fa6", hat:'<path d="M29 25.5 Q29 12.5 45 12.5 Q61 12.5 61 25.5 Q45 19.5 29 25.5 Z" fill="#3a3f55"/>'}},
+  {name:"Đinh Bộ Lĩnh", role:"Đinh Tiên Hoàng · lập nước Đại Cồ Việt", gest:"gest-wave",
+   line:"Hồi nhỏ ta chăn trâu, lấy bông lau làm cờ tập trận. Lớn lên ta dẹp yên 12 sứ quân và cho đúc đồng tiền đầu tiên của nước ta đấy!",
+   look:{robe:"#2e7d4f", trim:"#f5b942", hat:'<path d="M29.5 25 Q29.5 10.5 45 10.5 Q60.5 10.5 60.5 25 L52.5 19.5 L45 24.5 L37.5 19.5 Z" fill="#b98a1d"/><circle cx="45" cy="9" r="2.6" fill="#f5b942"/>', prop:'<rect x="66" y="46" width="3" height="34" rx="1.5" fill="#8a5a34"/><path d="M69 47 q9 -3.5 13 1.5 q-6.5 4 -13 2.5z" fill="#e8e2d0"/>'}},
+  {name:"Lê Hoàn", role:"Lê Đại Hành · thắng quân Tống năm 981", gest:"gest-point",
+   line:"Ta là Lê Hoàn. Ta đánh tan quân Tống xâm lược, rồi tự mình xuống ruộng cày trong lễ tịch điền để khuyến khích nhà nông.",
+   look:{shield:true, robe:"#9aa5b8", trim:"#5b6fa6", sleeve:"#5b6fa6", pants:"#3a3f55", shoe:"#141428", hat:'<path d="M29.5 25.5 Q29.5 12 45 12 Q60.5 12 60.5 25.5 Q45 19.5 29.5 25.5 Z" fill="#5b6fa6"/><rect x="28" y="23" width="34" height="3" rx="1.5" fill="#3f4a63"/>'}},
+  {name:"Lý Thái Tổ", role:"Lý Công Uẩn · ban Chiếu dời đô năm 1010", gest:"gest-bow",
+   line:"Ta dời đô về Đại La vì nơi ấy là thắng địa: đất rộng, dân giàu, muôn vật tốt tươi. Thấy rồng vàng bay lên, ta đặt tên là Thăng Long!",
+   look:{robe:"#a83226", stripe:"#f5b942", trim:"#f5b942", hat:'<rect x="30.5" y="10.5" width="29" height="9.5" rx="4" fill="#7c1d12"/><circle cx="45" cy="9" r="2.6" fill="#f5b942"/><rect x="24" y="15" width="7" height="4.6" rx="2.3" fill="#7c1d12"/><rect x="59" y="15" width="7" height="4.6" rx="2.3" fill="#7c1d12"/>'}},
+  {name:"Thầy Chu Văn An", role:"Thầy dạy ở Quốc Tử Giám", gest:"gest-nod",
+   line:"Ta là Chu Văn An, thầy dạy ở Quốc Tử Giám — trường đại học đầu tiên của nước ta. Ham học là con đường nên người đấy, các con ạ!",
+   look:{robe:"#3f5a46", beard:'<path d="M35.5 37.5 Q45 53 54.5 37.5 Q52.5 48 45 49.5 Q37.5 48 35.5 37.5 Z" fill="#cfd4dc"/>', hat:'<rect x="30.5" y="10.5" width="29" height="9.5" rx="4" fill="#1d2b22"/><circle cx="45" cy="9" r="2.6" fill="#1d2b22"/>', prop:'<rect x="57" y="56" width="16" height="24" rx="2" fill="#f2f0e4" transform="rotate(10 65 68)"/><rect x="57" y="56" width="16" height="4" fill="#3f5a46" transform="rotate(10 65 68)"/>'}},
+  {name:"Trần Hưng Đạo", role:"Hưng Đạo Vương · thắng trận Bạch Đằng 1288", gest:"gest-point",
+   line:"Ta cho đóng cọc nhọn dưới sông Bạch Đằng, dụ thuyền giặc vào bãi cọc khi thủy triều rút — giặc Nguyên – Mông tan tác!",
+   look:{shield:true, robe:"#8a5a34", trim:"#c7cede", sleeve:"#6e4525", pants:"#3a3f55", shoe:"#141428", beard:'<path d="M35.5 37.5 Q45 53 54.5 37.5 Q52.5 48 45 49.5 Q37.5 48 35.5 37.5 Z" fill="#2b1a12"/>', hat:'<path d="M29.5 25.5 Q29.5 12 45 12 Q60.5 12 60.5 25.5 Q45 19.5 29.5 25.5 Z" fill="#5b4632"/><rect x="28" y="23" width="34" height="3" rx="1.5" fill="#3f3125"/><path d="M45 11 q8 -5.5 13 -3 q-6 3.5 -7.5 8 Z" fill="#b03a2e"/>'}},
+  {name:"Nguyễn Trãi", role:"Tác giả Bình Ngô đại cáo", gest:"gest-bow",
+   line:"“Việc nhân nghĩa cốt ở yên dân.” Ta viết Bình Ngô đại cáo để tuyên cáo thắng lợi của khởi nghĩa Lam Sơn với toàn dân.",
+   look:{robe:"#31517d", beard:'<path d="M36.5 37.5 Q45 51 53.5 37.5 Q51.5 46.5 45 48 Q38.5 46.5 36.5 37.5 Z" fill="#3a2c1c"/>', hat:'<rect x="30.5" y="10.5" width="29" height="9.5" rx="4" fill="#12203a"/><circle cx="45" cy="9" r="2.6" fill="#12203a"/>', prop:'<rect x="57" y="56" width="16" height="24" rx="2" fill="#f2f0e4" transform="rotate(10 65 68)"/><rect x="63.8" y="56" width="2.4" height="24" fill="#b98a1d" transform="rotate(10 65 68)"/>'}},
+  {name:"Lê Thánh Tông", role:"Vị vua ban hành luật Hồng Đức", gest:"gest-nod",
+   line:"Dưới triều ta, Đại Việt thịnh trị: có bản đồ Hồng Đức của cả nước và bộ luật Hồng Đức tiến bộ, bảo vệ cả quyền lợi của phụ nữ.",
+   look:{robe:"#8a1f2d", stripe:"#f5b942", hat:'<path d="M29.5 25 Q29.5 10.5 45 10.5 Q60.5 10.5 60.5 25 L52.5 19.5 L45 24.5 L37.5 19.5 Z" fill="#b98a1d"/><circle cx="45" cy="9" r="2.6" fill="#f5b942"/>'}},
+  {name:"Quang Trung", role:"Nguyễn Huệ · đại phá quân Thanh năm 1789", gest:"gest-wave",
+   line:"Ta cho quân ăn Tết sớm rồi hành quân thần tốc: chỉ 5 ngày Tết, quân Tây Sơn đã đánh tan 29 vạn quân Thanh ở Ngọc Hồi — Đống Đa!",
+   look:{shield:true, robe:"#b03a2e", trim:"#f5b942", sleeve:"#8a2b20", pants:"#3a3f55", shoe:"#141428", hat:'<path d="M29.5 25.5 Q29.5 12 45 12 Q60.5 12 60.5 25.5 Q45 19.5 29.5 25.5 Z" fill="#6e1f16"/><rect x="28" y="23" width="34" height="3" rx="1.5" fill="#4a140d"/><path d="M45 11 q8 -5.5 13 -3 q-6 3.5 -7.5 8 Z" fill="#f5b942"/>'}},
+  {name:"Vua Gia Long", role:"Nguyễn Ánh · quốc hiệu “Việt Nam” năm 1804", gest:"gest-nod",
+   line:"Ta là Nguyễn Ánh, lập triều Nguyễn. Năm 1804, quốc hiệu “Việt Nam” chính thức ra đời — cái tên thân thuộc của đất nước ta ngày nay.",
+   look:{robe:"#274156", stripe:"#f5b942", hat:'<rect x="30.5" y="10.5" width="29" height="9.5" rx="4" fill="#12202f"/><circle cx="45" cy="9" r="2.6" fill="#f5b942"/><rect x="24" y="15" width="7" height="4.6" rx="2.3" fill="#12202f"/><rect x="59" y="15" width="7" height="4.6" rx="2.3" fill="#12202f"/>'}},
+  {name:"Nguyễn Tri Phương", role:"Vị tướng giữ Đà Nẵng năm 1858", gest:"gest-point",
+   line:"Năm 1858, liên quân Pháp — Tây Ban Nha nổ súng tấn công Đà Nẵng. Ta chỉ huy quân dân ta kiên cường chống giữ nhiều tháng trời.",
+   look:{robe:"#4a3b2a", trim:"#b98a1d", beard:'<path d="M36.5 37.5 Q45 51 53.5 37.5 Q51.5 46.5 45 48 Q38.5 46.5 36.5 37.5 Z" fill="#241a10"/>', hat:'<rect x="30.5" y="10.5" width="29" height="9.5" rx="4" fill="#241a10"/><circle cx="45" cy="9" r="2.6" fill="#241a10"/>'}},
+  {name:"Nguyễn Tất Thành", role:"Người thanh niên ra đi tìm đường cứu nước năm 1911", gest:"gest-wave",
+   line:"Năm 1911, tôi rời bến Nhà Rồng, nhận làm phụ bếp trên tàu để ra nước ngoài tìm đường cứu nước. Tôi chính là Bác Hồ sau này đấy!",
+   look:{robe:"#d9d2bd", sleeve:"#c9c0a4", pants:"#3a3f55", prop:'<rect x="59" y="65" width="17" height="13" rx="2.5" fill="#8a5a34"/><rect x="64.5" y="59.5" width="6" height="6" rx="2.5" fill="none" stroke="#8a5a34" stroke-width="2.2"/>'}},
+  {name:"Chủ tịch Hồ Chí Minh", role:"Đọc Tuyên ngôn Độc lập năm 1945", gest:"gest-wave",
+   line:"“Tất cả mọi người đều sinh ra có quyền bình đẳng — quyền sống, quyền tự do và quyền mưu cầu hạnh phúc.” Ngày 2/9/1945, nước Việt Nam độc lập ra đời!",
+   look:{robe:"#6b6242", sleeve:"#5b543a", beard:'<path d="M36.5 37.5 Q45 51 53.5 37.5 Q51.5 46.5 45 48 Q38.5 46.5 36.5 37.5 Z" fill="#e8e6df"/>'}},
+  {name:"Đại tướng Võ Nguyên Giáp", role:"Tổng tư lệnh · Đại thắng mùa Xuân 1975", gest:"gest-point",
+   line:"Mùa xuân 1975, quân ta thần tốc tiến công: Tây Nguyên, Huế — Đà Nẵng, rồi Chiến dịch Hồ Chí Minh lịch sử. Ngày 30/4, đất nước hoàn toàn thống nhất!",
+   look:{robe:"#4a5d23", sleeve:"#41511e", pants:"#37451a", hat:'<path d="M29 23 Q29 11 45 11 Q61 11 61 23 L61 25 L29 25 Z" fill="#4a5d23"/><rect x="26.5" y="22.5" width="37" height="3.6" rx="1.8" fill="#37451a"/><circle cx="45" cy="16.5" r="2.5" fill="#d43a2e"/>'}},
+  {name:"Lão ngư Cửu Long", role:"Người lái đò trên sông Mê Kông", gest:"gest-wave",
+   line:"Sông Mê Kông chảy qua 6 nước rồi vào đất ta, chia thành sông Tiền và sông Hậu, đổ ra biển bằng chín cửa — nên mới gọi là Cửu Long, chín con rồng!",
+   look:{robe:"#2e6f8e", sleeve:"#265f7a", hat:'<path d="M45 5.5 L65 24.5 L25 24.5 Z" fill="#d9b96a"/><rect x="23.5" y="23.6" width="43" height="3.2" rx="1.6" fill="#b98a1d"/>', prop:'<rect x="65" y="50" width="4.6" height="31" rx="2.3" fill="#8a5a34" transform="rotate(13 67 65)"/><path d="M75.5 76 q5.5 6.5 1 12 q-6.5 -2 -5.5 -9.5z" fill="#8a5a34"/>'}},
+  {name:"Cô-lôm-bô", role:"Nhà hàng hải · năm 1492 tìm ra châu Mỹ", gest:"gest-point",
+   line:"Năm 1492, ta vượt Đại Tây Dương để tìm đường sang Ấn Độ — nào ngờ đặt chân lên một châu lục hoàn toàn mới với người châu Âu: châu Mỹ!",
+   look:{robe:"#274156", stripe:"#f5b942", beard:'<path d="M36.5 37.5 Q45 51 53.5 37.5 Q51.5 46.5 45 48 Q38.5 46.5 36.5 37.5 Z" fill="#4a3220"/>', hat:'<path d="M27.5 25 Q27.5 10 45 10 Q62.5 10 62.5 25 L53.5 19 L45 23.5 L36.5 19 Z" fill="#1b2c40"/>', prop:'<rect x="57" y="56" width="16" height="24" rx="2" fill="#efe3c2" transform="rotate(10 65 68)"/><path d="M60 63 q5 -3 10 0 M60 70 q5 -3 10 0" stroke="#b98a1d" stroke-width="1.6" fill="none" transform="rotate(10 65 68)"/>'}}
+];
 function diaryUnlockedCount(){
   var c=(EX.diary && EX.diary.correct) || 0;
   var n=Math.floor(c/DIARY_PER_PAGE);
@@ -11691,6 +12116,41 @@ function openDiary(){
   if(EX.diary && EX.diary.seen<u){ EX.diary.seen=u; saveProgress(); }
   refreshDiaryBtn();
 }
+/* Khung nhân vật nổi bật của 1 trang nhật ký. Trang đã mở: nhân vật thật của
+   thời kỳ đó (personSvg + cử chỉ riêng), xuất hiện với animation-delay tăng
+   dần theo số trang cho cảm giác các nhân vật lần lượt bước ra chào; bấm vào
+   nhân vật để nhân vật nhảy ăn mừng (xem diaryNpcTap). Trang chưa mở: cùng
+   một khung nhưng nhân vật là bóng mờ "???" chưa lộ diện. */
+function diaryFigHtml(i, unlocked, delay){
+  var f=DIARY_FIGURES[i]; if(!f) return "";
+  var dl=' style="animation-delay:'+delay+'s"';
+  if(!unlocked){
+    return '<div class="dnpc mystery"'+dl+'><div class="dnpc-fig char">'
+      + personSvg({skin:"#454b66", neck:"#3a405a", robe:"#23233f", sleeve:"#23233f", pants:"#1a1a2e", shoe:"#101020", hat:'<text x="45" y="24" text-anchor="middle" font-size="17" font-weight="900" fill="#8a93b8">?</text>'})
+      + '<div class="dnpc-shadow"></div><span class="dnpc-name">???</span></div>'
+      + '<div class="dnpc-body"><div class="dnpc-role">⭐ NHÂN VẬT NỔI BẬT CỦA THỜI KỲ NÀY</div>'
+      + '<div class="dnpc-line">Một nhân vật nổi bật của thời kỳ này đang chờ bạn ở trang này… Mở khóa trang để gặp và nghe họ kể chuyện nhé!</div></div></div>';
+  }
+  return '<div class="dnpc"'+dl+'><div class="dnpc-fig char '+f.gest+'" data-dnpc="'+i+'" role="button" tabindex="0" title="Bấm để '+f.name+' chào bạn">'
+    + personSvg(f.look)
+    + '<div class="dnpc-shadow"></div><span class="dnpc-name">'+f.name+'</span></div>'
+    + '<div class="dnpc-body"><div class="dnpc-role">⭐ NHÂN VẬT NỔI BẬT · '+f.role+'</div>'
+    + '<div class="dnpc-line">“'+f.line+'”</div>'
+    + '<div class="dnpc-hint">👆 Bấm vào nhân vật để họ chào bạn</div></div></div>';
+}
+/* Bấm (hoặc gõ Enter/phím cách) vào nhân vật trong nhật ký: nhân vật nhảy lên
+   ăn mừng 2 nhịp, bong bóng lời thoại nảy theo, kèm tiếng click của game. */
+function diaryNpcTap(fig){
+  if(!fig) return;
+  sndClick();
+  fig.classList.remove("cheer");
+  void fig.offsetWidth;
+  fig.classList.add("cheer");
+  var wrap=fig.parentNode;
+  var line=wrap ? wrap.querySelector(".dnpc-line") : null;
+  if(line){ line.classList.remove("pop"); void line.offsetWidth; line.classList.add("pop"); }
+  setTimeout(function(){ fig.classList.remove("cheer"); }, 1250);
+}
 function renderDiary(){
   var u=diaryUnlockedCount(), total=DIARY_ENTRIES.length;
   var c=(EX.diary && EX.diary.correct) || 0;
@@ -11708,11 +12168,11 @@ function renderDiary(){
   DIARY_ENTRIES.forEach(function(en, i){
     if(i<u){
       var isNew=(i===u-1 && seen<u);
-      html+='<div class="story-item'+(isNew ? " newpage" : "")+'"><h4>Trang '+(i+1)+": "+en.title+(isNew ? '<span class="diary-newtag">Trang mới!</span>' : "")+'</h4><div class="diary-tag">'+en.tag+'</div><div>'+en.text+"</div></div>";
+      html+='<div class="story-item'+(isNew ? " newpage" : "")+'"><h4>Trang '+(i+1)+": "+en.title+(isNew ? '<span class="diary-newtag">Trang mới!</span>' : "")+'</h4><div class="diary-tag">'+en.tag+'</div>'+diaryFigHtml(i, true, Math.min(i*0.09, 1.1))+'<div>'+en.text+"</div></div>";
     } else if(i===u){
-      html+='<div class="story-item locked"><h4>Trang '+(i+1)+": ???</h4><div>Trang này chưa được viết. Hãy trả lời đúng thêm "+need+" câu nữa trong các thời kỳ, thế giới mở hoặc trận Boss để Nhà Du Hành viết tiếp trang này.</div></div>";
+      html+='<div class="story-item locked"><h4>Trang '+(i+1)+": ???</h4>"+diaryFigHtml(i, false, Math.min(i*0.09, 1.1))+'<div>Trang này chưa được viết. Hãy trả lời đúng thêm '+need+' câu nữa trong các thời kỳ, thế giới mở hoặc trận Boss để Nhà Du Hành viết tiếp trang này.</div></div>';
     } else {
-      html+='<div class="story-item locked"><h4>Trang '+(i+1)+": ???</h4><div>Trang này còn nằm ở phía trước của chuyến đi — hãy mở các trang trước đã, cứ đúng "+DIARY_PER_PAGE+" câu là nhật ký lại viết thêm 1 trang.</div></div>";
+      html+='<div class="story-item locked"><h4>Trang '+(i+1)+": ???</h4>"+diaryFigHtml(i, false, Math.min(i*0.09, 1.1))+'<div>Trang này còn nằm ở phía trước của chuyến đi — hãy mở các trang trước đã, cứ đúng '+DIARY_PER_PAGE+' câu là nhật ký lại viết thêm 1 trang.</div></div>';
     }
   });
   var list=$("diaryList"); if(list) list.innerHTML=html;
@@ -11726,6 +12186,16 @@ $("dailyHubBtn").addEventListener("click", function(){ sndClick(); openGHub(); }
 $("badgesHomeBtn").addEventListener("click", backHome);
 $("badgesHubBtn").addEventListener("click", function(){ sndClick(); openGHub(); });
 $("diaryBtn").addEventListener("click", function(){ sndClick(); openDiary(); });
+$("diaryList").addEventListener("click", function(ev){
+  var t=ev.target, fig=null;
+  while(t && t!==this){ if(t.classList && t.classList.contains("dnpc-fig") && t.hasAttribute("data-dnpc")){ fig=t; break; } t=t.parentNode; }
+  if(fig) diaryNpcTap(fig);
+});
+$("diaryList").addEventListener("keydown", function(ev){
+  if(ev.key!=="Enter" && ev.key!==" ") return;
+  var t=ev.target;
+  if(t && t.classList && t.classList.contains("dnpc-fig") && t.hasAttribute("data-dnpc")){ ev.preventDefault(); diaryNpcTap(t); }
+});
 $("diaryHomeBtn").addEventListener("click", backHome);
 $("diaryHubBtn").addEventListener("click", function(){ sndClick(); openGHub(); });
 refreshDiaryBtn();
@@ -11747,6 +12217,390 @@ $("shopStyleBtn").addEventListener("click", function(){ sndClick(); openStyleMen
 $("wmapHomeBtn").addEventListener("click", backHome);
 $("wmapHubBtn").addEventListener("click", function(){ sndClick(); openGHub(); });
 buildWheel();
+
+/* ================= MAP DEMO: LÀNG TRUNG CỔ CHÂU ÂU =================
+   Map mẫu vẽ chi tiết kiểu top-down như ảnh làng Greenvale: quảng trường lát đá
+   với đài phun nước ở giữa, sông + thác + cầu gỗ phía đông, chợ phiên, nhà thờ,
+   lò rèn, cối xay gió, ruộng điền trang và đường đất. Người chơi đi tự do bằng
+   WASD / nút ảo, trả lời 5 câu về châu Âu trung đại. Demo độc lập: không lưu
+   vào tiến độ hành trình chính. */
+var VQ=[
+ {q:"Ở Tây Âu thời trung đại, đơn vị kinh tế – xã hội cơ bản ở nông thôn, do một lãnh chúa làm chủ và gồm đất của lãnh chúa cùng đất khẩu phần của nông nô, được gọi là:",
+  opts:["Thành thị","Điền trang (lãnh địa)","Phường hội","Chợ phiên"], ans:1,
+  explain:"Điền trang là đơn vị kinh tế – chính trị cơ bản của chế độ phong kiến Tây Âu: lãnh chúa nắm đất đai và quyền cai trị, nông nô nhận đất khẩu phần để cày cấy và phải làm nghĩa vụ với lãnh chúa.",
+  beat:{who:"Trưởng làng Aldric", good:"Đúng rồi! Cả làng ta sống trong điền trang của lãnh chúa — đất đai, nhà thờ, chợ và cả cây cầu này đều thuộc quyền của ngài.", bad:"Chưa đúng đâu. Chợ phiên chỉ là nơi buôn bán theo kỳ. Đơn vị mà cả làng ta thuộc về là điền trang của lãnh chúa cơ."}},
+ {q:"Ở các thành thị Tây Âu trung đại, thợ thủ công và thương nhân cùng nghề thường liên kết với nhau thành tổ chức nào để bảo vệ quyền lợi và quy định chất lượng hàng hóa?",
+  opts:["Phường hội","Điền trang","Hiệp sĩ đoàn","Tăng lữ"], ans:0,
+  explain:"Phường hội là tổ chức của thợ thủ công (và thương hội của thương nhân) ở thành thị trung đại: phường hội đặt ra quy chế về chất lượng sản phẩm, giá cả, giờ giấc và việc học nghề.",
+  beat:{who:"Bà Marta, chủ sạp chợ", good:"Chính xác! Sạp bánh của ta cũng thuộc phường hội thợ làm bánh — bánh thiếu cân là bị phạt ngay đấy.", bad:"Sai rồi cháu. Tổ chức của thợ thủ công và thương nhân thành thị là phường hội — chính họ trông coi chợ phiên này."}},
+ {q:"Tổ chức tôn giáo nào có quyền lực rất lớn ở Tây Âu thời trung đại, đứng đầu là Giáo hoàng ở Rô-ma?",
+  opts:["Giáo hội Thiên chúa giáo","Giáo hội Chính thống giáo phương Đông","Hồi giáo","Phật giáo"], ans:0,
+  explain:"Thời trung đại, Giáo hội Thiên chúa giáo đứng đầu là Giáo hoàng chi phối đời sống tinh thần và cả chính trị Tây Âu: nhà thờ có mặt ở mọi làng xã, giáo sĩ là tầng lớp có học vấn cao nhất.",
+  beat:{who:"Trưởng làng Aldric", good:"Đúng vậy! Nhà thờ làng ta thuộc Giáo hội Thiên chúa — tiếng chuông của nó gọi cả làng đi lễ mỗi chủ nhật.", bad:"Chưa đúng. Ở Tây Âu trung đại, Giáo hội Thiên chúa giáo do Giáo hoàng đứng đầu mới là thế lực tôn giáo lớn nhất."}},
+ {q:"Nông nô sống trong điền trang phong kiến có nghĩa vụ chủ yếu nào đối với lãnh chúa?",
+  opts:["Chỉ phải đi lính khi có chiến tranh","Lao động không công trên phần đất của lãnh chúa và nộp tô, thuế","Không phải làm gì, được tự do hoàn toàn","Chỉ trông coi chợ phiên cho lãnh chúa"], ans:1,
+  explain:"Nông nô bị gắn chặt với đất đai của điền trang: họ nhận đất khẩu phần để tự canh tác, nhưng phải lao động không công (lao dịch) trên phần đất của lãnh chúa và nộp nhiều thứ tô, thuế.",
+  beat:{who:"Bà Marta, chủ sạp chợ", good:"Đúng rồi! Bác nông dân ngoài ruộng kia mỗi tuần phải dành mấy ngày làm không công trên đất của lãnh chúa, lại còn nộp tô bằng thóc nữa.", bad:"Chưa đúng đâu cháu. Nông nô không hề tự do — họ phải lao dịch trên đất của lãnh chúa và nộp tô thuế nặng nề lắm."}},
+ {q:"Hiệp sĩ — tầng lớp vũ sĩ chuyên nghiệp của xã hội phong kiến Tây Âu — có nhiệm vụ chính là:",
+  opts:["Buôn bán tại các chợ phiên","Chiến đấu để bảo vệ lãnh chúa và lãnh địa","Cày cấy trên đất khẩu phần","Xây dựng nhà thờ cho làng"], ans:1,
+  explain:"Hiệp sĩ là vũ sĩ phục vụ lãnh chúa: được cấp đất (thái ấp) để đổi lấy nghĩa vụ quân sự — chiến đấu bảo vệ lãnh chúa, lâu đài và lãnh địa khi có chiến tranh.",
+  beat:{who:"Trưởng làng Aldric", good:"Chính xác! Hiệp sĩ canh cây cầu này chính là người của lãnh chúa — nhờ có họ mà đoàn buôn qua sông được an toàn.", bad:"Sai rồi. Hiệp sĩ không cày ruộng hay buôn bán — họ là vũ sĩ, nhiệm vụ là cầm gươm bảo vệ lãnh chúa và lãnh địa."}}
+];
+var VST=[{x:750,y:368,label:"Đài phun nước"},{x:1042,y:428,label:"Chợ phiên"},{x:235,y:292,label:"Nhà thờ làng"},{x:655,y:606,label:"Ruộng điền trang"},{x:1152,y:478,label:"Cầu qua sông"}];
+var VNPC=[
+ {x:648,y:548,who:"elder",name:"Trưởng làng Aldric",hint:"Gợi ý của ta: cả làng sống trong điền trang của lãnh chúa; nông nô phải lao dịch và nộp tô thuế. Nhà thờ làng thuộc Giáo hội Thiên chúa do Giáo hoàng đứng đầu — nhớ kĩ nhé, lữ khách!"},
+ {x:898,y:388,who:"merch",name:"Bà Marta, chủ sạp chợ",hint:"Gợi ý của ta: thợ thủ công và thương nhân thành thị lập phường hội để giữ chất lượng hàng hóa. Còn hiệp sĩ canh cầu là vũ sĩ của lãnh chúa, nhiệm vụ cầm gươm bảo vệ lãnh địa đấy!"}
+];
+var VV={keys:{}, x:750, y:706, raf:null, running:false, overlay:false, near:-1, last:0, face:1, moving:false, stepT:0,
+        hearts:3, correct:0, score:0, answered:{}, answeredCount:0, cur:-1, timer:null, timeLeft:25, answeredFlag:false, npcEls:[]};
+function vTree(x,y,s){ return '<g transform="translate('+x+','+y+') scale('+s+')"><ellipse cx="0" cy="0" rx="17" ry="3.6" fill="rgba(0,0,0,.28)"/><rect x="-3" y="-20" width="6" height="20" rx="2" fill="#5a3d22"/><circle cx="-11" cy="-30" r="13" fill="#1d6a3c"/><circle cx="11" cy="-32" r="14" fill="#227544"/><circle cx="0" cy="-42" r="12" fill="#2c8a50"/><circle cx="-4" cy="-37" r="3" fill="#ffd97a" opacity=".85"/><circle cx="9" cy="-27" r="2.6" fill="#ff9d9d" opacity=".85"/></g>'; }
+function vPine(x,y,s){ return '<g transform="translate('+x+','+y+') scale('+s+')"><ellipse cx="0" cy="0" rx="14" ry="3.2" fill="rgba(0,0,0,.28)"/><rect x="-2.6" y="-14" width="5.2" height="14" rx="2" fill="#5a3d22"/><path d="M0 -52 L13 -26 H7 L16 -8 H-16 L-7 -26 H-13 Z" fill="#14532d"/><path d="M0 -52 L13 -26 H7 L16 -8 H0 Z" fill="#1d6a3c"/></g>'; }
+function vLamp(x,y){ return '<g transform="translate('+x+','+y+')"><ellipse cx="0" cy="0" rx="9" ry="2.6" fill="rgba(0,0,0,.3)"/><rect x="-1.6" y="-34" width="3.2" height="34" fill="#2e2a26"/><rect x="-5" y="-42" width="10" height="11" rx="2" fill="#3a342c" stroke="#15120e" stroke-width="1.4"/><circle class="flicker" cx="0" cy="-36.5" r="3.2" fill="#ffd97a"/><circle cx="0" cy="-36.5" r="8" fill="#ffd97a" opacity=".18"/></g>'; }
+function villageSceneSvg(){
+  var seed=1234567; function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
+  var zones=[{l:1150,t:0,r:1500,b:950},{l:90,t:40,r:390,b:270},{l:415,t:55,r:715,b:285},{l:950,t:45,r:1170,b:265},{l:915,t:235,r:1185,b:415},{l:935,t:525,r:1195,b:735},{l:75,t:535,r:425,b:825},{l:410,t:625,r:1045,b:915},{l:0,t:785,r:275,b:950},{l:20,t:428,r:1160,b:518},{l:712,t:20,r:792,b:920},{l:1125,t:425,r:1500,b:535}];
+  function blocked(x,y){ if(Math.hypot(x-750,y-470)<168) return true; for(var i=0;i<zones.length;i++){ var z=zones[i]; if(x>z.l&&x<z.r&&y>z.t&&y<z.b) return true; } return false; }
+  var deco="";
+  for(var ti=0; ti<46; ti++){ var tx=0, ty=0, tr=0; do{ tx=36+rnd()*1428; ty=60+rnd()*860; tr++; }while(blocked(tx,ty)&&tr<60); if(tr>=60) continue;
+    deco+='<path d="M'+tx+' '+ty+' q1 -11 -3 -17 M'+(tx+6)+' '+ty+' q0 -12 3 -18 M'+(tx+12)+' '+ty+' q-1 -10 3 -15" stroke="#4d7d33" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+  }
+  var fcols=["#ffd97a","#ff9d9d","#f5f0ff","#a5f3ea"];
+  for(var fi=0; fi<30; fi++){ var fx=0, fy=0, fr=0; do{ fx=36+rnd()*1428; fy=60+rnd()*860; fr++; }while(blocked(fx,fy)&&fr<60); if(fr>=60) continue;
+    deco+='<circle cx="'+fx+'" cy="'+fy+'" r="2.6" fill="'+fcols[fi%4]+'"/><circle cx="'+(fx+8)+'" cy="'+(fy+4)+'" r="2.1" fill="'+fcols[(fi+1)%4]+'"/>';
+  }
+  var trees=vTree(52,300,1.15)+vTree(398,318,1)+vTree(884,318,1.1)+vTree(410,428,.9)+vTree(1188,838,1.05)+vTree(52,600,1)+vTree(1090,880,1.1)+vTree(300,885,.95)+vPine(880,140,1.1)+vPine(55,140,1.2);
+  var stalls="";
+  var goods=['<circle cx="10" cy="0" r="5" fill="#d64541"/><circle cx="22" cy="1" r="5" fill="#e2574c"/><circle cx="16" cy="-6" r="5" fill="#c93a36"/>',
+             '<ellipse cx="10" cy="0" rx="8" ry="4.6" fill="#d9a05a"/><ellipse cx="24" cy="1" rx="8" ry="4.6" fill="#c98f3f"/>',
+             '<path d="M6 4 L18 -8 L30 4 Z" fill="#f2c14e"/><circle cx="40" cy="0" r="4.6" fill="#7fbf5a"/><circle cx="50" cy="1" r="4.6" fill="#5da244"/>'];
+  [948,1032,1116].forEach(function(sx,idx){
+    stalls+='<g><rect x="'+sx+'" y="318" width="5" height="46" fill="#6e4f27"/><rect x="'+(sx+62)+'" y="318" width="5" height="46" fill="#6e4f27"/>'
+      +'<polygon points="'+(sx-10)+',320 '+(sx+78)+',320 '+(sx+64)+',292 '+(sx+4)+',292" fill="url(#vAwn)" stroke="#8a2323" stroke-width="1.6"/>'
+      +'<rect x="'+(sx-2)+'" y="352" width="72" height="10" rx="2" fill="#8a6535"/><rect x="'+(sx+2)+'" y="362" width="6" height="18" fill="#6e4f27"/><rect x="'+(sx+58)+'" y="362" width="6" height="18" fill="#6e4f27"/>'
+      +'<g transform="translate('+sx+',348)">'+goods[idx]+'</g></g>';
+  });
+  return '<svg width="1500" height="950" viewBox="0 0 1500 950" aria-hidden="true">'
+  +'<defs>'
+  +'<linearGradient id="vGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fae52"/><stop offset=".55" stop-color="#74a348"/><stop offset="1" stop-color="#67953c"/></linearGradient>'
+  +'<linearGradient id="vRiver" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a90c4"/><stop offset=".5" stop-color="#3574ad"/><stop offset="1" stop-color="#2c639c"/></linearGradient>'
+  +'<linearGradient id="vWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc4ea"/><stop offset="1" stop-color="#3d84bd"/></linearGradient>'
+  +'<linearGradient id="vRoofBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d5a80"/><stop offset="1" stop-color="#2c4565"/></linearGradient>'
+  +'<linearGradient id="vRoofRed" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3502e"/><stop offset="1" stop-color="#8f3a20"/></linearGradient>'
+  +'<linearGradient id="vThatch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b264"/><stop offset="1" stop-color="#b08c3e"/></linearGradient>'
+  +'<linearGradient id="vStone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7adb8"/><stop offset="1" stop-color="#878e99"/></linearGradient>'
+  +'<pattern id="vCob" width="34" height="30" patternUnits="userSpaceOnUse"><circle cx="9" cy="8" r="6.5" fill="#bfc4cb"/><circle cx="26" cy="22" r="6.5" fill="#b4bac2"/><circle cx="26" cy="7" r="5" fill="#c9ced5"/><circle cx="9" cy="23" r="5" fill="#c9ced5"/></pattern>'
+  +'<pattern id="vAwn" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="8" height="16" fill="#c0392b"/><rect x="8" width="8" height="16" fill="#f5efe0"/></pattern>'
+  +'</defs>'
+  /* cỏ nền + mảng đồng cỏ */
+  +'<rect width="1500" height="950" fill="url(#vGrass)"/>'
+  +'<g fill="#86b45e" opacity=".55"><ellipse cx="300" cy="420" rx="150" ry="52"/><ellipse cx="980" cy="470" rx="90" ry="40"/><ellipse cx="560" cy="330" rx="130" ry="44"/><ellipse cx="1240" cy="880" rx="130" ry="46"/><ellipse cx="180" cy="880" rx="90" ry="34"/></g>'
+  +'<g fill="#5d8a38" opacity=".5"><ellipse cx="1080" cy="330" rx="120" ry="40"/><ellipse cx="240" cy="120" rx="170" ry="50"/><ellipse cx="700" cy="880" rx="200" ry="40"/><ellipse cx="60" cy="700" rx="60" ry="90"/></g>'
+  /* ruộng điền trang */
+  +'<g><rect x="430" y="650" width="210" height="120" rx="6" fill="#caa64f"/><g stroke="#a9853a" stroke-width="3" opacity=".8"><path d="M452 770 V650 M482 770 V650 M512 770 V650 M542 770 V650 M572 770 V650 M602 770 V650"/></g><g fill="#e8c96a"><circle cx="452" cy="668" r="4"/><circle cx="512" cy="700" r="4"/><circle cx="572" cy="664" r="4"/><circle cx="602" cy="724" r="4"/><circle cx="482" cy="730" r="4"/><circle cx="542" cy="690" r="4"/></g>'
+  +'<rect x="430" y="785" width="210" height="110" rx="6" fill="#5d8f3e"/><g fill="#7fbf5a"><circle cx="460" cy="812" r="7"/><circle cx="505" cy="812" r="7"/><circle cx="550" cy="812" r="7"/><circle cx="595" cy="812" r="7"/><circle cx="460" cy="852" r="7"/><circle cx="505" cy="852" r="7"/><circle cx="550" cy="852" r="7"/><circle cx="595" cy="852" r="7"/></g>'
+  +'<rect x="795" y="705" width="225" height="190" rx="6" fill="#7a5a38"/><g stroke="#5f452a" stroke-width="4" opacity=".85"><path d="M795 742 H1020 M795 782 H1020 M795 822 H1020 M795 862 H1020"/></g>'
+  +'<g stroke="#8a6a42" stroke-width="4"><path d="M424 644 H646 M789 699 H1026"/></g><g fill="#6e4f27"><rect x="428" y="634" width="6" height="18"/><rect x="486" y="634" width="6" height="18"/><rect x="544" y="634" width="6" height="18"/><rect x="602" y="634" width="6" height="18"/><rect x="640" y="634" width="6" height="18"/><rect x="794" y="689" width="6" height="18"/><rect x="856" y="689" width="6" height="18"/><rect x="918" y="689" width="6" height="18"/><rect x="980" y="689" width="6" height="18"/><rect x="1018" y="689" width="6" height="18"/></g>'
+  +'<g transform="translate(905,795)"><rect x="-2.4" y="-34" width="4.8" height="40" fill="#6e4f27"/><rect x="-17" y="-27" width="34" height="4.4" fill="#6e4f27"/><path d="M-11 -27 L11 -27 L7 2 L-7 2 Z" fill="#7a9a4d"/><circle cx="0" cy="-40" r="6.4" fill="#ffd9a0"/><path d="M-11 -42 Q0 -52 11 -42 Q0 -38 -11 -42 Z" fill="#d9b264"/></g></g>'
+  /* sông + thác lớn */
+  +'<path d="M1215 0 C1180 140 1262 260 1232 400 C1208 520 1272 640 1242 780 C1228 862 1252 950 1252 950 L1500 950 L1500 0 Z" fill="#d9c08a" opacity=".85" transform="translate(-7,0) scale(1.012,1)"/>'
+  +'<path d="M1215 0 C1180 140 1262 260 1232 400 C1208 520 1272 640 1242 780 C1228 862 1252 950 1252 950 L1500 950 L1500 0 Z" fill="url(#vRiver)"/>'
+  +'<g stroke="#bfe3ff" stroke-width="4" fill="none" opacity=".5" stroke-linecap="round"><path class="fv-flow" d="M1290 60 C1260 180 1330 300 1300 430"/><path class="fv-flow" d="M1330 470 C1300 600 1360 720 1330 880"/><path class="fv-flow" d="M1420 560 C1395 680 1445 800 1420 920"/></g>'
+  +'<g><polygon points="1300,0 1500,0 1500,122 1422,96 1362,130 1310,84" fill="#6b7280"/><polygon points="1362,130 1422,96 1500,122 1460,150 1390,148" fill="#59616d"/><rect x="1372" y="4" width="76" height="130" fill="#dff3ff" opacity=".82"/><g stroke="#ffffff" stroke-width="5" opacity=".85" stroke-linecap="round"><path class="fv-fall" d="M1386 8 V126"/><path class="fv-fall" d="M1410 8 V130"/><path class="fv-fall" d="M1434 8 V124"/></g><ellipse cx="1410" cy="142" rx="54" ry="12" fill="#ffffff" opacity=".75"/><ellipse cx="1358" cy="134" rx="24" ry="8" fill="#ffffff" opacity=".6"/></g>'
+  /* vách đá + thác nhỏ + ao góc tây nam */
+  +'<g><polygon points="0,796 252,796 216,950 0,950" fill="#707a88"/><polygon points="0,796 120,796 96,950 0,950" fill="#7d8794"/><polygon points="150,796 252,796 216,950 170,950" fill="#626b76"/><rect x="62" y="800" width="46" height="76" fill="#dff3ff" opacity=".85"/><path class="fv-fall" d="M85 804 V870" stroke="#ffffff" stroke-width="5" opacity=".85" stroke-linecap="round"/><ellipse cx="128" cy="900" rx="118" ry="40" fill="url(#vWater)"/><ellipse cx="86" cy="882" rx="30" ry="7" fill="#ffffff" opacity=".7"/></g>'
+  /* đường đất */
+  +'<g fill="none" stroke-linecap="round"><path id="vRoads" d="M30 472 H1150 M750 40 V905 M742 478 C640 540 560 585 470 612 C430 624 400 628 372 630 M235 296 V248 M1042 478 V548 M688 600 C676 578 668 560 666 542" stroke="#b08c52" stroke-width="50"/><path d="M30 472 H1150 M750 40 V905 M742 478 C640 540 560 585 470 612 C430 624 400 628 372 630 M235 296 V248 M1042 478 V548 M688 600 C676 578 668 560 666 542" stroke="#dec084" stroke-width="42"/><path d="M30 472 H1150 M750 40 V905 M742 478 C640 540 560 585 470 612 C430 624 400 628 372 630 M235 296 V248 M1042 478 V548 M688 600 C676 578 668 560 666 542" stroke="#d3af6d" stroke-width="42" stroke-dasharray="3 30" opacity=".55"/></g>'
+  /* cầu gỗ qua sông */
+  +'<g><path d="M1210 512 q26 30 56 2 M1330 512 q26 30 56 2" stroke="#6e4f27" stroke-width="7" fill="none"/><rect x="1136" y="444" width="364" height="68" fill="#a97c46"/><g stroke="#8a6535" stroke-width="3"><path d="M1164 444 V512 M1192 444 V512 M1220 444 V512 M1248 444 V512 M1276 444 V512 M1304 444 V512 M1332 444 V512 M1360 444 V512 M1388 444 V512 M1416 444 V512 M1444 444 V512 M1472 444 V512"/></g><rect x="1136" y="440" width="364" height="7" fill="#7c5a2e"/><rect x="1136" y="509" width="364" height="7" fill="#7c5a2e"/><g fill="#6e4f27"><rect x="1150" y="434" width="9" height="20"/><rect x="1240" y="434" width="9" height="20"/><rect x="1330" y="434" width="9" height="20"/><rect x="1420" y="434" width="9" height="20"/><rect x="1150" y="502" width="9" height="20"/><rect x="1240" y="502" width="9" height="20"/><rect x="1330" y="502" width="9" height="20"/><rect x="1420" y="502" width="9" height="20"/></g></g>'
+  /* quảng trường + đài phun nước */
+  +'<g><circle cx="750" cy="470" r="152" fill="#9aa0a8"/><circle cx="750" cy="470" r="152" fill="url(#vCob)" opacity=".4"/><circle cx="750" cy="470" r="152" fill="none" stroke="#7d838d" stroke-width="5"/><circle cx="750" cy="470" r="106" fill="none" stroke="#878d96" stroke-width="3" opacity=".7"/>'
+  +'<g fill="#8a6535"><rect x="618" y="392" width="34" height="9" rx="3"/><rect x="848" y="392" width="34" height="9" rx="3"/><rect x="618" y="540" width="34" height="9" rx="3"/><rect x="848" y="540" width="34" height="9" rx="3"/></g>'
+  +'<circle cx="750" cy="470" r="60" fill="#8d97a5" stroke="#6e7784" stroke-width="6"/><circle cx="750" cy="470" r="47" fill="url(#vWater)"/><circle class="fv-ripple" cx="750" cy="470" r="30" fill="none" stroke="#dff6ff" stroke-width="2.4"/><circle class="fv-ripple r2" cx="750" cy="470" r="30" fill="none" stroke="#dff6ff" stroke-width="2.4"/>'
+  +'<g stroke="#bfe9ff" stroke-width="3" fill="none" stroke-linecap="round"><path class="fv-flow" d="M744 432 q-26 6 -34 22"/><path class="fv-flow" d="M756 432 q26 6 34 22"/><path class="fv-flow" d="M750 434 v16"/></g>'
+  +'<rect x="738" y="428" width="24" height="14" rx="3" fill="#7d838d"/><circle cx="750" cy="402" r="7" fill="#aeb6c0"/><path d="M750 410 c-8 10 -9 18 -7 28 l14 0 c2 -10 1 -18 -7 -28 Z" fill="#aeb6c0"/><path d="M743 414 q-21 -13 -28 1 q13 5 26 8 Z" fill="#c3ccd6"/><path d="M757 414 q21 -13 28 1 q-13 5 -26 8 Z" fill="#c3ccd6"/></g>'
+  + vLamp(622,348)+vLamp(878,348)+vLamp(622,592)+vLamp(878,592)+vLamp(300,428)+vLamp(1050,428)
+  /* biển chỉ đường */
+  +'<g transform="translate(700,322)"><ellipse cx="0" cy="2" rx="10" ry="3" fill="rgba(0,0,0,.3)"/><rect x="-2.6" y="-58" width="5.2" height="60" fill="#6e4f27"/><g font-family="Segoe UI, sans-serif" font-size="13.5" font-weight="700" fill="#fff3d6"><polygon points="-4,-56 44,-56 54,-47 44,-38 -4,-38" fill="#7c4a21"/><text x="2" y="-43">Chợ →</text><polygon points="4,-34 -42,-34 -52,-25 -42,-16 4,-16" fill="#7c4a21"/><text x="-38" y="-21">← Nhà thờ</text><polygon points="-4,-12 40,-12 50,-3 40,6 -4,6" fill="#7c4a21"/><text x="2" y="3">Ruộng ↓</text></g></g>'
+  /* nhà thờ */
+  +'<g><ellipse cx="235" cy="246" rx="140" ry="10" fill="rgba(0,0,0,.25)"/><rect x="152" y="122" width="168" height="118" fill="url(#vStone)" stroke="#6b7280" stroke-width="2"/><polygon points="140,122 236,66 332,122" fill="#4a5568"/><rect x="112" y="72" width="62" height="168" fill="url(#vStone)" stroke="#6b7280" stroke-width="2"/><polygon points="102,72 143,8 184,72" fill="#39445c"/><path d="M143 0 v-14 M136 -7 h14" stroke="#ffd97a" stroke-width="3.4" stroke-linecap="round" transform="translate(0,14)"/><circle cx="235" cy="168" r="17" fill="#7dd3fc" stroke="#ffd97a" stroke-width="3"/><path d="M235 151 v34 M218 168 h34" stroke="#ffd97a" stroke-width="2.2"/><path d="M222 240 v-34 a13 13 0 0 1 26 0 v34 Z" fill="#3a2c1c"/><rect x="126" y="120" width="12" height="22" rx="6" fill="#ffd97a" opacity=".9"/><rect x="282" y="150" width="12" height="22" rx="6" fill="#ffd97a" opacity=".9"/><g stroke="#9aa0a8" stroke-width="3" stroke-linecap="round"><path d="M330 176 v16 M322 184 h16 M352 204 v14 M345 211 h14"/></g></g>'
+  /* quán trọ mái xanh */
+  +'<g><ellipse cx="560" cy="266" rx="130" ry="9" fill="rgba(0,0,0,.25)"/><rect x="452" y="152" width="216" height="108" fill="#efe3c2"/><g stroke="#7c4a21" stroke-width="5"><path d="M452 152 H668 M452 260 H668 M452 152 V260 M668 152 V260 M516 152 V260 M604 152 V260 M452 206 H668"/></g><polygon points="434,152 560,68 686,152" fill="url(#vRoofBlue)"/><rect x="556" y="66" width="9" height="16" fill="#2c4565"/><rect x="618" y="94" width="19" height="42" fill="#8d97a5"/><g fill="#5d3a17"><circle class="fv-smoke" cx="628" cy="86" r="6"/><circle class="fv-smoke s2" cx="632" cy="82" r="7.6"/><circle class="fv-smoke s3" cx="626" cy="88" r="5.2"/></g><path d="M546 260 v-46 a14 14 0 0 1 28 0 v46 Z" fill="#5d3a17"/><circle cx="568" cy="238" r="2.6" fill="#ffd97a"/><rect x="476" y="176" width="24" height="26" rx="3" fill="#ffd97a" stroke="#7c4a21" stroke-width="3"/><rect x="620" y="176" width="24" height="26" rx="3" fill="#ffd97a" stroke="#7c4a21" stroke-width="3"/><path d="M470 214 h36 M614 214 h36" stroke="#7c4a21" stroke-width="3"/><g fill="#d64541"><circle cx="478" cy="210" r="3.4"/><circle cx="488" cy="208" r="3.4"/><circle cx="498" cy="210" r="3.4"/><circle cx="622" cy="210" r="3.4"/><circle cx="632" cy="208" r="3.4"/><circle cx="642" cy="210" r="3.4"/></g><path d="M452 152 l-14 26" stroke="#6e4f27" stroke-width="4"/><rect x="420" y="176" width="36" height="26" rx="3" fill="#7c4a21" stroke="#ffd97a" stroke-width="2"/><text x="438" y="194" font-size="14" text-anchor="middle" fill="#ffd97a">✦</text></g>'
+  /* cối xay gió */
+  +'<g><ellipse cx="1060" cy="252" rx="122" ry="20" fill="#6f9a44"/><polygon points="1018,250 1038,116 1082,116 1102,250" fill="#ddd3ba" stroke="#a89a7c" stroke-width="2"/><polygon points="1030,116 1060,86 1090,116" fill="#7a4a2a"/><path d="M1050 250 v-32 a10 10 0 0 1 20 0 v32 Z" fill="#5d3a17"/><rect x="1051" y="140" width="18" height="20" rx="4" fill="#ffd97a" stroke="#a89a7c" stroke-width="2"/><g class="fv-sails" fill="#e8e0c8" stroke="#a89a7c" stroke-width="1.6"><path d="M1060 108 L1051 26 L1069 26 Z"/><path d="M1060 108 L1051 26 L1069 26 Z" transform="rotate(90 1060 108)"/><path d="M1060 108 L1051 26 L1069 26 Z" transform="rotate(180 1060 108)"/><path d="M1060 108 L1051 26 L1069 26 Z" transform="rotate(270 1060 108)"/></g><circle cx="1060" cy="108" r="7" fill="#7a4a2a"/></g>'
+  /* chợ phiên */
+  +'<g><rect x="922" y="252" width="252" height="152" rx="12" fill="#d9bd85" opacity=".8"/><path d="M940 284 Q1050 258 1170 284" stroke="#8a6d1f" stroke-width="2.6" fill="none"/><g><polygon points="946,282 958,282 952,296" fill="#c0392b"/><polygon points="982,274 994,274 988,288" fill="#f5b942"/><polygon points="1018,270 1030,270 1024,284" fill="#2dd4bf"/><polygon points="1054,270 1066,270 1060,284" fill="#c0392b"/><polygon points="1090,274 1102,274 1096,288" fill="#f5b942"/><polygon points="1126,282 1138,282 1132,296" fill="#2dd4bf"/></g>'
+  + stalls
+  +'<g fill="#8a6535"><rect x="936" y="368" width="26" height="20" rx="2"/><rect x="940" y="372" width="18" height="3" fill="#6e4f27"/><rect x="1136" y="366" width="26" height="22" rx="2"/></g><g><ellipse cx="1176" cy="352" rx="11" ry="4" fill="#6e4f27"/><rect x="1165" y="352" width="22" height="26" fill="#96622c"/><ellipse cx="1176" cy="378" rx="11" ry="4" fill="#5d3a17"/><ellipse cx="1200" cy="356" rx="10" ry="3.6" fill="#6e4f27"/><rect x="1190" y="356" width="20" height="24" fill="#86602f"/><ellipse cx="1200" cy="380" rx="10" ry="3.6" fill="#5d3a17"/></g></g>'
+  /* lò rèn */
+  +'<g><ellipse cx="1054" cy="712" rx="122" ry="9" fill="rgba(0,0,0,.25)"/><rect x="966" y="602" width="176" height="102" fill="#4a3a30"/><g stroke="#2e241d" stroke-width="4"><path d="M966 602 H1142 M966 704 H1142 M1010 602 V704 M1098 602 V704"/></g><polygon points="950,602 1054,540 1158,602" fill="url(#vRoofRed)"/><rect x="1106" y="552" width="20" height="46" fill="#6b7280"/><g fill="#cfd4da"><circle class="fv-smoke" cx="1116" cy="544" r="6"/><circle class="fv-smoke s2" cx="1120" cy="540" r="7.6"/></g><path d="M1030 704 v-40 a13 13 0 0 1 26 0 v40 Z" fill="#241a12"/><rect x="1002" y="664" width="88" height="52" rx="5" fill="#241f1c"/><path d="M1022 716 v-26 a31 20 0 0 1 62 0 v26 Z" fill="#120d0b"/><ellipse class="fv-forgeglow" cx="1053" cy="706" rx="21" ry="11" fill="#ff9d45"/><circle class="fv-forgeglow" cx="1044" cy="700" r="3" fill="#ffd97a"/><circle class="fv-forgeglow" cx="1062" cy="703" r="2.4" fill="#ffd97a"/><g transform="translate(1128,724)"><rect x="-3" y="-14" width="6" height="14" fill="#39424e"/><path d="M-13 -14 h26 l-5 8 h-16 Z" fill="#39424e"/><rect x="-8" y="0" width="16" height="5" fill="#2c333c"/></g><rect x="968" y="714" width="54" height="14" rx="3" fill="#5a4632"/><rect x="972" y="717" width="46" height="6" rx="3" fill="#7fb6d9"/></g>'
+  /* nhà dân + vườn + giếng */
+  +'<g><ellipse cx="180" cy="736" rx="80" ry="7" fill="rgba(0,0,0,.22)"/><rect x="116" y="650" width="128" height="86" fill="#efe3c2"/><g stroke="#7c4a21" stroke-width="4"><path d="M116 650 H244 M116 736 H244 M116 650 V736 M244 650 V736"/></g><polygon points="102,650 180,590 258,650" fill="url(#vThatch)"/><path d="M168 736 v-38 a12 12 0 0 1 24 0 v38 Z" fill="#5d3a17"/><rect x="132" y="672" width="20" height="22" rx="3" fill="#ffd97a" stroke="#7c4a21" stroke-width="2.6"/>'
+  +'<ellipse cx="322" cy="752" rx="72" ry="7" fill="rgba(0,0,0,.22)"/><rect x="264" y="670" width="116" height="80" fill="#e8dcc0"/><g stroke="#7c4a21" stroke-width="4"><path d="M264 670 H380 M264 750 H380 M264 670 V750 M380 670 V750"/></g><polygon points="250,670 322,614 394,670" fill="url(#vRoofRed)"/><path d="M310 750 v-34 a12 12 0 0 1 24 0 v34 Z" fill="#5d3a17"/><rect x="340" y="690" width="20" height="22" rx="3" fill="#ffd97a" stroke="#7c4a21" stroke-width="2.6"/>'
+  +'<rect x="108" y="758" width="122" height="42" rx="5" fill="#5d8f3e"/><g fill="#7fbf5a"><circle cx="128" cy="772" r="5.4"/><circle cx="158" cy="772" r="5.4"/><circle cx="188" cy="772" r="5.4"/><circle cx="128" cy="790" r="5.4"/><circle cx="158" cy="790" r="5.4"/><circle cx="188" cy="790" r="5.4"/></g>'
+  +'<g stroke="#8a6a42" stroke-width="3.4"><path d="M100 642 H398"/></g><g fill="#6e4f27"><rect x="106" y="632" width="5.4" height="17"/><rect x="156" y="632" width="5.4" height="17"/><rect x="206" y="632" width="5.4" height="17"/><rect x="256" y="632" width="5.4" height="17"/><rect x="306" y="632" width="5.4" height="17"/><rect x="356" y="632" width="5.4" height="17"/></g>'
+  +'<g transform="translate(438,556)"><ellipse cx="0" cy="16" rx="17" ry="5" fill="rgba(0,0,0,.25)"/><circle cx="0" cy="8" r="14" fill="#8d97a5" stroke="#6e7784" stroke-width="3"/><circle cx="0" cy="7" r="9" fill="#2c4a66"/><rect x="-15" y="-16" width="4.4" height="26" fill="#6e4f27"/><rect x="11" y="-16" width="4.4" height="26" fill="#6e4f27"/><polygon points="-20,-14 0,-28 20,-14" fill="#8f3a20"/><rect x="-3" y="-24" width="6" height="12" fill="#39424e"/></g></g>'
+  /* bụi cây + hoa + cây lớn */
+  +'<g fill="#2c7a44"><circle cx="430" cy="288" r="11"/><circle cx="448" cy="292" r="8"/><circle cx="700" cy="288" r="10"/><circle cx="936" cy="418" r="9"/><circle cx="424" cy="548" r="9"/><circle cx="92" cy="548" r="10"/><circle cx="1180" cy="760" r="10"/><circle cx="410" cy="820" r="9"/></g>'
+  + deco + trees
+  +'</svg>';
+}
+function openVillage(){
+  if(typeof stopWorldLoop==="function") stopWorldLoop();
+  if(typeof gStopWorldLoop==="function") gStopWorldLoop();
+  if(typeof GV!=="undefined"&&GV.timer) clearInterval(GV.timer);
+  VV.hearts=3; VV.correct=0; VV.score=0; VV.answered={}; VV.answeredCount=0; VV.overlay=false; VV.near=-1; VV.x=750; VV.y=706; VV.face=1; VV.moving=false;
+  show("screen-village");
+  if(!$("vHeroSvg").innerHTML && $("gHeroSvg")) $("vHeroSvg").innerHTML=$("gHeroSvg").innerHTML;
+  buildVillage();
+  vUpdateHud();
+  $("vResult").style.display="none"; $("vResult").innerHTML="";
+  vPositionHero();
+  vStartLoop();
+  toast("Đã tới làng Greenvale! Đi dạo quanh làng và tìm 5 điểm ? nhé.");
+}
+function buildVillage(){
+  $("vWorldBg").innerHTML=villageSceneSvg();
+  var box=$("vWorldItems"); box.innerHTML="";
+  VV.npcEls=[];
+  VNPC.forEach(function(np, ni){
+    var n=document.createElement("div"); n.className="wnpc";
+    n.style.left=np.x+"px"; n.style.top=np.y+"px";
+    var svg = np.who==="elder"
+      ? personSvg({robe:"#6b4a2a", sleeve:"#5d3d22", beard:'<path d="M35 36 Q45 54 55 36 Q53 47 45 49 Q37 47 35 36 Z" fill="#d8d8d8"/>', hat:'<path d="M29 24 Q30 12 45 11.5 Q60 12 61 24 Q45 18.5 29 24 Z" fill="#4a3a30"/>', prop:'<rect x="60" y="52" width="4" height="34" rx="2" fill="#6e4f27"/>'})
+      : personSvg({robe:"#8a3033", sleeve:"#7a282b", hat:'<path d="M30 24.5 Q30 13 45 12.5 Q60 13 60 24.5 Q45 19.5 30 24.5 Z" fill="#5d3a17"/><rect x="27" y="22" width="36" height="3" rx="1.5" fill="#5d3a17"/>', prop:'<circle cx="66" cy="72" r="7.5" fill="#c9a24a"/><path d="M62 66 q4 -5 8 0" stroke="#8a6d1f" stroke-width="2" fill="none"/>'});
+    n.innerHTML=svg+'<div><span class="cname">'+np.name+'</span></div>';
+    var nsvg=n.querySelector("svg"); if(nsvg) nsvg.style.animationDelay=(ni*0.9)+"s";
+    box.appendChild(n);
+    VV.npcEls.push(n);
+  });
+  VST.forEach(function(p, i){
+    var b=document.createElement("button"); b.type="button"; b.className="station"; b.id="vstation"+i;
+    b.style.left=p.x+"px"; b.style.top=p.y+"px";
+    b.innerHTML='?<span class="slabel">'+p.label+'</span>';
+    b.addEventListener("click", function(){ sndClick(); vTryInteract(i); });
+    box.appendChild(b);
+  });
+  var hw0=$("vHeroW"); if(hw0){ hw0.classList.remove("walking","dir-up","dir-side"); hw0.classList.add("dir-down"); }
+  var hs0=$("vHeroSvg"); if(hs0) hs0.style.transform="";
+  $("vQOverlay").style.display="none";
+  $("vNpcBubble").style.display="none";
+}
+function vUpdateHud(){
+  $("vProg").textContent="Đã trả lời: "+VV.answeredCount+"/5";
+  $("vScoreChip").textContent="Điểm demo: "+VV.score;
+}
+function vHeartsHtml(){
+  var s=""; for(var i=0;i<3;i++) s+='<span class="'+(i<VV.hearts?"":"off")+'">♥</span>'; return s;
+}
+function vPositionHero(){
+  var hero=$("vHeroW"), vp=$("vWorldVp");
+  hero.style.left=VV.x+"px"; hero.style.top=VV.y+"px";
+  var vw=vp.clientWidth, vh=vp.clientHeight;
+  var camX = WORLD_W>vw ? Math.max(0, Math.min(WORLD_W-vw, VV.x-vw/2)) : (WORLD_W-vw)/2;
+  var camY = WORLD_H>vh ? Math.max(0, Math.min(WORLD_H-vh, VV.y-vh/2)) : (WORLD_H-vh)/2;
+  $("vWorld").style.transform="translate("+(-camX)+"px,"+(-camY)+"px)";
+}
+function vSetMoving(moving, dx, dy){
+  var hw=$("vHeroW"); if(!hw) return;
+  VV.moving=moving;
+  hw.classList.toggle("walking", moving);
+  if(moving){
+    var cls = dy<0 ? "dir-up" : (dy>0 ? "dir-down" : "dir-side");
+    hw.classList.remove("dir-up","dir-down","dir-side"); hw.classList.add(cls);
+  }
+}
+function vSpawnDust(){
+  var wEl=$("vWorld"); if(!wEl) return;
+  var dust=document.createElement("div"); dust.className="step-dust";
+  dust.style.width=(14+Math.random()*16)+"px";
+  dust.style.left=VV.x+"px"; dust.style.top=(VV.y-2)+"px";
+  dust.style.setProperty("--dx", ((Math.random()*16)-8)+"px");
+  wEl.appendChild(dust);
+  setTimeout(function(){ if(dust.parentNode) dust.parentNode.removeChild(dust); }, 600);
+}
+function vStartLoop(){
+  vStopLoop(); VV.running=true; VV.last=performance.now();
+  (function frame(t){
+    if(!VV.running) return;
+    var dt=Math.min(0.05,(t-VV.last)/1000); VV.last=t;
+    if(!VV.overlay){
+      var dx=0, dy=0, k=VV.keys;
+      if(k.left) dx-=1; if(k.right) dx+=1; if(k.up) dy-=1; if(k.down) dy+=1;
+      vSetMoving(!!(dx||dy), dx, dy);
+      if(dx||dy){
+        var len=Math.sqrt(dx*dx+dy*dy), sp=275*dt;
+        VV.x+=dx/len*sp; VV.y+=dy/len*sp;
+        VV.x=Math.max(34, Math.min(WORLD_W-34, VV.x));
+        VV.y=Math.max(76, Math.min(WORLD_H-14, VV.y));
+        if(dx){ var f=dx>0?1:-1; if(f!==VV.face){ VV.face=f; $("vHeroSvg").style.transform="scaleX("+f+")"; } }
+        vPositionHero();
+        VV.stepT+=dt;
+        if(VV.stepT>=0.29){ VV.stepT=0; vSpawnDust(); }
+      } else { VV.stepT=0.2; }
+      vCheckNear();
+    } else if(VV.moving){ vSetMoving(false,0,0); }
+    VV.raf=requestAnimationFrame(frame);
+  })(VV.last);
+}
+function vStopLoop(){ VV.running=false; if(VV.raf) cancelAnimationFrame(VV.raf); VV.keys={}; VV.moving=false; var hwS=$("vHeroW"); if(hwS) hwS.classList.remove("walking"); }
+function vCheckNear(){
+  VV.near=-1;
+  for(var i=0; i<VST.length; i++){
+    if(VV.answered[i]) continue;
+    var p=VST[i];
+    if(Math.hypot(p.x-VV.x, p.y-VV.y)<64){ VV.near=i; break; }
+  }
+  $("vInteractHint").style.display = VV.near>=0 ? "block" : "none";
+  var bubble=$("vNpcBubble"), shown=false;
+  for(var j=0; j<VNPC.length; j++){
+    var np=VNPC[j];
+    if(Math.hypot(np.x-VV.x, np.y-VV.y)<100){
+      bubble.innerHTML="<b>"+np.name+":</b> "+np.hint;
+      bubble.style.display="block"; shown=true;
+      break;
+    }
+  }
+  if(!shown) bubble.style.display="none";
+  var anyGreet=false;
+  if(VV.npcEls){
+    for(var gi=0; gi<VNPC.length; gi++){
+      var gel=VV.npcEls[gi]; if(!gel) continue;
+      var gd=Math.hypot(VNPC[gi].x-VV.x, VNPC[gi].y-VV.y)<155;
+      if(gel.classList.contains("gest-wave")!==gd) gel.classList.toggle("gest-wave", gd);
+      if(gd) anyGreet=true;
+    }
+  }
+  var hwG=$("vHeroW");
+  if(hwG){
+    var heroWave = anyGreet && !VV.moving;
+    if(hwG.classList.contains("gest-wave")!==heroWave) hwG.classList.toggle("gest-wave", heroWave);
+  }
+}
+function vTryInteract(i){
+  if(VV.overlay) return;
+  if(i===undefined || i===null) i=VV.near;
+  if(i===undefined || i===null || i<0) return;
+  var p=VST[i];
+  if(Math.hypot(p.x-VV.x, p.y-VV.y)>=84){ toast("Hãy đi lại gần điểm ? đó đã nhé!"); return; }
+  if(VV.answered[i]){ toast("Câu này đã trả lời rồi."); return; }
+  vOpenQ(i);
+}
+function vOpenQ(i){
+  VV.cur=i; VV.overlay=true; VV.answeredFlag=false; VV.timeLeft=25;
+  var q=VQ[i];
+  $("vQCount").textContent="Câu "+(i+1)+"/5 · "+VST[i].label;
+  $("vHearts").innerHTML=vHeartsHtml();
+  $("vQTimerText").textContent="25 giây";
+  $("vTimerBar").classList.remove("low");
+  $("vTimerBar").querySelector("i").style.width="100%";
+  var order=[0,1,2,3];
+  for(var s=order.length-1; s>0; s--){ var r=Math.floor(Math.random()*(s+1)); var tmp=order[s]; order[s]=order[r]; order[r]=tmp; }
+  var letters=["A","B","C","D"];
+  var html='<p class="qtext">'+q.q+'</p><div class="opts">';
+  order.forEach(function(oi, pos){
+    html+='<button class="opt" type="button" data-vans="'+oi+'"><span class="letter">'+letters[pos]+'</span><span>'+q.opts[oi]+'</span></button>';
+  });
+  html+='</div><div class="explain" id="vExplain"></div><div class="qnav" id="vQNav"></div>';
+  $("vQCard").innerHTML=html;
+  $("vQOverlay").style.display="flex";
+  $("vQCard").querySelectorAll("[data-vans]").forEach(function(b){
+    b.addEventListener("click", function(){ vAnswer(parseInt(b.getAttribute("data-vans"),10)); });
+  });
+  clearInterval(VV.timer);
+  VV.timer=setInterval(function(){
+    if(VV.answeredFlag) return;
+    VV.timeLeft-=0.1;
+    if(VV.timeLeft<=0){ VV.timeLeft=0; vAnswer(-1); return; }
+    $("vQTimerText").textContent=Math.ceil(VV.timeLeft)+" giây";
+    $("vTimerBar").querySelector("i").style.width=(VV.timeLeft/25*100)+"%";
+    $("vTimerBar").classList.toggle("low", VV.timeLeft<=6);
+  },100);
+}
+function vAnswer(chosen){
+  if(VV.answeredFlag) return;
+  VV.answeredFlag=true;
+  clearInterval(VV.timer);
+  var i=VV.cur, q=VQ[i];
+  var correct = chosen===q.ans;
+  if(correct){
+    VV.correct++;
+    var gain=100+Math.ceil(VV.timeLeft);
+    VV.score+=gain;
+    if(typeof beep==="function"){ beep(660,.09); setTimeout(function(){ beep(880,.12); },90); }
+  } else {
+    VV.hearts--;
+    if(typeof beep==="function") beep(180,.18);
+  }
+  VV.answered[i]=true; VV.answeredCount++;
+  var st=$("vstation"+i); if(st){ st.classList.add("done"); st.innerHTML="✓"; }
+  $("vHearts").innerHTML=vHeartsHtml();
+  $("vQCard").querySelectorAll("[data-vans]").forEach(function(b){
+    var oi=parseInt(b.getAttribute("data-vans"),10);
+    b.disabled=true;
+    if(oi===q.ans) b.classList.add("correct");
+    else if(oi===chosen) b.classList.add("wrong");
+  });
+  var beat=q.beat;
+  var ex=$("vExplain");
+  ex.innerHTML=(correct?'<b>Đúng rồi! +'+(100+Math.ceil(VV.timeLeft))+' điểm.</b> ':'<b>'+(chosen<0?'Hết giờ! ':'Chưa đúng. ')+'Đáp án đúng: '+q.opts[q.ans]+'.</b> ')+q.explain
+    +'<div class="story-beat" style="margin-top:10px"><div class="beat-who">'+beat.who+'</div>'+(correct?beat.good:beat.bad)+'</div>';
+  ex.classList.add("show");
+  vUpdateHud();
+  var last = VV.answeredCount>=5 || VV.hearts<=0;
+  $("vQNav").innerHTML='<button class="btn teal" type="button" id="vNextBtn">'+(last?'Xem kết quả demo ▸':'Tiếp tục đi dạo ▸')+'</button>';
+  $("vNextBtn").addEventListener("click", function(){
+    sndClick();
+    $("vQOverlay").style.display="none";
+    VV.overlay=false;
+    if(last) vShowResult();
+  });
+}
+function vShowResult(){
+  var c=VV.correct;
+  var stars = VV.hearts<=0 ? (c>=3?1:0) : (c>=5?3:(c>=4?2:(c>=3?1:0)));
+  var pass = c>=3 && VV.hearts>0;
+  var starHtml=""; for(var i=0;i<3;i++) starHtml+='<span class="'+(i<stars?"":"off")+'">★</span>';
+  $("vResult").innerHTML='<div class="result-card">'
+    +'<div style="font-size:19px; font-weight:900">'+(pass?'Bạn đã khám phá xong làng Greenvale!':'Chuyến đi dạo làng kết thúc')+'</div>'
+    +'<div class="big-stars">'+starHtml+'</div>'
+    +'<div class="score-big">'+VV.score+' điểm</div>'
+    +'<p style="color:var(--muted); line-height:1.6; margin:8px auto; max-width:560px">Trả lời đúng <b style="color:var(--ink)">'+c+'/5 câu</b> · Còn <b style="color:var(--ink)">'+VV.hearts+' tim</b>.<br>'
+    +(pass?'Bạn đã nắm được bức tranh làng xã phong kiến Tây Âu: điền trang của lãnh chúa, nông nô lao dịch và nộp tô, phường hội ở thành thị, Giáo hội Thiên chúa và hiệp sĩ bảo vệ lãnh địa.':'Đừng nản nhé — ghé Trưởng làng Aldric và bà Marta nghe gợi ý, rồi chơi lại demo để nhớ kĩ: điền trang, nông nô, phường hội, Giáo hội và hiệp sĩ.')+'</p>'
+    +'<div class="btn-row"><button class="btn" type="button" id="vReplayBtn">Chơi lại map demo</button>'
+    +'<button class="btn teal" type="button" id="vToEraBtn">Vào hành trình khối 7 ▸</button>'
+    +'<button class="btn ghost" type="button" id="vHomeBtn2">Về màn hình chính</button></div></div>';
+  $("vResult").style.display="block";
+  $("vResult").scrollIntoView({behavior:"smooth", block:"center"});
+  $("vReplayBtn").addEventListener("click", function(){ sndClick(); openVillage(); });
+  $("vToEraBtn").addEventListener("click", function(){ sndClick(); vStopLoop(); clearInterval(VV.timer); openGradeWorldEntry(7); });
+  $("vHomeBtn2").addEventListener("click", function(){ sndClick(); vStopLoop(); clearInterval(VV.timer); backHome(); });
+}
+$("villageBtn").addEventListener("click", function(){ sndClick(); openVillage(); });
+$("vQuitBtn").addEventListener("click", function(){ sndClick(); vStopLoop(); clearInterval(VV.timer); backHome(); });
+$("vHubBtn").addEventListener("click", function(){ sndClick(); vStopLoop(); clearInterval(VV.timer); openGHub(); });
+$("vTouchAct").addEventListener("click", function(){ sndClick(); vTryInteract(VV.near); });
+document.addEventListener("keydown", function(e){
+  if(!$("screen-village").classList.contains("active")) return;
+  var key=e.key.toLowerCase();
+  var KEYMAP={w:"up",a:"left",s:"down",d:"right",arrowup:"up",arrowleft:"left",arrowdown:"down",arrowright:"right"};
+  if(KEYMAP[key] && !VV.overlay){ VV.keys[KEYMAP[key]]=true; e.preventDefault(); }
+  else if((key==="e"||key==="enter") && !VV.overlay){ vTryInteract(VV.near); }
+});
+document.addEventListener("keyup", function(e){
+  if(!$("screen-village").classList.contains("active")) return;
+  var key=e.key.toLowerCase();
+  var KEYMAP={w:"up",a:"left",s:"down",d:"right",arrowup:"up",arrowleft:"left",arrowdown:"down",arrowright:"right"};
+  if(KEYMAP[key]) VV.keys[KEYMAP[key]]=false;
+});
+$("vTouchPad").querySelectorAll("button").forEach(function(b){
+  var k=b.getAttribute("data-k");
+  function on(ev){ ev.preventDefault(); VV.keys[k]=true; b.classList.add("on"); }
+  function off(ev){ if(ev) ev.preventDefault(); VV.keys[k]=false; b.classList.remove("on"); }
+  b.addEventListener("pointerdown", on);
+  b.addEventListener("pointerup", off);
+  b.addEventListener("pointerleave", off);
+  b.addEventListener("pointercancel", off);
+});
 
 /* ================= KHỞI ĐỘNG: khôi phục tiến độ đã lưu & nút xóa tiến độ ================= */
 $("wipeSaveBtn").addEventListener("click", function(){
