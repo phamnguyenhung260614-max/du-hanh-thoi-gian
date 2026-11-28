@@ -1582,7 +1582,6 @@
       <div class="sky-cloud" style="top:110px; animation-duration:100s; animation-delay:-48s"><svg width="200" height="52" viewBox="0 0 200 52"><g fill="#ffffff" opacity=".1"><ellipse cx="52" cy="34" rx="46" ry="13"/><ellipse cx="104" cy="24" rx="38" ry="16"/><ellipse cx="152" cy="35" rx="34" ry="11"/></g></svg></div>
       <div class="world" id="world">
         <div class="world-bg" id="worldBg"></div>
-        <div class="world-ground"></div>
         <div id="worldItems"></div>
         <div class="hero-w" id="heroW">
           <div class="hero-umbrella" aria-hidden="true"><svg width="86" height="76" viewBox="0 0 86 76"><path d="M4 26 Q43 -6 82 26 Q71 19 62 26 Q53 19 43 26 Q34 19 24 26 Q14 19 4 26 Z" fill="#d64541"/><path d="M4 26 Q43 -6 82 26" stroke="#8a2323" stroke-width="2" fill="none"/><path d="M43 11 L24 26 M43 11 L43 26 M43 11 L62 26" stroke="#8a2323" stroke-width="1.2" opacity=".45" fill="none"/><rect x="41.7" y="24" width="2.6" height="43" rx="1.3" fill="#5d3a17"/><path d="M43 67 v2.5 q0 5.5 -5.5 5.5 q-5 0 -5.2 -4.6" stroke="#5d3a17" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div>
@@ -1854,7 +1853,6 @@
       <div class="sky-cloud" style="top:64px; animation-duration:120s; animation-delay:-70s"><svg width="120" height="34" viewBox="0 0 120 34"><g fill="#ffffff" opacity=".13"><ellipse cx="32" cy="22" rx="28" ry="9"/><ellipse cx="64" cy="16" rx="24" ry="11"/><ellipse cx="94" cy="23" rx="20" ry="8"/></g></svg></div>
       <div class="world" id="gWorld">
         <div class="world-bg" id="gWorldBg"></div>
-        <div class="world-ground"></div>
         <div id="gWorldItems"></div>
         <div class="hero-w" id="gHeroW">
           <div class="hero-umbrella" aria-hidden="true"><svg width="86" height="76" viewBox="0 0 86 76"><path d="M4 26 Q43 -6 82 26 Q71 19 62 26 Q53 19 43 26 Q34 19 24 26 Q14 19 4 26 Z" fill="#d64541"/><path d="M4 26 Q43 -6 82 26" stroke="#8a2323" stroke-width="2" fill="none"/><path d="M43 11 L24 26 M43 11 L43 26 M43 11 L62 26" stroke="#8a2323" stroke-width="1.2" opacity=".45" fill="none"/><rect x="41.7" y="24" width="2.6" height="43" rx="1.3" fill="#5d3a17"/><path d="M43 67 v2.5 q0 5.5 -5.5 5.5 q-5 0 -5.2 -4.6" stroke="#5d3a17" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg></div>
@@ -3822,17 +3820,18 @@ function villageBgSvg(th, seed, uid){
   for(i=0;i<6;i++){ px=90+rnd()*1320; py=70+rnd()*810; s+='<ellipse cx="'+px+'" cy="'+py+'" rx="'+(60+rnd()*100)+'" ry="'+(22+rnd()*26)+'"/>'; }
   s+='</g>';
   if(th.field!=="steppe"){
-    s+=vFieldSvg(390,660,210,130,th.field,th);
-    s+=vFieldSvg(30,640,170,160,th.field==="rice"?"veg":th.field,th);
-    s+=vFieldSvg(850,58,350,82,th.field==="wheat"?"wheat":"veg",th);
+    s+=vFieldSvg(10,650,170,150,th.field,th);
+    s+=vFieldSvg(1320,650,170,150,th.field,th);
+    s+=vFieldSvg(300,56,200,84,th.field==="wheat"?"wheat":"veg",th);
+    s+=vFieldSvg(1000,56,200,84,th.field==="wheat"?"wheat":"veg",th);
   }
   var pondRx = th.k==="egypt"||th.k==="mesopotamia"||th.k==="silk"||th.k==="africa" ? 46 : 66;
   s+='<ellipse cx="70" cy="58" rx="'+pondRx+'" ry="'+(pondRx*0.55)+'" fill="url(#'+uid+'Water)"/><ellipse cx="52" cy="48" rx="'+(pondRx*0.4)+'" ry="7" fill="#ffffff" opacity=".65"/>';
   if(th.sea){
-    s+='<ellipse cx="1415" cy="895" rx="95" ry="50" fill="url(#'+uid+'Water)"/><ellipse cx="1380" cy="878" rx="34" ry="8" fill="#ffffff" opacity=".6"/>'
-      +'<g transform="translate(1418,892)"><path d="M-26 8 h52 l-8 10 H-18 Z" fill="#6e4525"/><rect x="-1.6" y="-24" width="3.2" height="30" fill="#5d3a17"/><path d="M1.6 -24 L20 4 H1.6 Z" fill="#f2eee0"/><path d="M-1.6 -18 L-15 4 H-1.6 Z" fill="#e8dcc0"/></g>';
+    s+='<ellipse cx="1404" cy="895" rx="94" ry="50" fill="url(#'+uid+'Water)"/><ellipse cx="1370" cy="878" rx="34" ry="8" fill="#ffffff" opacity=".6"/>'
+      +'<g transform="translate(1410,892)"><path d="M-26 8 h52 l-8 10 H-18 Z" fill="#6e4525"/><rect x="-1.6" y="-24" width="3.2" height="30" fill="#5d3a17"/><path d="M1.6 -24 L20 4 H1.6 Z" fill="#f2eee0"/><path d="M-1.6 -18 L-15 4 H-1.6 Z" fill="#e8dcc0"/></g>';
   } else {
-    s+='<ellipse cx="1435" cy="908" rx="72" ry="36" fill="url(#'+uid+'Water)"/><ellipse cx="1412" cy="896" rx="26" ry="6" fill="#ffffff" opacity=".6"/>';
+    s+='<ellipse cx="1422" cy="908" rx="70" ry="36" fill="url(#'+uid+'Water)"/><ellipse cx="1400" cy="896" rx="26" ry="6" fill="#ffffff" opacity=".6"/>';
   }
   var roads="M30 470 H1470 M750 40 V920 M170 470 V210 M560 470 V120 M1330 470 V230 M300 470 V600 M1290 470 V800 M700 470 V830 M920 470 V540 M520 470 V330 M1060 470 V720";
   s+='<g fill="none" stroke-linecap="round"><path d="'+roads+'" stroke="'+th.roadE+'" stroke-width="46"/><path d="'+roads+'" stroke="'+th.road+'" stroke-width="38"/><path d="'+roads+'" stroke="#ffffff" stroke-width="38" stroke-dasharray="2 34" opacity=".28"/></g>';
@@ -3844,7 +3843,7 @@ function villageBgSvg(th, seed, uid){
   lampPos.forEach(function(lp){ s+='<rect x="'+(lp[0]-1.6)+'" y="'+(lp[1]-26)+'" width="3.2" height="26" fill="#3a342c"/><circle class="flicker" cx="'+lp[0]+'" cy="'+(lp[1]-30)+'" r="4" fill="#ffd97a"/><circle cx="'+lp[0]+'" cy="'+(lp[1]-30)+'" r="9" fill="#ffd97a" opacity=".18"/>'; });
   s+='</g>';
   s+='<g>';
-  [930,1014,1098].forEach(function(sx,idx){
+  [338,422,506,930,1014,1098].forEach(function(sx,idx){
     var awn = idx%2 ? th.roof2 : th.roof;
     s+='<g><rect x="'+sx+'" y="368" width="5" height="40" fill="#6e4f27"/><rect x="'+(sx+58)+'" y="368" width="5" height="40" fill="#6e4f27"/>'
       +'<polygon points="'+(sx-8)+',370 '+(sx+72)+',370 '+(sx+60)+',346 '+(sx+4)+',346" fill="'+awn+'" stroke="rgba(0,0,0,.25)" stroke-width="1.4"/>'
@@ -3857,6 +3856,30 @@ function villageBgSvg(th, seed, uid){
   for(i=0;i<40;i++){ px=30+rnd()*1440; py=50+rnd()*870; s+='<path d="M'+px+' '+py+' q1 -10 -3 -15 M'+(px+6)+' '+py+' q0 -11 3 -16" stroke="'+th.patch2+'" stroke-width="2.2" fill="none" stroke-linecap="round"/><circle cx="'+(px+13)+'" cy="'+(py-3)+'" r="2.3" fill="'+fcols[i%4]+'"/>'; }
   s+='</g></svg>';
   return s;
+}
+/* Vùng cấm đặt trang trí, khớp đúng bố cục cố định trong villageBgSvg:
+   quảng trường giữa làng, toàn bộ mạng đường đất, hai dãy quầy chợ,
+   các thửa ruộng và hai mặt nước ở hai góc — để nhà/cây/vật trang trí
+   không bao giờ rơi đè lên công trình của làng. */
+function villageFeatureZones(th){
+  var z=[
+    {l:606,r:894,t:316,b:624},
+    {l:-10,r:1510,t:436,b:504},
+    {l:716,r:784,t:-10,b:960},
+    {l:140,r:200,t:196,b:484},{l:530,r:590,t:106,b:484},{l:1300,r:1360,t:216,b:484},
+    {l:270,r:330,t:456,b:614},{l:1260,r:1320,t:456,b:814},{l:670,r:730,t:456,b:844},
+    {l:890,r:950,t:456,b:554},{l:490,r:550,t:316,b:484},{l:1030,r:1090,t:456,b:734},
+    {l:318,r:592,t:330,b:420},{l:908,r:1182,t:330,b:420},
+    {l:-6,r:150,t:-6,b:110},
+    {l:1300,r:1510,t:826,b:960}
+  ];
+  if(th.field!=="steppe"){
+    z.push({l:-2,r:192,t:638,b:812});
+    z.push({l:1308,r:1502,t:638,b:812});
+    z.push({l:288,r:512,t:44,b:152});
+    z.push({l:988,r:1212,t:44,b:152});
+  }
+  return z;
 }
 function vHouseSvg(th, v){
   var W=118+(v*10), H=104+(v*6), roof=v%2?th.roof2:th.roof, wall=v%2?th.wall2:th.wall, wall2=th.wall2, trim=th.trim;
@@ -3918,10 +3941,24 @@ function vPropSvg(th, kind){
 }
 function villageDecor(box, th, rnd, placeFn, placeBigFn, artHtml){
   var plan=["house","tree","prop","tree","house","tuft","tree","house","prop","tree","rock","house","tree","prop","house","tree","tuft","house","tree","prop","tree","house","rock","tree","prop","art"];
+  /* Đặt nhà (vật lớn) trước, các vật nhỏ sau — theo đúng kích thước thật
+     của từng loại vật — để vật nhỏ không chiếm mất những ô trống rộng
+     hiếm hoi và mọi vật đều có chỗ riêng, không đè lên nhau. */
+  var pos=[];
+  for(var i=0;i<plan.length;i++){ if(plan[i]==="house") pos[i]=placeBigFn(68,118); }
+  var treeSize = th.tree==="palm" ? [34,88] : (th.tree==="banyan" ? [38,72] : (th.tree==="acacia" ? [37,66] : (th.tree==="bamboo" ? [25,76] : (th.tree==="sakura" ? [31,70] : (th.tree==="pine" ? [26,68] : [29,66])))));
+  for(var i=0;i<plan.length;i++){
+    var kind=plan[i];
+    if(kind==="tree") pos[i]=placeFn(treeSize[0],treeSize[1]);
+    else if(kind==="prop") pos[i]=placeFn(34,60);
+    else if(kind==="rock") pos[i]=placeFn(25,34);
+    else if(kind==="tuft") pos[i]=placeFn(22,30);
+    else if(kind==="art") pos[i]=placeFn(30,58);
+  }
   for(var i=0;i<plan.length;i++){
     var kind=plan[i];
     var d=document.createElement("div"); d.className="decor";
-    var dp = kind==="house" ? placeBigFn() : placeFn();
+    var dp = pos[i];
     d.style.left=dp.x+"px"; d.style.top=dp.y+"px";
     if(kind==="house") d.innerHTML=vHouseSvg(th, Math.floor(rnd()*3));
     else if(kind==="tree") d.innerHTML=vTreeSvg(th, Math.floor(rnd()*2));
@@ -3947,26 +3984,34 @@ function buildWorld(era){
   STATION_POS.forEach(function(p){ ZONES.push({l:p.x-80, r:p.x+80, t:p.y-80, b:p.y+118}); });
   NPC_POS.forEach(function(p){ ZONES.push({l:p.x-82, r:p.x+82, t:p.y-154, b:p.y+40}); });
   if(S.era===4 && thiefPower()>=1){ ZONES.push({l:1235-82, r:1235+82, t:430-154, b:430+40}); }
+  villageFeatureZones(vth).forEach(function(fz){ ZONES.push(fz); });
+  if(era.landmark){ var elp=era.landmarkPos||{x:1080,y:320}; ZONES.push({l:elp.x-125, r:elp.x+125, t:elp.y-215, b:elp.y+26}); }
   function hitsZone(l,t,r,b){
     for(var zi=0;zi<ZONES.length;zi++){ var z=ZONES[zi]; if(l<z.r && r>z.l && t<z.b && b>z.t) return true; }
     return false;
   }
-  function placeDecor(){
-    var x=750, y=500, tries=0;
-    do{ x=60+rnd()*1380; y=120+rnd()*780; tries++; }
-    while(hitsZone(x-34, y-70, x+34, y+6) && tries<80);
+  /* PLACED ghi lại khung của từng vật trang trí đã đặt: vật đặt sau phải
+     tránh cả vùng cấm lẫn mọi vật đã đặt trước, nên không còn cảnh hai
+     map/vật đè lên nhau. */
+  var PLACED=[];
+  function hitsPlaced(l,t,r,b){
+    for(var pi=0;pi<PLACED.length;pi++){ var p=PLACED[pi]; if(l<p.r && r>p.l && t<p.b && b>p.t) return true; }
+    return false;
+  }
+  function placeDecor(hw, topH){
+    hw=hw||35; topH=topH||70;
+    var x=750, y=500, tries=0, l=0, t=0, r=0, b=0, ok=false;
+    while(tries<70 && !ok){ x=60+rnd()*1380; y=120+rnd()*780; l=x-hw; t=y-topH; r=x+hw; b=y+6; tries++; ok=!hitsZone(l,t,r,b) && !hitsPlaced(l,t,r,b); }
+    if(!ok){ var scS=[1,0.8,0.62]; for(var si3=0; si3<scS.length && !ok; si3++){ var hwS=Math.round(hw*scS[si3]), thS=Math.round(topH*scS[si3]); scanS: for(var gy=124; gy<=892; gy+=20){ for(var gx=68; gx<=1432; gx+=20){ l=gx-hwS; t=gy-thS; r=gx+hwS; b=gy+6; if(!hitsZone(l,t,r,b) && !hitsPlaced(l,t,r,b)){ x=gx; y=gy; ok=true; break scanS; } } } } }
+    PLACED.push({l:l, t:t, r:r, b:b});
     return {x:x, y:y};
   }
-  function placeDecorBig(){
-    var x=750, y=500, tries=0;
-    do{ x=90+rnd()*1320; y=180+rnd()*720; tries++; }
-    while(hitsZone(x-82, y-130, x+82, y+8) && tries<120);
-    return {x:x, y:y};
-  }
-  function placeDecorBig(){
-    var x=750, y=500, tries=0;
-    do{ x=90+rnd()*1320; y=180+rnd()*720; tries++; }
-    while(hitsZone(x-82, y-130, x+82, y+8) && tries<120);
+  function placeDecorBig(hw, topH){
+    hw=hw||78; topH=topH||124;
+    var x=750, y=500, tries=0, l=0, t=0, r=0, b=0, ok=false;
+    while(tries<90 && !ok){ x=90+rnd()*1320; y=150+rnd()*740; l=x-hw; t=y-topH; r=x+hw; b=y+8; tries++; ok=!hitsZone(l,t,r,b) && !hitsPlaced(l,t,r,b); }
+    if(!ok){ var scB=[1,0.8,0.62]; for(var si4=0; si4<scB.length && !ok; si4++){ var hwB=Math.round(hw*scB[si4]), thB=Math.round(topH*scB[si4]); scanB: for(var gy=156; gy<=892; gy+=20){ for(var gx=96; gx<=1404; gx+=20){ l=gx-hwB; t=gy-thB; r=gx+hwB; b=gy+8; if(!hitsZone(l,t,r,b) && !hitsPlaced(l,t,r,b)){ x=gx; y=gy; ok=true; break scanB; } } } } }
+    PLACED.push({l:l, t:t, r:r, b:b});
     return {x:x, y:y};
   }
   var treeSvg='<svg width="48" height="62" viewBox="0 0 48 62"><ellipse cx="24" cy="58" rx="15" ry="3.4" fill="rgba(0,0,0,.3)"/><rect x="21" y="42" width="6" height="16" rx="2" fill="#5a3d22"/><path d="M24 2 L39 26 H31 L42 44 H6 L17 26 H9 Z" fill="#14532d"/><path d="M24 2 L39 26 H31 L42 44 H24 Z" fill="#1d6a3c"/><path d="M24 8 L31 20 H24 Z" fill="#2c8a50"/></svg>';
@@ -10532,9 +10577,24 @@ function buildGWorld(w){
   STATION_POS.forEach(function(p){ ZONES.push({l:p.x-80, r:p.x+80, t:p.y-80, b:p.y+118}); });
   NPC_POS.forEach(function(p){ ZONES.push({l:p.x-82, r:p.x+82, t:p.y-154, b:p.y+40}); });
   function hitsZone(l,t,r,b){ for(var zi=0; zi<ZONES.length; zi++){ var z=ZONES[zi]; if(l<z.r && r>z.l && t<z.b && b>z.t) return true; } return false; }
-  function placeDecor(){
-    var x=750, y=500, tries=0;
-    do{ x=60+rnd()*1380; y=120+rnd()*780; tries++; } while(hitsZone(x-34, y-70, x+34, y+6) && tries<80);
+  villageFeatureZones(vth).forEach(function(fz){ ZONES.push(fz); });
+  if(w.landmark){ var glp=w.landmarkPos||{x:1080,y:320}; ZONES.push({l:glp.x-125, r:glp.x+125, t:glp.y-215, b:glp.y+26}); }
+  var PLACED=[];
+  function hitsPlaced(l,t,r,b){ for(var pi=0; pi<PLACED.length; pi++){ var p=PLACED[pi]; if(l<p.r && r>p.l && t<p.b && b>p.t) return true; } return false; }
+  function placeDecor(hw, topH){
+    hw=hw||35; topH=topH||70;
+    var x=750, y=500, tries=0, l=0, t=0, r=0, b=0, ok=false;
+    while(tries<70 && !ok){ x=60+rnd()*1380; y=120+rnd()*780; l=x-hw; t=y-topH; r=x+hw; b=y+6; tries++; ok=!hitsZone(l,t,r,b) && !hitsPlaced(l,t,r,b); }
+    if(!ok){ var scS=[1,0.8,0.62]; for(var si3=0; si3<scS.length && !ok; si3++){ var hwS=Math.round(hw*scS[si3]), thS=Math.round(topH*scS[si3]); scanS: for(var gy=124; gy<=892; gy+=20){ for(var gx=68; gx<=1432; gx+=20){ l=gx-hwS; t=gy-thS; r=gx+hwS; b=gy+6; if(!hitsZone(l,t,r,b) && !hitsPlaced(l,t,r,b)){ x=gx; y=gy; ok=true; break scanS; } } } } }
+    PLACED.push({l:l, t:t, r:r, b:b});
+    return {x:x, y:y};
+  }
+  function placeDecorBig(hw, topH){
+    hw=hw||78; topH=topH||124;
+    var x=750, y=500, tries=0, l=0, t=0, r=0, b=0, ok=false;
+    while(tries<90 && !ok){ x=90+rnd()*1320; y=150+rnd()*740; l=x-hw; t=y-topH; r=x+hw; b=y+8; tries++; ok=!hitsZone(l,t,r,b) && !hitsPlaced(l,t,r,b); }
+    if(!ok){ var scB=[1,0.8,0.62]; for(var si4=0; si4<scB.length && !ok; si4++){ var hwB=Math.round(hw*scB[si4]), thB=Math.round(topH*scB[si4]); scanB: for(var gy=156; gy<=892; gy+=20){ for(var gx=96; gx<=1404; gx+=20){ l=gx-hwB; t=gy-thB; r=gx+hwB; b=gy+8; if(!hitsZone(l,t,r,b) && !hitsPlaced(l,t,r,b)){ x=gx; y=gy; ok=true; break scanB; } } } } }
+    PLACED.push({l:l, t:t, r:r, b:b});
     return {x:x, y:y};
   }
   var treeSvg='<svg width="48" height="62" viewBox="0 0 48 62"><ellipse cx="24" cy="58" rx="15" ry="3.4" fill="rgba(0,0,0,.3)"/><rect x="21" y="42" width="6" height="16" rx="2" fill="#5a3d22"/><path d="M24 2 L39 26 H31 L42 44 H6 L17 26 H9 Z" fill="#14532d"/><path d="M24 2 L39 26 H31 L42 44 H24 Z" fill="#1d6a3c"/><path d="M24 8 L31 20 H24 Z" fill="#2c8a50"/></svg>';
