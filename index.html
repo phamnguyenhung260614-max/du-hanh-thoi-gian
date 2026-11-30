@@ -198,6 +198,20 @@
   .station.done{border-color:var(--green); background:radial-gradient(circle at 40% 35%, #bbf7d0, var(--green) 70%); color:#052e12; box-shadow:0 0 14px rgba(74,222,128,.5); animation:none; font-size:22px}
   .station .slabel{position:absolute; top:58px; left:50%; transform:translateX(-50%); background:rgba(5,8,20,.8); color:var(--ink); font-size:11.5px; font-weight:800; padding:2px 9px; border-radius:999px; white-space:nowrap}
   .wnpc{position:absolute; transform:translate(-50%,-100%); text-align:center; z-index:4; pointer-events:none}
+.merchant{position:absolute; transform:translate(-50%,-100%); text-align:center; z-index:3; pointer-events:none}
+.merchant .mname{font-size:11.5px; font-weight:800; background:rgba(5,8,20,.75); padding:2px 9px; border-radius:999px; display:inline-block; margin-top:1px; color:var(--ink); box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.merchant .mfig{display:flex; align-items:flex-end; justify-content:center; gap:2px; filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
+.merchant .mfig .mCamel{animation:camelSway 1.15s ease-in-out infinite; transform-origin:50% 100%}
+.merchant .mfig .mMan{animation:merchantBob .58s ease-in-out infinite; transform-origin:50% 100%}
+@keyframes camelSway{0%,100%{transform:translateY(0) rotate(-.6deg)}50%{transform:translateY(-2.5px) rotate(.6deg)}}
+@keyframes merchantBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion: reduce){ .merchant .mfig .mCamel,.merchant .mfig .mMan{animation:none} }
+.clue-box{margin:14px auto; max-width:560px; text-align:left; background:linear-gradient(180deg, rgba(88,60,10,.35), rgba(24,18,4,.55)); border:1.5px dashed var(--gold); border-radius:14px; padding:14px 16px; box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.clue-box .clue-title{font-weight:900; color:var(--gold); letter-spacing:.4px; margin-bottom:6px}
+.clue-box p{color:var(--ink); line-height:1.65; margin:6px 0}
+.clue-box .clue-hint{color:var(--muted); font-size:14px}
+.clue-box .clue-final{color:#ffe9a8; font-weight:700}
+.clue-box .clue-miss{color:var(--muted)}
   .wnpc .cname{font-size:12px; font-weight:800; background:rgba(5,8,20,.75); padding:2px 9px; border-radius:999px; display:inline-block; margin-top:2px; color:var(--ink)}
   .hero-w{position:absolute; width:64px; transform:translate(-50%,-92%); text-align:center; z-index:6; pointer-events:none; filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
   .hero-w .hname{font-size:11.5px; font-weight:800; background:rgba(5,8,20,.75); padding:2px 8px; border-radius:999px; display:inline-block; color:var(--ink)}
@@ -2126,6 +2140,7 @@
     <p class="shop-bal" id="diaryCount"></p>
     <div class="diary-progress"><div id="diaryBar"></div></div>
     <p style="color:var(--muted); line-height:1.6; margin:4px 0" id="diaryNext"></p>
+    <div id="diaryClues"></div>
     <div id="diaryList"></div>
     <div class="dialog-nav">
       <button class="btn ghost" id="diaryHomeBtn" type="button">Về màn hình chính</button>
@@ -3737,6 +3752,11 @@ var ID_THEME={europe:"europe",china:"china",india:"india",sea:"sea",voyage:"voya
   g7a:"vnfeudal",g7b:"vnfeudal",g7c:"japan",g7d:"steppe",g7e:"silk",g7f:"renaissance",g7g:"voyage",g7h:"africa",g7i:"americas",g7j:"oceania",g7k:"vnfeudal",g7l:"sea",
   g8:"port19",g8b:"city19",g8c:"modernvn",g8d:"colonial",g8e:"renaissance",g8f:"modernvn",g8g:"vnfeudal",g8h:"port19",g8i:"japan",g8j:"nature",g8k:"nature",g8l:"oceania",g8m:"nature",
   g9:"warvn",g9b:"warvn",g9c:"modernvn",g9d:"city19",g9e:"city19",g9f:"modernvn",g9g:"warvn",g9h:"city19",g9i:"africa",g9j:"modernvn",g9k:"vnfeudal",g9l:"port19",g9m:"nature"};
+/* Các theme SA MẠC — chỉ những map này được làm lại chi tiết kiểu sa mạc
+   (cồn cát, ốc đảo, xương rồng, lều & đoàn thương nhân đi lại). Mọi map
+   thị trấn / làng quê khác giữ nguyên 100% như cũ. */
+var DESERT_KEYS={egypt:1, mesopotamia:1, silk:1, africa:1};
+function isDesertTheme(th){ return !!(th && DESERT_KEYS[th.k]); }
 function villageThemeFor(w){
   var key=(w && ID_THEME[w.id]) || "europe";
   var th=VTHEMES[key] || VTHEMES.europe;
@@ -3807,6 +3827,21 @@ function vCenterSvg(th){
   }
   return s+'</g>';
 }
+/* Cây chà là vẽ thẳng trong nền SVG (cho vành đai ốc đảo ở map sa mạc) */
+function desertPalmG(x, y, s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<path d="M0 0 C-2 -16 -1 -26 3 -36" stroke="#7a5a34" stroke-width="5" fill="none" stroke-linecap="round"/>'
+    +'<g stroke="#2c8a50" stroke-width="4" fill="none" stroke-linecap="round"><path d="M3 -36 Q-12 -46 -22 -40"/><path d="M3 -36 Q1 -50 10 -54"/><path d="M3 -36 Q16 -46 26 -39"/><path d="M3 -36 Q-9 -34 -16 -26"/><path d="M3 -36 Q15 -34 21 -25"/></g>'
+    +'<circle cx="-1" cy="-31" r="3.2" fill="#8a5a2b"/><circle cx="6" cy="-30" r="2.8" fill="#a06c35"/></g>';
+}
+/* Xương rồng vẽ thẳng trong nền SVG (map sa mạc) */
+function desertCactusG(x, y, s){
+  return '<g transform="translate('+x+','+y+') scale('+s+')">'
+    +'<ellipse cx="0" cy="1" rx="11" ry="2.4" fill="rgba(0,0,0,.25)"/>'
+    +'<path d="M-3.4 0 V-26 a3.4 3.4 0 0 1 6.8 0 V0 Z" fill="#3e7d46"/>'
+    +'<path d="M-3.4 -14 h-4.4 a3 3 0 0 1 -3 -3 v-5 M3.4 -18 h4.4 a3 3 0 0 0 3 -3 v-6" stroke="#3e7d46" stroke-width="4.6" fill="none" stroke-linecap="round"/>'
+    +'<path d="M0 -24 V-3" stroke="#5da368" stroke-width="1.6"/></g>';
+}
 function villageBgSvg(th, seed, uid){
   function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
   var s='<svg width="1500" height="950" viewBox="0 0 1500 950" aria-hidden="true">'
@@ -3819,6 +3854,14 @@ function villageBgSvg(th, seed, uid){
   s+='</g><g fill="'+th.patch2+'" opacity=".45">';
   for(i=0;i<6;i++){ px=90+rnd()*1320; py=70+rnd()*810; s+='<ellipse cx="'+px+'" cy="'+py+'" rx="'+(60+rnd()*100)+'" ry="'+(22+rnd()*26)+'"/>'; }
   s+='</g>';
+  if(isDesertTheme(th)){
+    /* Cồn cát mềm xếp lớp ở các dải đất trống của map sa mạc */
+    s+='<g fill="'+th.patch+'" opacity=".55">';
+    for(i=0;i<6;i++){ px=110+rnd()*1280; py=90+rnd()*770; s+='<ellipse cx="'+px+'" cy="'+py+'" rx="'+(120+rnd()*150)+'" ry="'+(24+rnd()*20)+'"/>'; }
+    s+='</g><g fill="none" stroke="'+th.patch2+'" stroke-width="4" opacity=".5" stroke-linecap="round">';
+    for(i=0;i<5;i++){ px=140+rnd()*1180; py=130+rnd()*690; s+='<path d="M'+px+' '+py+' q60 -20 130 -4"/>'; }
+    s+='</g>';
+  }
   if(th.field!=="steppe"){
     s+=vFieldSvg(10,650,170,150,th.field,th);
     s+=vFieldSvg(1320,650,170,150,th.field,th);
@@ -3832,6 +3875,20 @@ function villageBgSvg(th, seed, uid){
       +'<g transform="translate(1410,892)"><path d="M-26 8 h52 l-8 10 H-18 Z" fill="#6e4525"/><rect x="-1.6" y="-24" width="3.2" height="30" fill="#5d3a17"/><path d="M1.6 -24 L20 4 H1.6 Z" fill="#f2eee0"/><path d="M-1.6 -18 L-15 4 H-1.6 Z" fill="#e8dcc0"/></g>';
   } else {
     s+='<ellipse cx="1422" cy="908" rx="70" ry="36" fill="url(#'+uid+'Water)"/><ellipse cx="1400" cy="896" rx="26" ry="6" fill="#ffffff" opacity=".6"/>';
+  }
+  if(isDesertTheme(th)){
+    /* Ốc đảo: vành cát ẩm + vòng chà là quanh hai mặt nước của map sa mạc,
+       thêm xương rồng và cỏ khô rải ở hai dải đất hai bên làng */
+    s+='<ellipse cx="70" cy="58" rx="66" ry="36" fill="'+th.patch2+'" opacity=".55"/><ellipse cx="1422" cy="908" rx="88" ry="46" fill="'+th.patch2+'" opacity=".55"/>'
+      +'<ellipse cx="70" cy="58" rx="46" ry="25" fill="url(#'+uid+'Water)"/><ellipse cx="52" cy="48" rx="18" ry="7" fill="#ffffff" opacity=".65"/>'
+      +'<ellipse cx="1422" cy="908" rx="70" ry="36" fill="url(#'+uid+'Water)"/><ellipse cx="1400" cy="896" rx="26" ry="6" fill="#ffffff" opacity=".6"/>';
+    s+=desertPalmG(16,86,1.05)+desertPalmG(126,84,0.9)+desertPalmG(30,26,0.8)+desertPalmG(118,24,1.0);
+    s+=desertPalmG(1352,930,1.0)+desertPalmG(1476,934,0.9)+desertPalmG(1366,884,0.78);
+    var cz=[[228,318],[386,700],[1216,300],[1090,742],[452,238],[1018,196],[240,806],[1300,470+150]];
+    for(i=0;i<cz.length;i++) s+=desertCactusG(cz[i][0], cz[i][1], 0.85+((i*37)%40)/100);
+    s+='<g stroke="#c9a24a" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".85">';
+    for(i=0;i<16;i++){ px=60+rnd()*1380; py=110+rnd()*760; s+='<path d="M'+px+' '+py+' q2 -9 -2 -14 M'+(px+7)+' '+py+' q0 -10 3 -13"/>'; }
+    s+='</g>';
   }
   var roads="M30 470 H1470 M750 40 V920 M170 470 V210 M560 470 V120 M1330 470 V230 M300 470 V600 M1290 470 V800 M700 470 V830 M920 470 V540 M520 470 V330 M1060 470 V720";
   s+='<g fill="none" stroke-linecap="round"><path d="'+roads+'" stroke="'+th.roadE+'" stroke-width="46"/><path d="'+roads+'" stroke="'+th.road+'" stroke-width="38"/><path d="'+roads+'" stroke="#ffffff" stroke-width="38" stroke-dasharray="2 34" opacity=".28"/></g>';
@@ -3929,6 +3986,22 @@ function vTreeSvg(th, v){
 }
 function vRockSvg(){ return '<svg width="46" height="30" viewBox="0 0 46 30"><ellipse cx="23" cy="27" rx="19" ry="2.8" fill="rgba(0,0,0,.3)"/><path d="M5 27 L12 10 L24 4 L36 9 L42 27 Z" fill="#5b6a8c"/><path d="M12 10 L24 4 L36 9 L30 27 L14 27 Z" fill="#71809f"/><path d="M24 4 L36 9 L30 27 Z" fill="#8494b3"/></svg>'; }
 function vTuftSvg(){ return '<svg width="40" height="26" viewBox="0 0 40 26"><path d="M6 26 q1 -12 -4 -18 M13 26 q0 -13 4 -19 M20 26 q-1 -11 2 -18 M27 26 q1 -12 6 -17 M34 26 q0 -10 -3 -15" stroke="#2c8a50" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="10" cy="12" r="2.6" fill="#ffd97a"/><circle cx="24" cy="9" r="2.4" fill="#ff9d9d"/><circle cx="33" cy="14" r="2.2" fill="#a5f3ea"/></svg>'; }
+/* Xương rồng cho map sa mạc (vật trang trí DOM, đặt tránh đường/trạm như mọi vật khác) */
+function vCactusSvg(v){
+  var arms = v%2 ? '<path d="M14 30 h-6 a4 4 0 0 1 -4 -4 v-7 M40 26 h6 a4 4 0 0 0 4 -4 v-8" stroke="#3e7d46" stroke-width="6" fill="none" stroke-linecap="round"/>' : '<path d="M40 30 h6 a4 4 0 0 0 4 -4 v-7" stroke="#3e7d46" stroke-width="6" fill="none" stroke-linecap="round"/>';
+  return '<svg width="54" height="58" viewBox="0 0 54 58"><ellipse cx="27" cy="55" rx="17" ry="3" fill="rgba(0,0,0,.28)"/>'+arms+'<path d="M22.5 55 V14 a4.5 4.5 0 0 1 9 0 V55 Z" fill="#3e7d46"/><path d="M27 16 V52" stroke="#5da368" stroke-width="2"/><circle cx="27" cy="10" r="3.4" fill="#e88ca0"/></svg>';
+}
+/* Lều của thương nhân sa mạc: mái sọc, thảm, thùng hàng và đèn treo */
+function vTentSvg(th){
+  var awn=th.roof, awn2=th.roof2;
+  return '<svg width="124" height="102" viewBox="0 0 124 102"><ellipse cx="62" cy="99" rx="54" ry="4" fill="rgba(0,0,0,.28)"/>'
+    +'<path d="M14 96 L34 44 H90 L110 96 Z" fill="'+th.wall+'"/>'
+    +'<path d="M34 44 L62 18 L90 44 Z" fill="'+awn+'"/><path d="M48 31 L62 18 L76 31 L69 44 H55 Z" fill="'+awn2+'" opacity=".85"/>'
+    +'<path d="M50 96 V62 a12 14 0 0 1 24 0 V96 Z" fill="#4a3418"/>'
+    +'<rect x="8" y="88" width="30" height="10" rx="2" fill="#a83226"/><rect x="86" y="88" width="30" height="10" rx="2" fill="#2f7ea6"/>'
+    +'<g><rect x="16" y="70" width="17" height="14" rx="2" fill="#96622c"/><path d="M16 77 H33" stroke="#6e4f27" stroke-width="2.4"/><circle cx="102" cy="72" r="6" fill="#c9a24a"/><circle cx="94" cy="78" r="5" fill="#8a6535"/></g>'
+    +'<path d="M62 18 v-8" stroke="#5d3a17" stroke-width="2.6"/><circle class="flicker" cx="62" cy="6" r="3.4" fill="#ffd97a"/></svg>';
+}
 function vPropSvg(th, kind){
   if(kind===0){ /* cột đèn / đèn lồng theo thời kỳ */
     var asia = th.house==="china"||th.house==="japan"||th.house==="vn"||th.house==="stilt";
@@ -3941,15 +4014,21 @@ function vPropSvg(th, kind){
 }
 function villageDecor(box, th, rnd, placeFn, placeBigFn, artHtml){
   var plan=["house","tree","prop","tree","house","tuft","tree","house","prop","tree","rock","house","tree","prop","house","tree","tuft","house","tree","prop","tree","house","rock","tree","prop","art"];
+  if(isDesertTheme(th)){
+    /* Riêng map sa mạc: thêm nhiều chà là, xương rồng và lều thương nhân
+       để sa mạc sống động hẳn lên; map thị trấn dùng plan gốc ở trên. */
+    plan=["house","tree","cactus","tree","mtent","cactus","tree","house","prop","tree","cactus","house","tree","mtent","prop","tree","cactus","house","tree","prop","cactus","tree","house","rock","tree","art"];
+  }
   /* Đặt nhà (vật lớn) trước, các vật nhỏ sau — theo đúng kích thước thật
      của từng loại vật — để vật nhỏ không chiếm mất những ô trống rộng
      hiếm hoi và mọi vật đều có chỗ riêng, không đè lên nhau. */
   var pos=[];
-  for(var i=0;i<plan.length;i++){ if(plan[i]==="house") pos[i]=placeBigFn(68,118); }
+  for(var i=0;i<plan.length;i++){ if(plan[i]==="house") pos[i]=placeBigFn(68,118); else if(plan[i]==="mtent") pos[i]=placeBigFn(64,106); }
   var treeSize = th.tree==="palm" ? [34,88] : (th.tree==="banyan" ? [38,72] : (th.tree==="acacia" ? [37,66] : (th.tree==="bamboo" ? [25,76] : (th.tree==="sakura" ? [31,70] : (th.tree==="pine" ? [26,68] : [29,66])))));
   for(var i=0;i<plan.length;i++){
     var kind=plan[i];
     if(kind==="tree") pos[i]=placeFn(treeSize[0],treeSize[1]);
+    else if(kind==="cactus") pos[i]=placeFn(29,62);
     else if(kind==="prop") pos[i]=placeFn(34,60);
     else if(kind==="rock") pos[i]=placeFn(25,34);
     else if(kind==="tuft") pos[i]=placeFn(22,30);
@@ -3961,6 +4040,8 @@ function villageDecor(box, th, rnd, placeFn, placeBigFn, artHtml){
     var dp = pos[i];
     d.style.left=dp.x+"px"; d.style.top=dp.y+"px";
     if(kind==="house") d.innerHTML=vHouseSvg(th, Math.floor(rnd()*3));
+    else if(kind==="mtent") d.innerHTML=vTentSvg(th);
+    else if(kind==="cactus") d.innerHTML=vCactusSvg(Math.floor(rnd()*2));
     else if(kind==="tree") d.innerHTML=vTreeSvg(th, Math.floor(rnd()*2));
     else if(kind==="prop") d.innerHTML=vPropSvg(th, i%3);
     else if(kind==="rock") d.innerHTML=vRockSvg();
@@ -3970,6 +4051,57 @@ function villageDecor(box, th, rnd, placeFn, placeBigFn, artHtml){
   }
 }
 
+/* ================= THƯƠNG NHÂN ĐI LẠI Ở MAP SA MẠC =================
+   Chỉ map sa mạc mới có: 2 đoàn thương nhân dắt lạc đà đi qua đi lại trên
+   con đường đất ngang làng (đi hết đường thì quay đầu đi ngược lại).
+   Họ là cảnh sống động của sa mạc — không bấm được, không che trạm "?". */
+var MOTION_OK = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+function camelSvg(){
+  return '<svg class="mCamel" width="98" height="68" viewBox="0 0 98 68">'
+    +'<g stroke="#8a6535" stroke-width="4" stroke-linecap="round"><path d="M26 44 L24 62 M36 45 L37 62 M64 45 L63 62 M74 44 L76 62"/></g>'
+    +'<path d="M8 34 q-4 8 1 13" stroke="#a87f45" stroke-width="3.4" fill="none" stroke-linecap="round"/>'
+    +'<path d="M14 26 q4 -9 13 -8 q3 -8 10 -7 q6 1 7 7 q9 -2 13 6 q8 1 9 9 l-2 10 q-24 6 -48 0 l-3 -9 q0 -5 1 -8 Z" fill="#c49a58"/>'
+    +'<path d="M70 20 q10 -12 16 -12 l3 5 q-6 2 -10 9 Z" fill="#c49a58"/>'
+    +'<ellipse cx="89" cy="10" rx="6.4" ry="4.6" fill="#c49a58" transform="rotate(24 89 10)"/><path d="M84 6 l-3 -4 M93 7 l4 -3" stroke="#8a6535" stroke-width="2.2" stroke-linecap="round"/>'
+    +'<rect x="34" y="8" width="24" height="13" rx="3" fill="#a83226"/><path d="M34 14 H58" stroke="#f2c14e" stroke-width="3"/>'
+    +'<rect x="24" y="12" width="10" height="12" rx="2" fill="#7fb6d9"/><rect x="59" y="12" width="10" height="12" rx="2" fill="#7fbf5a"/>'
+    +'<path d="M70 22 q6 3 12 2" stroke="#8a6535" stroke-width="2.2" fill="none"/></svg>';
+}
+function merchantSvg(){
+  return '<svg class="mMan" width="38" height="60" viewBox="0 0 38 60">'
+    +'<path d="M26 26 L31 52" stroke="#5d3a17" stroke-width="2.8" stroke-linecap="round"/>'
+    +'<path d="M13 58 L15 40 M24 58 L22 40" stroke="#4a3418" stroke-width="4.4" stroke-linecap="round"/>'
+    +'<path d="M10 22 q9 -6 18 0 l3 20 q-12 4 -24 0 Z" fill="#b85c14"/>'
+    +'<path d="M8 30 q12 5 22 0 l1 5 q-12 5 -24 0 Z" fill="#f2c14e"/>'
+    +'<circle cx="19" cy="14" r="7.4" fill="#eebd85"/>'
+    +'<path d="M10.6 12.4 a8.6 8.6 0 0 1 16.8 0 l1.4 3.4 q-9.8 -3 -19.6 0 Z" fill="#f5efe0"/><path d="M27.4 13 q3 6 1.4 10 l-3 -1.4 q1.4 -4 .6 -8.6 Z" fill="#f5efe0"/>'
+    +'<circle cx="16.4" cy="14.6" r="1.1" fill="#12203a"/><circle cx="21.8" cy="14.6" r="1.1" fill="#12203a"/><path d="M16.6 18.4 q2.4 1.8 4.8 0" stroke="#12203a" stroke-width="1.3" fill="none" stroke-linecap="round"/>'
+    +'<circle cx="7" cy="34" r="4.6" fill="#d64541"/></svg>';
+}
+function spawnMerchants(box){
+  var cfgs=[{x:170, dir:1, sp:30, name:"🐪 Đoàn buôn lạc đà"}, {x:1340, dir:-1, sp:23, name:"🧕 Thương nhân sa mạc"}];
+  var list=[];
+  cfgs.forEach(function(c){
+    var el=document.createElement("div"); el.className="merchant";
+    el.style.left=c.x+"px"; el.style.top="492px";
+    el.innerHTML='<div class="mwalk"><div class="mfig">'+camelSvg()+merchantSvg()+'</div></div><div><span class="mname">'+c.name+'</span></div>';
+    box.appendChild(el);
+    var wk=el.querySelector(".mwalk"); if(wk) wk.style.transform="scaleX("+c.dir+")";
+    list.push({el:el, walk:wk, x:c.x, dir:c.dir, sp:c.sp});
+  });
+  return list;
+}
+function moveMerchants(list, dt){
+  if(!list || !MOTION_OK) return;
+  for(var i=0;i<list.length;i++){
+    var m=list[i];
+    m.x += m.dir*m.sp*dt;
+    if(m.x>1415){ m.x=1415; m.dir=-1; }
+    else if(m.x<85){ m.x=85; m.dir=1; }
+    m.el.style.left=m.x+"px";
+    if(m.walk) m.walk.style.transform="scaleX("+m.dir+")";
+  }
+}
 function buildWorld(era){
   var vth=villageThemeFor(era);
   $("worldBg").style.background = vth.css;
@@ -4064,6 +4196,7 @@ function buildWorld(era){
     th.innerHTML=THIEF_SVG.replace('width="76" height="92"','width="60" height="73"')+'<div><span class="cname">Kẻ Đánh Cắp Thời Gian</span></div>';
     box.appendChild(th);
   }
+  WV.merchants = isDesertTheme(vth) ? spawnMerchants(box) : null;
   STATION_POS.forEach(function(p,i){
     var b=document.createElement("button"); b.type="button"; b.className="station"; b.id="station"+i;
     b.style.left=p.x+"px"; b.style.top=p.y+"px";
@@ -4119,6 +4252,7 @@ function startWorldLoop(){
   (function frame(t){
     if(!WV.running) return;
     var dt=Math.min(0.05,(t-WV.last)/1000); WV.last=t;
+    if(WV.merchants) moveMerchants(WV.merchants, dt);
     if(!WV.overlay){
       var dx=0, dy=0, k=WV.keys;
       if(k.left) dx-=1; if(k.right) dx+=1; if(k.up) dy-=1; if(k.down) dy+=1;
@@ -10018,13 +10152,14 @@ function bossWin(){
   updateHUD();
   saveProgress();
   var exHtml = (typeof exComplete==="function") ? exComplete("boss") : "";
+  var clueHtml = (typeof grantClueHtml==="function") ? grantClueHtml(g) : "";
   $("bossBattle").style.display="none";
   var box=$("bossResult"); box.style.display="";
   box.innerHTML='<div class="result-card"><div style="font-size:15px; font-weight:900; letter-spacing:1.2px; color:var(--muted)">KẾT QUẢ TRẬN BOSS · KHỐI '+g+'</div>'
     +'<h2 style="margin:12px 0 2px; font-size:26px">Thắng rồi! Khiên thời gian của Kẻ Đánh Cắp Thời Gian đã vỡ tan!</h2>'
     +'<div class="score-big">'+BV.score+' điểm</div>'
     +'<p style="color:var(--muted); line-height:1.6; margin:8px auto; max-width:520px">Bạn đã trả lời đúng liên tiếp <b style="color:var(--ink)">'+BOSS_NEED+' câu</b> (tổng cộng đúng '+BV.correct+' câu trong trận) và điểm trận đã cộng vào tổng điểm của bạn. Đây là lần thắng Boss khối '+g+' thứ <b style="color:var(--ink)">'+rec.wins+'</b> được lưu trên máy này · Kỷ lục điểm trận Boss khối '+g+': <b style="color:var(--ink)">'+rec.best+' điểm</b>. Mảnh vỡ cuối của khối '+g+' đã an toàn!</p>'
-    +exHtml
+    +exHtml+clueHtml
     +'<div class="btn-row"><button class="btn" type="button" id="bossResHub">Về sảnh thế giới mở</button>'
     +'<button class="btn teal" type="button" id="bossResAgain">Đấu lại Boss khối '+g+'</button>'
     +'<button class="btn ghost" type="button" id="bossResLb">🏆 Xem bảng xếp hạng bạn bè</button></div></div>';
@@ -10636,6 +10771,7 @@ function buildGWorld(w){
     box.appendChild(n);
     GV.npcEls.push(n);
   });
+  GV.merchants = isDesertTheme(vth) ? spawnMerchants(box) : null;
   STATION_POS.forEach(function(p, i){
     var b=document.createElement("button"); b.type="button"; b.className="station"; b.id="gstation"+i;
     b.style.left=p.x+"px"; b.style.top=p.y+"px";
@@ -10682,6 +10818,7 @@ function gStartWorldLoop(){
   (function frame(t){
     if(!GV.running) return;
     var dt=Math.min(0.05,(t-GV.last)/1000); GV.last=t;
+    if(GV.merchants) moveMerchants(GV.merchants, dt);
     if(!GV.overlay){
       var dx=0, dy=0, k=GV.keys;
       if(k.left) dx-=1; if(k.right) dx+=1; if(k.up) dy-=1; if(k.down) dy+=1;
@@ -11328,7 +11465,7 @@ function freshEX(){
     costumes:{}, costume:"", spent:0,
     daily:{date:"", correct:0, levels:0, npcs:0, npcIds:[], claimed:{}, allBonus:false},
     login:{last:"", streak:0, claimed:"", gift:""},
-    badges:{}, diary:{correct:0, seen:0} };
+    badges:{}, diary:{correct:0, seen:0}, clues:{} };
 }
 var EX = freshEX();
 function cleanEX(obj){
@@ -11372,6 +11509,9 @@ function cleanEX(obj){
   if(obj.diary && typeof obj.diary==="object"){
     var dcor=parseInt(obj.diary.correct,10); out.diary.correct=(dcor>=0 && dcor<=1000000)?dcor:0;
     var dsn=parseInt(obj.diary.seen,10); out.diary.seen=(dsn>=0 && dsn<=20)?dsn:0;
+  }
+  if(obj.clues && typeof obj.clues==="object"){
+    [6,7,8,9].forEach(function(g){ if(obj.clues[g]) out.clues[g]=true; });
   }
   return out;
 }
@@ -12169,6 +12309,42 @@ function refreshDiaryBtn(){
   var u=diaryUnlockedCount(), seen=(EX.diary && EX.diary.seen) || 0;
   b.innerHTML="📖 Nhật ký lịch sử ("+u+"/"+DIARY_ENTRIES.length+" trang)"+(seen<u ? " — có trang mới!" : "");
 }
+/* ================= MANH MỐI BÍ ẨN =================
+   Sau mỗi trận Boss cuối khối thắng lợi, Kẻ Đánh Cắp Thời Gian đánh rơi
+   1 manh mối về thân phận thật của hắn — gom đủ 4 manh mối (khối 6, 7, 8, 9)
+   là bí mật được hé lộ. Manh mối lưu trong EX.clues chung bản lưu game,
+   xem lại bất cứ lúc nào ở đầu cuốn Nhật ký lịch sử — không thêm màn hình
+   hay nút mới, để game vẫn gọn đúng mục đích học tập. */
+var CLUES={
+  6:{text:"Một chiếc đồng hồ cát vỡ rơi lại sau trận Boss. Mặt sau khắc dòng chữ đã mờ: “Ta từng là đứa học trò ghét môn Sử nhất lớp…” — Kẻ Đánh Cắp Thời Gian cũng từng là học trò sao?"},
+  7:{text:"Một trang giấy cũ nhàu nát: “Nếu không còn ai nhớ lịch sử, sẽ không còn ai nhắc tới lỗi lầm của ta nữa.” Cuối trang chỉ còn ký một chữ cái: G…"},
+  8:{text:"Một chiếc chìa khóa thư viện rỉ sét kèm thẻ mượn sách từ rất lâu rồi. Tên người mượn chỉ đọc được hai chữ đầu: “Gác…” — hình như hắn từng làm việc ở một nơi cất giữ tri thức."},
+  9:{text:"Mảnh áo choàng rách thêu hình bánh xe thời gian và dòng chữ: “Người gác cổng thời gian đầu tiên”. Vậy là hắn không phải kẻ lạ từ bên ngoài — hắn từng là người bảo vệ dòng thời gian!"}
+};
+var CLUE_FINAL="🧩 BÍ MẬT HÉ LỘ: Kẻ Đánh Cắp Thời Gian chính là ÔNG GÁC THỜI GIAN — người gác cổng thời gian đầu tiên. Ngày xưa ông từng là cậu học trò ghét môn Sử, thi trượt và bị bạn bè chê cười, nên ông giận dỗi muốn xóa sạch lịch sử để không ai nhớ tới chuyện đó nữa. Nhưng lịch sử không chỉ có lỗi lầm — lịch sử còn là những câu chuyện dũng cảm và tử tế mà bạn đã đi qua. Hiểu được điều đó, ông Gác bật khóc, trả lại các Mảnh Thời Gian và xin được quay về làm người gác cổng tốt. Bạn đã thắng — không phải bằng sức mạnh, mà bằng hiểu biết!";
+function clueCount(){ var n=0; if(typeof EX!=="undefined" && EX.clues){ for(var g in CLUES) if(EX.clues[g]) n++; } return n; }
+function grantClueHtml(g){
+  if(!CLUES[g]) return "";
+  if(!EX.clues) EX.clues={};
+  if(EX.clues[g]) return "";
+  EX.clues[g]=true; saveProgress();
+  var n=clueCount();
+  var h='<div class="clue-box"><div class="clue-title">🔍 MANH MỐI BÍ ẨN '+n+'/4 — Kẻ Đánh Cắp Thời Gian đánh rơi sau trận Boss khối '+g+'!</div><p>'+CLUES[g].text+'</p>';
+  if(n>=4) h+='<p class="clue-final">'+CLUE_FINAL+'</p>';
+  else h+='<p class="clue-hint">Đã gom '+n+'/4 manh mối. Thắng Boss của khối tiếp theo để nhặt manh mối mới và lần ra thân phận thật của hắn! Xem lại mọi manh mối trong 📖 Nhật ký lịch sử.</p>';
+  return h+'</div>';
+}
+function clueBoxHtml(){
+  var n=clueCount();
+  var h='<div class="clue-box"><div class="clue-title">🔍 Manh mối bí ẩn về Kẻ Đánh Cắp Thời Gian — đã gom '+n+'/4</div>';
+  [6,7,8,9].forEach(function(g){
+    if(EX.clues && EX.clues[g]) h+='<p><b style="color:var(--gold)">Manh mối khối '+g+':</b> '+CLUES[g].text+'</p>';
+    else h+='<p class="clue-miss"><b>Manh mối khối '+g+':</b> ??? — Thắng trận Boss cuối khối '+g+' để hắn đánh rơi manh mối này.</p>';
+  });
+  if(n>=4) h+='<p class="clue-final">'+CLUE_FINAL+'</p>';
+  else h+='<p class="clue-hint">Gom đủ 4 manh mối là thân phận thật của Kẻ Đánh Cắp Thời Gian sẽ hé lộ ngay tại đây.</p>';
+  return h+'</div>';
+}
 function openDiary(){
   show("screen-diary");
   renderDiary();
@@ -12212,6 +12388,7 @@ function diaryNpcTap(fig){
   setTimeout(function(){ fig.classList.remove("cheer"); }, 1250);
 }
 function renderDiary(){
+  var dcl=$("diaryClues"); if(dcl) dcl.innerHTML=clueBoxHtml();
   var u=diaryUnlockedCount(), total=DIARY_ENTRIES.length;
   var c=(EX.diary && EX.diary.correct) || 0;
   var dc=$("diaryCount");
