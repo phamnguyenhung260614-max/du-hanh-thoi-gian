@@ -1238,6 +1238,25 @@
   .wmap-node.done{border-color:var(--gold); color:var(--ink); background:linear-gradient(180deg,#4a3608,#33270a); box-shadow:0 0 16px rgba(245,185,66,.35)}
   .wmap-node.done .wn-num{background:var(--gold); color:#231a02}
   .wmap-node.dark{opacity:.48; filter:grayscale(.8)}
+  /* --- Bản đồ khám phá thế giới: bản đồ lớn kiểu ảnh mẫu, vùng đã khám phá sáng lên, vùng chưa tới còn tối --- */
+  .xmap-wrap{border-radius:20px; overflow:hidden; border:2px solid rgba(125,211,252,.45); box-shadow:0 14px 40px rgba(0,0,0,.45); background:#0d4d8f; line-height:0}
+  .xmap-wrap svg{width:100%; height:auto; display:block}
+  .xmap-prog{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:12px 2px 4px; font-size:15px}
+  .xmap-prog b{color:var(--gold2)}
+  .xmap-bar{flex:1; min-width:140px; height:12px; border-radius:99px; background:#121a3d; border:1px solid var(--line); overflow:hidden}
+  .xmap-bar i{display:block; height:100%; background:linear-gradient(90deg,#2dd4bf,#57b6ff,#f5b942); border-radius:99px; transition:width .6s ease}
+  .xmap-legend{display:flex; gap:8px; flex-wrap:wrap; margin:10px 2px 2px}
+  .xmap-legend span{font-size:13px; font-weight:700; border:1.5px solid var(--line); border-radius:999px; padding:5px 12px; background:#121a3d; color:var(--muted)}
+  .xmap-legend .lg-done{color:#a8d8ff; border-color:#57b6ff}
+  .xmap-legend .lg-open{color:#7df0df; border-color:#2dd4bf}
+  .xmap-legend .lg-dark{color:#9aa1b5}
+  .xpin{cursor:pointer}
+  .xpin .xpin-in{transform-box:fill-box; transform-origin:center; transition:transform .15s ease}
+  .xpin:hover .xpin-in{transform:scale(1.14)}
+  .xpin-pulse{transform-box:fill-box; transform-origin:center; animation:xpinPulse 1.6s ease-out infinite}
+  @keyframes xpinPulse{0%{transform:scale(.55); opacity:.85}100%{transform:scale(1.5); opacity:0}}
+  .xpin-label{font-weight:800; fill:#fff; stroke:rgba(3,8,26,.88); stroke-width:3.2px; paint-order:stroke; stroke-linejoin:round}
+  @media (prefers-reduced-motion: reduce){ .xpin-pulse{animation:none; opacity:.5} }
 
   /* ================= 3 TÍNH NĂNG MỚI: nhiệm vụ hằng ngày · thành tựu & huy hiệu · quà đăng nhập ================= */
   .daily-card{border-color:rgba(245,185,66,.55)}
@@ -1422,7 +1441,7 @@
         <button class="hub-btn gold" id="badgesBtn" type="button" title="Bộ sưu tập huy hiệu thành tựu: qua hết 1 khối, trả lời đúng 10/10, sưu tầm đủ 5 Mảnh Thời Gian… mỗi thành tựu có một huy hiệu riêng">🏅 Thành tựu &amp; huy hiệu</button>
         <button class="hub-btn" id="shopBtn" type="button" title="Dùng điểm đổi trang phục theo thời kỳ cho Nhà Du Hành: áo giáp hiệp sĩ, áo dài, đồ samurai">🛍️ Cửa hàng trang phục</button>
         <button class="hub-btn" id="styleBtn" type="button" title="Đổi trang phục, kiểu tóc và phụ kiện cho Nhà Du Hành — áp dụng ở mọi màn có nhân vật và được lưu trên máy">Phong cách nhân vật</button>
-        <button class="hub-btn gold" id="wmapBtn" type="button" title="Một bản đồ lớn hiện cả 51 thế giới mở và 5 thời kỳ — đi tới đâu, bản đồ sáng tới đó">🗺️ Bản đồ thế giới tổng</button>
+        <button class="hub-btn gold" id="wmapBtn" type="button" title="Bản đồ khám phá kiểu ảnh mẫu: cả 51 thế giới mở và 5 thời kỳ trên một bản đồ thế giới — vùng đã khám phá sáng lên, vùng chưa tới còn tối">🗺️ Bản đồ khám phá thế giới</button>
         <button class="hub-btn gold" id="lbBtn" type="button" title="Lưu điểm cao nhất trên máy này và so sao, so điểm, so số Boss đã hạ với bạn bè chơi cùng trên một máy">🏆 Bảng xếp hạng bạn bè</button>
       </div>
     </div>
@@ -1555,9 +1574,11 @@
 
   <!-- ============ MAP ============ -->
   <section class="screen" id="screen-map">
-    <h2 class="map-title">Hành trình xuyên thời gian</h2>
-    <p class="map-sub" id="mapSub">Chọn thời kỳ đang mở để lên đường. Hoàn thành một thời kỳ sẽ mở khóa thời kỳ tiếp theo.</p>
-    <div class="timeline" id="timeline"></div>
+    <h2 class="map-title">🗺️ Bản đồ khám phá thế giới</h2>
+    <p class="map-sub" id="mapSub">Bấm vào một ghim sáng trên bản đồ để lên đường. Vùng đất đã khám phá thì sáng lên, vùng chưa tới vẫn chìm trong bóng tối cùng chiếc ghim “?”.</p>
+    <div class="xmap-wrap" id="mapXmapBox"></div>
+    <div class="xmap-prog" id="mapXmapProg"></div>
+    <div class="xmap-legend"><span class="lg-done">🔵 Ghim xanh ✓ — đã khám phá, vùng đất sáng lên</span><span class="lg-open">🟢 Ghim ngọc — đã mở đường, bấm để vào chơi</span><span class="lg-dark">⚫ Ghim xám ? — chưa khám phá, còn tối</span></div>
     <div class="center" style="margin-top:16px">
       <button class="menu-toggle" id="mapMenuBtn" type="button" aria-expanded="false" aria-controls="mapMenuPanel">☰ Menu <span class="chev">▾</span></button>
     </div>
@@ -2095,13 +2116,17 @@
     </div>
   </section>
 
-  <!-- ============ BẢN ĐỒ THẾ GIỚI TỔNG ============ -->
+  <!-- ============ BẢN ĐỒ KHÁM PHÁ THẾ GIỚI ============ -->
   <section class="screen" id="screen-worldmap">
-    <h2 class="map-title">🗺️ Bản đồ thế giới tổng</h2>
-    <p class="map-sub">Cả chuyến đi trên <b style="color:var(--ink)">một bản đồ lớn duy nhất</b>: hành trình chính 5 thời kỳ của khối 7 và toàn bộ <b style="color:var(--ink)">51 thế giới mở</b> của 4 khối. Nơi nào bạn đã đi qua thì <b style="color:var(--gold2)">sáng rực màu vàng</b>, nơi sắp tới thì <b style="color:#7df0df">sáng màu ngọc</b>, còn nơi chưa tới nơi thì vẫn <b style="color:var(--ink)">chìm trong bóng tối</b>. Bấm vào một điểm sáng để đi thẳng tới đó!</p>
+    <h2 class="map-title">🗺️ Bản đồ khám phá thế giới</h2>
+    <p class="map-sub">Đây là <b style="color:var(--ink)">bản đồ khám phá</b> của cả chuyến đi — nó hiện ra mỗi khi bạn vào game. Vùng đất nào bạn <b style="color:#a8d8ff">đã khám phá</b> thì <b style="color:var(--ink)">sáng lên</b> trên bản đồ, vùng nào <b style="color:var(--ink)">chưa tới</b> thì vẫn <b style="color:var(--ink)">chìm trong bóng tối</b> cùng chiếc ghim “?”. Bấm vào một ghim sáng để đi thẳng tới vùng đất đó, rồi khám phá tiếp để thắp sáng cả thế giới nhé!</p>
+    <div class="xmap-wrap" id="xmapBox"></div>
+    <div class="xmap-prog" id="xmapProg"></div>
+    <div class="xmap-legend"><span class="lg-done">🔵 Ghim xanh ✓ — đã khám phá, vùng đất sáng lên</span><span class="lg-open">🟢 Ghim ngọc — đã mở đường, bấm để vào chơi</span><span class="lg-dark">⚫ Ghim xám ? — chưa khám phá, còn tối</span></div>
+    <h3 style="margin:20px 0 2px; font-size:18px">📍 Danh sách vùng đất theo khối</h3>
     <div id="wmapBox"></div>
     <div class="dialog-nav">
-      <button class="btn ghost" id="wmapHomeBtn" type="button">Về màn hình chính</button>
+      <button class="btn" id="wmapHomeBtn" type="button">Vào sảnh chính ▸</button>
       <button class="btn ghost" id="wmapHubBtn" type="button">Vào sảnh thế giới mở</button>
     </div>
   </section>
@@ -3327,35 +3352,16 @@ $("nextDialogBtn").addEventListener("click", function(){
 $("skipStoryBtn").addEventListener("click", function(){ sndClick(); clearInterval(typing); S.pendingVortex=false; if(S.mode==="outro") eraResult(); else startPlay(); });
 
 /* ================= MAP ================= */
+/* Màn hành trình nay là BẢN ĐỒ KHÁM PHÁ THẾ GIỚI (thay cho danh sách dọc 5
+   thời kỳ trước đây): cả 5 thời kỳ và 51 thế giới mở nằm trên một bản đồ thế
+   giới lớn — vùng đã khám phá sáng lên, vùng chưa tới còn tối. Bấm ghim sáng
+   của một thời kỳ là lên đường vào thẳng thời kỳ đó. */
 function renderMap(){
-  var tl=$("timeline"); tl.innerHTML="";
-  ERAS.forEach(function(era, i){
-    var unlocked = i===0 || !!S.done[ERAS[i-1].id];
-    var done = !!S.done[era.id];
-    var node=document.createElement("div");
-    node.className="era-node" + (done?" done":(unlocked?" current":""));
-    var stars = S.stars[era.id]||0;
-    node.innerHTML =
-      '<button class="era-card" type="button" '+(unlocked?"":"disabled")+'>'+
-        '<span class="era-art" style="background:'+era.accentBg+'">'+era.art+'</span>'+
-        '<span class="era-info"><span class="ename">'+(i+1)+'. '+era.name+'</span>'+
-        '<span class="edesc" style="display:block">'+era.desc+'<br><span style="color:var(--gold2); font-weight:700">'+era.years+'</span></span></span>'+
-        '<span class="era-meta">'+(done
-          ? '<span class="stars-row">'+starStr(stars)+'</span><br>Đã nhận mảnh ✓'
-          : (unlocked ? '<span style="color:var(--gold2); font-weight:900">Đang mở ▸</span>' : '<span class="lock-tag">Chưa mở khóa</span>'))+
-        '</span></button>';
-    if(unlocked){
-      node.querySelector("button").addEventListener("click", function(){
-        sndClick();
-        travelTo(i, function(){ startStory(i); });
-      });
-    }
-    tl.appendChild(node);
-  });
   var n=0; for(var k in S.done) if(S.done[k]) n++;
   $("mapSub").textContent = n===0
-    ? "Đây không phải 5 màn rời nhau — cả hành trình là MỘT dòng thời gian duy nhất. Kết quả ở mỗi thời kỳ (sao, các lần rẽ nhánh cánh bướm, di sản để lại) đều ảnh hưởng tới mọi thời kỳ sau. Chọn thời kỳ đang mở để lên đường."
-    : "Đã thu thập "+n+"/5 Mảnh Thời Gian · Độ ổn định chung của dòng thời gian: "+timelineStability()+"% · Kẻ Đánh Cắp Thời Gian: "+thiefPower()+"/5 sức mạnh. " + (n<5 ? "Tiếp tục hành trình nào!" : "");
+    ? "Đây không phải 5 màn rời nhau — cả hành trình là MỘT dòng thời gian duy nhất trải khắp bản đồ thế giới này. Kết quả ở mỗi thời kỳ (sao, các lần rẽ nhánh cánh bướm, di sản để lại) đều ảnh hưởng tới mọi thời kỳ sau. Bấm vào ghim sáng để lên đường — vùng đất đã khám phá sẽ sáng lên, vùng chưa tới vẫn còn tối."
+    : "Đã thu thập "+n+"/5 Mảnh Thời Gian · Độ ổn định chung của dòng thời gian: "+timelineStability()+"% · Kẻ Đánh Cắp Thời Gian: "+thiefPower()+"/5 sức mạnh. " + (n<5 ? "Bấm vào ghim sáng trên bản đồ để tiếp tục hành trình nào!" : "");
+  renderXMap("mapXmapBox","mapXmapProg");
   show("screen-map");
 }
 
@@ -11364,7 +11370,7 @@ function enterGame(){
   authError("");
   if(typeof PROFILE!=="undefined" && PROFILE && typeof LB!=="undefined" && LB && typeof setLBPlayer==="function" && LB.player!==PROFILE.name) setLBPlayer(PROFILE.name);
   if(typeof checkDailyLogin==="function") checkDailyLogin();
-  show("screen-start");
+  openWorldMap(); /* vào game là hiện bản đồ khám phá trước: vùng đã đi qua sáng lên, vùng chưa tới còn tối — bấm "Vào sảnh chính" để vào sảnh */
   if(typeof renderHomeLB==="function") renderHomeLB();
   if(typeof renderPetCard==="function") renderPetCard();
   if(typeof renderDailyCard==="function") renderDailyCard();
@@ -11445,7 +11451,7 @@ function initAuthGate(){
   if(PROFILE){
     $("authName").value=PROFILE.name;
     if(typeof checkDailyLogin==="function") checkDailyLogin();
-    show("screen-start");
+    openWorldMap(); /* mở lại game cũng hiện bản đồ khám phá trước */
     if(typeof renderHomeLB==="function") renderHomeLB();
     if(typeof renderPetCard==="function") renderPetCard();
     if(typeof renderDailyCard==="function") renderDailyCard();
@@ -11591,7 +11597,7 @@ function renderPetCard(){
     +'<button class="pet-link" type="button" data-plink="cards">🃏 Thẻ bài nhân vật<small>Đã sưu tầm '+cardCount+'/12 thẻ danh nhân</small></button>'
     +'<button class="pet-link" type="button" data-plink="weekly">📅 Nhiệm vụ tuần<small>'+th.name+' · đã xong '+ws.prog+'/'+th.target+' màn'+(ws.claimed?" · Đã nhận danh hiệu!":"")+'</small>'+(!ws.claimed?'<span class="dot"></span>':"")+'</button>'
     +'<button class="pet-link" type="button" data-plink="shop">🛍️ Cửa hàng trang phục<small>'+((EX.costume && costumeById(EX.costume)) ? "Đang mặc: "+costumeById(EX.costume).name : "Áo giáp hiệp sĩ · Áo dài · Đồ samurai")+'</small></button>'
-    +'<button class="pet-link" type="button" data-plink="wmap">🗺️ Bản đồ thế giới tổng<small>51 thế giới mở + 5 thời kỳ trên một bản đồ</small></button>'
+    +'<button class="pet-link" type="button" data-plink="wmap">🗺️ Bản đồ khám phá thế giới<small>Đi tới đâu bản đồ sáng tới đó — vùng chưa tới còn tối</small></button>'
     +'<button class="pet-link" type="button" data-plink="daily">📋 Nhiệm vụ hằng ngày<small>'+dailyCardSummary()+'</small>'+(dailyAnyClaimable()?'<span class="dot"></span>':"")+'</button>'
     +'<button class="pet-link" type="button" data-plink="badges">🏅 Thành tựu & huy hiệu<small>Đã mở khóa '+badgeCount()+'/8 huy hiệu</small></button>'
     +'</div>';
@@ -11886,9 +11892,136 @@ function applyWeather(layerId, chipId, heroId, key){
   layer.innerHTML=html;
 }
 
+/* ---------- BẢN ĐỒ KHÁM PHÁ THẾ GIỚI: bản đồ lớn kiểu ảnh mẫu ----------
+   Vào game là hiện bản đồ này trước. Vùng đất đã khám phá (đã qua màn) thì
+   sáng lên, vùng sắp tới sáng một vòng nhỏ, vùng chưa tới thì chìm trong
+   bóng tối (lớp sương mù có "lỗ sáng" khoét quanh các ghim đã thắp sáng). */
+/* Tọa độ ghim trên bản đồ (viewBox 1000x600), đặt theo vị trí địa lí thật của từng vùng đất */
+var XPOS={
+  europe:[468,132], china:[716,188], india:[664,262], sea:[690,286], voyage:[322,186],
+  g6:[500,210], g6b:[530,164], g6c:[772,282], g6d:[452,320], g6e:[592,172], g6f:[646,238], g6g:[760,156], g6h:[500,142], g6i:[792,264], g6j:[786,318], g6k:[908,292], g6l:[330,272], g6m:[652,124],
+  g7a:[762,258], g7b:[758,320], g7c:[854,134], g7d:[706,104], g7e:[616,146], g7f:[494,98], g7g:[214,180], g7h:[428,256], g7i:[176,240], g7j:[880,394], g7k:[802,294], g7l:[700,258],
+  g8:[430,98], g8b:[574,86], g8c:[812,336], g8d:[224,134], g8e:[436,142], g8f:[828,304], g8g:[748,296], g8h:[788,364], g8i:[824,156], g8j:[732,264], g8k:[714,298], g8l:[842,330], g8m:[708,336],
+  g9:[754,228], g9b:[756,366], g9c:[724,362], g9d:[452,72], g9e:[522,58], g9f:[788,234], g9g:[724,230], g9h:[646,56], g9i:[240,320], g9j:[818,240], g9k:[730,324], g9l:[818,372], g9m:[764,394]
+};
+function xesc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+function xTree(x,y,s){ return '<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-1.6" y="0" width="3.2" height="7" fill="#7a4a21"/><circle cx="0" cy="-4" r="7.5" fill="#2e7d32"/><circle cx="-5" cy="0" r="5.5" fill="#359846"/><circle cx="5" cy="0" r="5.5" fill="#359846"/></g>'; }
+function xCloud(x,y,s){ return '<g fill="#ffffff" opacity=".95" transform="translate('+x+' '+y+') scale('+s+')"><ellipse cx="0" cy="0" rx="46" ry="20"/><ellipse cx="-34" cy="6" rx="30" ry="15"/><ellipse cx="34" cy="6" rx="32" ry="16"/><ellipse cx="0" cy="11" rx="40" ry="15"/></g>'; }
+function xRoute(pts){ /* chỉ nối các ghim liên tiếp ở gần nhau (<=300) — đường đứt nét nhảy ngắn như ảnh mẫu, không chăng mạng nhện qua cả bản đồ */
+  var s="";
+  for(var i=1; i<pts.length; i++){ var a=pts[i-1], b=pts[i]; if(!a || !b) continue; var d=Math.sqrt((a[0]-b[0])*(a[0]-b[0])+(a[1]-b[1])*(a[1]-b[1])); if(d<=300) s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#ffffff" stroke-width="2.6" stroke-dasharray="8 8" opacity=".5" stroke-linecap="round"/>'; }
+  return s;
+}
+function xLabelLines(name){
+  var words=name.split(" — ")[0].split(" "), lines=[], cur="";
+  words.forEach(function(w){ if((cur+" "+w).trim().length<=15){ cur=(cur+" "+w).trim(); } else { if(cur) lines.push(cur); cur=w; } });
+  if(cur) lines.push(cur);
+  if(lines.length>2) lines=[lines[0], lines.slice(1).join(" ")];
+  return lines;
+}
+var XMAP_DEFS='<defs>'
+  +'<linearGradient id="xOcean" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#43a9ec"/><stop offset=".55" stop-color="#1f7cc7"/><stop offset="1" stop-color="#155f9e"/></linearGradient>'
+  +'<linearGradient id="xLand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd35f"/><stop offset="1" stop-color="#4da53f"/></linearGradient>'
+  +'<linearGradient id="xIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe9f8"/></linearGradient>'
+  +'<linearGradient id="xSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d98c"/><stop offset="1" stop-color="#e3ac4e"/></linearGradient>'
+  +'<linearGradient id="xPinBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fc2ff"/><stop offset="1" stop-color="#1c6fe0"/></linearGradient>'
+  +'<linearGradient id="xPinTeal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#0d9488"/></linearGradient>'
+  +'<linearGradient id="xPinGrey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7280"/><stop offset="1" stop-color="#333845"/></linearGradient>'
+  +'<radialGradient id="xHole"><stop offset="0" stop-color="#000"/><stop offset=".72" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>'
+  +'<mask id="xFogMask"><rect width="1000" height="600" fill="#fff"/>__HOLES__</mask>'
+  +'</defs>';
+var XMAP_SCENE='<rect width="1000" height="600" fill="url(#xOcean)"/>'
+  +'<g stroke="#ffffff" stroke-width="2.4" fill="none" opacity=".16" stroke-linecap="round"><path d="M120 330 q14 -10 28 0 q14 10 28 0"/><path d="M330 430 q14 -10 28 0 q14 10 28 0"/><path d="M600 480 q14 -10 28 0 q14 10 28 0"/><path d="M880 190 q14 -10 28 0 q14 10 28 0"/><path d="M60 480 q14 -10 28 0 q14 10 28 0"/><path d="M690 545 q14 -10 28 0 q14 10 28 0"/></g>'
+  +'<g stroke="rgba(16,64,96,.35)" stroke-width="2.5" stroke-linejoin="round">'
+  +'<path d="M64 148 C56 106 96 74 148 66 C188 60 214 76 250 64 C286 54 306 82 296 108 C316 98 334 112 324 132 C315 150 290 150 284 168 C302 180 292 206 268 212 C250 216 246 234 232 248 C214 266 196 252 192 232 C188 212 166 234 148 224 C124 212 132 190 112 182 C90 174 68 172 64 148 Z" fill="url(#xLand)"/>'
+  +'<path d="M196 250 C214 240 236 246 240 260 C230 272 206 274 196 264 Z" fill="url(#xLand)"/>'
+  +'<path d="M198 272 C216 254 244 260 258 280 C296 288 308 320 298 356 C290 388 264 404 260 432 C257 454 246 478 234 472 C220 466 222 440 212 420 C198 396 180 380 178 350 C176 320 184 288 198 272 Z" fill="url(#xLand)"/>'
+  +'<ellipse cx="336" cy="56" rx="58" ry="30" fill="url(#xIce)"/>'
+  +'<path d="M428 128 C420 102 440 80 468 76 C488 58 524 58 546 74 C574 64 596 84 586 106 C600 118 590 140 570 142 C576 160 556 172 540 160 C526 176 504 178 494 162 C476 174 458 164 458 148 C440 152 424 146 428 128 Z" fill="url(#xLand)"/>'
+  +'<ellipse cx="424" cy="94" rx="13" ry="19" fill="url(#xLand)" transform="rotate(-18 424 94)"/>'
+  +'<path d="M452 226 C472 202 514 194 550 206 C586 198 614 226 606 258 C622 288 606 324 584 350 C570 386 556 420 530 424 C506 428 498 398 486 372 C468 366 450 348 454 322 C436 296 436 254 452 226 Z" fill="url(#xLand)"/>'
+  +'<ellipse cx="624" cy="362" rx="12" ry="22" fill="url(#xLand)" transform="rotate(24 624 362)"/>'
+  +'<path d="M470 232 C500 216 552 216 578 236 C560 254 500 256 478 248 C466 244 464 238 470 232 Z" fill="url(#xSand)" opacity=".85"/>'
+  +'<path d="M566 98 C592 62 652 46 708 58 C772 40 852 48 910 78 C954 98 970 134 948 160 C964 182 944 204 920 200 C916 234 884 246 862 228 C850 258 818 264 800 244 C782 270 748 274 730 252 C706 270 678 256 682 230 C656 242 632 224 640 198 C612 206 588 188 596 162 C574 156 556 124 566 98 Z" fill="url(#xLand)"/>'
+  +'<path d="M692 76 C724 28 802 10 882 18 C942 24 984 52 980 84 C977 110 940 120 904 104 C858 124 798 118 760 100 C724 110 694 104 692 76 Z" fill="url(#xIce)"/>'
+  +'<path d="M624 214 C646 200 678 202 694 220 C690 250 674 278 656 298 C640 276 626 246 624 214 Z" fill="url(#xLand)"/>'
+  +'<path d="M742 246 C764 236 786 246 790 268 C802 284 798 308 782 320 C762 332 742 322 736 300 C728 278 730 256 742 246 Z" fill="url(#xLand)"/>'
+  +'<path d="M756 322 C772 318 786 326 788 340 C776 352 758 350 750 340 C746 332 748 326 756 322 Z" fill="url(#xLand)"/>'
+  +'<g fill="url(#xLand)"><ellipse cx="712" cy="352" rx="20" ry="9"/><ellipse cx="762" cy="366" rx="24" ry="10"/><ellipse cx="822" cy="360" rx="20" ry="9"/><ellipse cx="872" cy="368" rx="16" ry="8"/><ellipse cx="908" cy="302" rx="17" ry="6.5"/></g>'
+  +'<path d="M792 428 C822 402 878 398 914 420 C942 436 940 472 912 488 C880 508 824 506 798 484 C776 464 776 446 792 428 Z" fill="url(#xLand)"/>'
+  +'<path d="M40 574 C260 556 480 568 700 558 C820 552 920 560 972 552 L986 600 L24 600 Z" fill="url(#xIce)" opacity=".85"/>'
+  +'</g>'
+  +'<g opacity=".9"><path d="M486 202 L500 178 L514 202 Z" fill="#d9a83f"/><path d="M500 178 L514 202 L500 202 Z" fill="#b98a1d"/></g>'
+  +'<path d="M634 140 l10 -16 l10 16 Z M650 140 l9 -13 l9 13 Z" fill="#8d9bb5"/>'
+  + xTree(120,150,1.1) + xTree(252,118,1) + xTree(232,344,1.1) + xTree(520,118,.9) + xTree(522,302,1) + xTree(560,344,1) + xTree(700,152,1) + xTree(826,182,1) + xTree(852,458,1.1) + xTree(150,208,.9)
+  +'<g transform="translate(128 508)"><path d="M-16 6 L16 6 L10 15 L-10 15 Z" fill="#8a5a2a"/><rect x="-1" y="-14" width="2.4" height="20" fill="#5b3a17"/><path d="M1 -14 L14 4 L1 4 Z" fill="#ffffff"/><path d="M-1 -10 L-11 4 L-1 4 Z" fill="#ffd97a"/></g>'
+  +'<g transform="translate(912 116)"><circle cx="0" cy="-8" r="13" fill="#ff6b6b"/><path d="M-13 -8 a13 13 0 0 0 26 0 Z" fill="#ffd97a"/><rect x="-4" y="10" width="8" height="6" fill="#8a5a2a"/><path d="M-2 5 L-4 10 M2 5 L4 10" stroke="#5b3a17" stroke-width="1.4"/></g>';
+var XMAP_CLOUDS= xCloud(-8,16,1.1) + xCloud(1012,8,1.25) + xCloud(-16,300,1) + xCloud(1016,472,1.1) + xCloud(200,608,1.35) + xCloud(830,612,1.25) + xCloud(1016,238,.9) + xCloud(-14,524,1);
+function xPinSvg(p){
+  var g='<g class="xpin" '+p.attrs+'><title>'+xesc(p.name)+' — '+(p.state==="done" ? "Đã khám phá" : (p.state==="open" ? "Đã mở đường — bấm để vào chơi" : "Chưa khám phá — còn tối"))+'</title><g class="xpin-in">';
+  if(p.state==="open") g+='<circle cx="'+p.x+'" cy="'+(p.y-17)+'" r="24" fill="none" stroke="#2dd4bf" stroke-width="3" class="xpin-pulse"/>';
+  if(p.state==="done") g+='<circle cx="'+p.x+'" cy="'+(p.y-17)+'" r="26" fill="#8fd0ff" opacity=".38"/>';
+  var fill = p.state==="done" ? "url(#xPinBlue)" : (p.state==="open" ? "url(#xPinTeal)" : "url(#xPinGrey)");
+  var stroke = p.state==="done" ? "#0a3a6e" : (p.state==="open" ? "#065f56" : "#1d1f27");
+  g+='<path transform="translate('+p.x+' '+(p.y-20)+')" d="M0 -14 C5 -11.5 10 -11.5 13 -12.5 L13 1 C13 10.5 6.5 16.5 0 20 C-6.5 16.5 -13 10.5 -13 1 L-13 -12.5 C-10 -11.5 -5 -11.5 0 -14 Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.6"/>';
+  if(p.state==="done") g+='<path d="M'+(p.x-6)+' '+(p.y-23)+' l4.5 4.5 L'+(p.x+7)+' '+(p.y-30)+'" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
+  else g+='<text x="'+p.x+'" y="'+(p.y-19)+'" font-size="15" font-weight="900" fill="'+(p.state==="open" ? "#ffffff" : "#d6d9e2")+'" text-anchor="middle" dominant-baseline="central">'+(p.state==="open" ? "!" : "?")+'</text>';
+  if(p.state!=="dark"){
+    var lines=xLabelLines(p.name), ly=p.y+16, tsp="";
+    lines.forEach(function(ln, li){ tsp+='<tspan x="'+p.x+'" dy="'+(li ? 12 : 0)+'">'+xesc(ln)+'</tspan>'; });
+    g+='<text class="xpin-label" font-size="11" text-anchor="middle" x="'+p.x+'" y="'+ly+'">'+tsp+'</text>';
+    if(p.state==="done" && p.stars>0){ var st=""; for(var si=0; si<3; si++) st+=(si<p.stars ? "★" : "☆"); g+='<text class="xpin-label" font-size="10" text-anchor="middle" x="'+p.x+'" y="'+(ly+lines.length*12+3)+'" style="fill:#ffd97a; stroke-width:2.6px">'+st+'</text>'; }
+  }
+  return g+'</g></g>';
+}
+function renderXMap(boxId, progId){
+  var box=$(boxId||"xmapBox"); if(!box) return;
+  var items=[], eraDone=0;
+  ERAS.forEach(function(e){ if(S.done[e.id]) eraDone++; });
+  ERAS.forEach(function(e, i){
+    var done=!!S.done[e.id];
+    items.push({kind:"era", i:i, id:e.id, name:e.name, state: done ? "done" : (i===eraDone ? "open" : "dark"), stars:S.stars[e.id]||0});
+  });
+  [6,7,8,9].forEach(function(g){
+    var gws=[]; GWORLDS.forEach(function(w, gi){ if(w.grade===g) gws.push({w:w, gi:gi}); });
+    gws.forEach(function(x, xi){
+      var d=GW.done[x.w.id];
+      var prevDone = xi===0 || !!GW.done[gws[xi-1].w.id];
+      items.push({kind:"world", gi:x.gi, id:x.w.id, name:x.w.name, state: d ? "done" : (prevDone ? "open" : "dark"), stars: d ? d.stars : 0});
+    });
+  });
+  var lit=0; items.forEach(function(it){ if(it.state==="done") lit++; });
+  var routes=xRoute(ERAS.map(function(e){ return XPOS[e.id]; }));
+  [6,7,8,9].forEach(function(g){ var pts=[]; GWORLDS.forEach(function(w){ if(w.grade===g) pts.push(XPOS[w.id]); }); routes+=xRoute(pts); });
+  var holes="";
+  items.forEach(function(it){ var p=XPOS[it.id]; if(!p) return; if(it.state==="done") holes+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="108" fill="url(#xHole)"/>'; else if(it.state==="open") holes+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="80" fill="url(#xHole)"/>'; });
+  var pins="";
+  items.forEach(function(it){ var p=XPOS[it.id]; if(!p) return; pins+=xPinSvg({x:p[0], y:p[1], state:it.state, name:it.name, stars:it.stars, attrs:(it.kind==="era" ? 'data-xera="'+it.i+'" data-xstate="'+it.state+'"' : 'data-xworld="'+it.gi+'" data-xstate="'+it.state+'"')}); });
+  box.innerHTML='<svg viewBox="0 0 1000 600" role="img" aria-label="Bản đồ khám phá thế giới: vùng đã khám phá sáng lên, vùng chưa khám phá còn tối">'
+    + XMAP_DEFS.replace("__HOLES__", holes)
+    + XMAP_SCENE + routes
+    + '<rect width="1000" height="600" fill="#04061a" opacity=".86" mask="url(#xFogMask)"/>'
+    + XMAP_CLOUDS + pins + '</svg>';
+  var prog=$(progId||"xmapProg");
+  if(prog) prog.innerHTML='<span>🔦 Đã thắp sáng <b>'+lit+'/56</b> vùng đất</span><span class="xmap-bar"><i style="width:'+Math.round(lit/56*100)+'%"></i></span><span>'+(lit>=56 ? 'Bạn đã khám phá cả thế giới! 🎉' : 'Còn <b>'+(56-lit)+'</b> vùng đất đang chờ bạn khám phá')+'</span>';
+  box.querySelectorAll("[data-xera]").forEach(function(b){ b.addEventListener("click", function(){
+    var i=parseInt(b.getAttribute("data-xera"),10), state=b.getAttribute("data-xstate");
+    sndClick();
+    if(state==="dark"){ toast("Thời kỳ này trên bản đồ còn tối — hãy hoàn thành thời kỳ ngay trước nó để thắp sáng đường đi nhé!", 3200); return; }
+    travelTo(i, function(){ startStory(i); });
+  }); });
+  box.querySelectorAll("[data-xworld]").forEach(function(b){ b.addEventListener("click", function(){
+    var gi=parseInt(b.getAttribute("data-xworld"),10), state=b.getAttribute("data-xstate");
+    sndClick();
+    if(state==="dark"){ toast("Vùng đất này trên bản đồ còn tối — hãy qua thế giới ngay trước nó trong cùng khối để thắp sáng đường đi nhé! (Bạn vẫn vào thẳng được từ sảnh Thế giới mở.)", 3400); GHUBF.grade=GWORLDS[gi].grade; openGHub(); return; }
+    startGStory(gi);
+  }); });
+}
+
 /* ---------- Ý 10: BẢN ĐỒ THẾ GIỚI TỔNG ---------- */
 function openWorldMap(){ show("screen-worldmap"); renderWorldMap(); }
 function renderWorldMap(){
+  renderXMap();
   var box=$("wmapBox"); if(!box) return;
   var html="";
   var eraDone=0; ERAS.forEach(function(e){ if(S.done[e.id]) eraDone++; });
@@ -11899,7 +12032,7 @@ function renderWorldMap(){
     var cls=done ? "done" : (isCur ? "open" : "dark");
     var st=S.stars[e.id]||0, stars="";
     for(var si=0; si<3; si++) stars+=(si<st ? "★" : "☆");
-    html+='<button class="wmap-node '+cls+'" type="button" data-wmera="'+i+'"><span class="wn-num">'+(i+1)+'</span>'+e.name+'<span class="wn-stars">'+(done ? stars : (isCur ? "Đang ở đây — bấm để vào bản đồ hành trình" : "Chưa tới — còn tối"))+'</span></button>';
+    html+='<button class="wmap-node '+cls+'" type="button" data-wmera="'+i+'"><span class="wn-num">'+(i+1)+'</span>'+e.name+'<span class="wn-stars">'+(done ? stars : (isCur ? "Đang ở đây — bấm để lên đường" : "Chưa tới — còn tối"))+'</span></button>';
   });
   html+='</div>';
   [6,7,8,9].forEach(function(g){
@@ -11917,7 +12050,13 @@ function renderWorldMap(){
     html+='</div>';
   });
   box.innerHTML=html;
-  box.querySelectorAll("[data-wmera]").forEach(function(b){ b.addEventListener("click", function(){ sndClick(); renderMap(); }); });
+  box.querySelectorAll("[data-wmera]").forEach(function(b){ b.addEventListener("click", function(){
+    var i=parseInt(b.getAttribute("data-wmera"),10);
+    sndClick();
+    var unlocked = i===0 || !!S.done[ERAS[i-1].id];
+    if(!unlocked){ toast("Thời kỳ này trên bản đồ còn tối — hãy hoàn thành thời kỳ ngay trước nó để thắp sáng đường đi nhé!", 3200); return; }
+    travelTo(i, function(){ startStory(i); });
+  }); });
   box.querySelectorAll("[data-wmworld]").forEach(function(b){ b.addEventListener("click", function(){
     var gi=parseInt(b.getAttribute("data-wmworld"),10), state=b.getAttribute("data-wmstate");
     sndClick();
