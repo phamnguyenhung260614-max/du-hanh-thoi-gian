@@ -412,12 +412,12 @@
   .q-overlay .qinner{max-width:640px; width:100%; margin:0 auto}
   .explore-help{color:var(--muted); font-size:13.5px; text-align:center; margin-top:10px; line-height:1.55}
 
-  /* ---------- Biển Thời Gian: lái thuyền góc nhìn thứ ba ---------- */
+  /* ---------- Biển Thời Gian: thế giới mở chính trên biển, góc nhìn 2D từ trên xuống ---------- */
   .sea-hud-bar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin:10px 0}
   .sea-target{background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:9px 16px; font-weight:800; font-size:15px; color:var(--ink)}
   .sea-target b{color:var(--gold2)}
-  .sea-viewport{position:relative; height:min(64vh,560px); min-height:340px; border-radius:18px; overflow:hidden; border:1px solid #0b3d63; background:linear-gradient(180deg,#57b6e8 0%,#2b87c9 45%,#1668a8 100%); box-shadow:inset 0 0 80px rgba(4,40,80,.35)}
-  .sea-world{position:absolute; left:0; top:0; width:3200px; height:2000px; background:linear-gradient(180deg,#4aa9e2 0%,#2b87c9 40%,#17619f 100%); will-change:transform}
+  .sea-viewport{position:relative; height:min(68vh,600px); min-height:360px; border-radius:18px; overflow:hidden; border:1px solid #0b3d63; background:linear-gradient(180deg,#57b6e8 0%,#2b87c9 45%,#1668a8 100%); box-shadow:inset 0 0 80px rgba(4,40,80,.35)}
+  .sea-world{position:absolute; left:0; top:0; width:4400px; height:2600px; background:linear-gradient(180deg,#4aa9e2 0%,#2b87c9 40%,#17619f 100%); will-change:transform}
   .sea-world::before{content:""; position:absolute; inset:0; background-image:radial-gradient(circle at 24px 30px, rgba(255,255,255,.13) 7px, rgba(255,255,255,0) 8px),radial-gradient(circle at 120px 96px, rgba(255,255,255,.09) 5px, rgba(255,255,255,0) 6px); background-size:190px 150px, 230px 180px}
   .sea-wave{position:absolute; pointer-events:none; opacity:.5; animation:seaWaveSlide 3.6s ease-in-out infinite}
   @keyframes seaWaveSlide{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
@@ -429,7 +429,8 @@
   .sea-port.done .sea-pname{border-color:#7dd87d}
   .sea-port-pulse{transform-box:fill-box; transform-origin:center; animation:seaPulse 1.6s ease-in-out infinite}
   @keyframes seaPulse{0%,100%{transform:scale(.82); opacity:.95}50%{transform:scale(1.12); opacity:.45}}
-  .sea-boat{position:absolute; width:104px; height:130px; z-index:5; pointer-events:none; will-change:transform,left,top; filter:drop-shadow(0 10px 10px rgba(0,30,60,.35))}
+  .sea-boat{position:absolute; width:124px; height:155px; z-index:5; pointer-events:none; will-change:transform,left,top; filter:drop-shadow(0 10px 10px rgba(0,30,60,.35))}
+  .sea-name{position:absolute; z-index:11; transform:translate(-50%,-100%); background:rgba(5,20,40,.85); color:#ffe9a8; border:1px solid var(--gold); border-radius:999px; padding:2px 11px; font-size:12.5px; font-weight:900; letter-spacing:.4px; pointer-events:none; white-space:nowrap; box-shadow:0 3px 10px rgba(0,0,0,.4)}
   .sea-boat-in{animation:seaBob 2.2s ease-in-out infinite; transform-origin:50% 60%}
   @keyframes seaBob{0%,100%{transform:translateY(0) rotate(-1.1deg)}50%{transform:translateY(-3.5px) rotate(1.1deg)}}
   .sea-flag{transform-box:fill-box; transform-origin:left center; animation:seaFlag 1.1s ease-in-out infinite}
@@ -1544,7 +1545,7 @@
     <p class="zone-note">Bấm <b style="color:var(--ink)">Bắt đầu</b> để chọn khối lớp của bạn rồi vào hành trình. Hoặc vào thẳng một khu vực học tập:</p>
     <div class="hub-row compact learn-grid">
       <button class="hub-btn gold" id="gworldsBtn" type="button" title="51 thế giới mở phiêu lưu theo cốt truyện cho cả 4 khối 6, 7, 8, 9: xem truyện, đi map WASD, 10 trạm câu hỏi mỗi thế giới">Thế giới mở 6 · 7 · 8 · 9</button>
-      <button class="hub-btn gold" id="seaBtn" type="button" title="Chế độ lái thuyền góc nhìn thứ ba như Roblox: tự điều khiển thuyền buồm đỏ đầu rồng trên biển bằng WASD hoặc cần điều khiển ảo, đi theo mũi tên chỉ dẫn tới các bến cảng rồi tấp vào bến để vào thế giới mở trả lời câu hỏi">⛵ Lái thuyền ra khơi</button>
+      <button class="hub-btn gold" id="seaBtn" type="button" title="Thế giới mở chính của game: bạn là skin1 tóc vàng áo xanh lá trên thuyền buồm đỏ đầu rồng, góc nhìn 2D từ trên xuống bám theo nhân vật — tự do lái thuyền trên biển rộng bằng WASD hoặc cần điều khiển ảo, khám phá 56 đảo và bến cảng, tấp vào bến nào thì vào thế giới mở ở đó trả lời câu hỏi">⛵ Biển Thời Gian — thế giới mở chính</button>
       <button class="hub-btn" id="libraryBtn" type="button" title="24 chủ điểm kiến thức · lọc theo lớp &amp; phân môn · tìm kiếm">Thư viện LSĐL 6–9</button>
       <button class="hub-btn" id="practiceBtn" type="button" title="32 câu hỏi riêng cho 4 lớp · giải thích ngay · tổng kết cuối buổi">Luyện tập 6–9</button>
       <button class="hub-btn gold" id="challengeBtn" type="button" title="Thử thách Vòng Xoáy Thời Gian: trọn 10 câu tổng hợp LSĐL 6–9 trong một màn, 25 giây/câu, tranh sao và lập kỷ lục">Thử thách 10 câu</button>
@@ -2278,7 +2279,7 @@
   <!-- ============ BẢN ĐỒ KHÁM PHÁ THẾ GIỚI ============ -->
   <section class="screen" id="screen-worldmap">
     <h2 class="map-title">🗺️ Bản đồ khám phá thế giới</h2>
-    <p class="map-sub">Đây là <b style="color:var(--ink)">bản đồ khám phá</b> của cả chuyến đi — nó hiện ra mỗi khi bạn vào game. Mọi vùng đất nay đều là một <b style="color:var(--ink)">ghim dấu “?”</b>, và bản đồ đã <b style="color:var(--ink)">phân theo từng khối 6 · 7 · 8 · 9</b>: bấm vào một khối để bản đồ <b style="color:var(--ink)">phóng to vào vùng của khối đó</b> (ví dụ Khối 6 ở châu Á), bấm vào một ghim “?” để <b style="color:var(--ink)">zoom sát vào vùng đất</b> rồi bước vào <b style="color:var(--ink)">thế giới mở</b> của vùng đất đó để đi tự do và trả lời câu hỏi. Vùng đất nào bạn <b style="color:#a8d8ff">đã khám phá</b> thì <b style="color:var(--ink)">sáng lên</b> trên bản đồ, vùng nào <b style="color:var(--ink)">chưa tới</b> thì vẫn <b style="color:var(--ink)">chìm trong bóng tối</b>. Hoặc bấm nút <b style="color:var(--ink)">⛵ Ra khơi</b> bên dưới để chuyển sang góc nhìn thứ ba: tự tay lái thuyền buồm đầu rồng trên biển, đi theo mũi tên chỉ dẫn tới từng bến cảng rồi tấp vào bến để vào thế giới mở.</p>
+    <p class="map-sub">Đây là <b style="color:var(--ink)">bản đồ khám phá</b> — bản đồ tổng của cả chuyến đi, mở ra từ nút “🗺️ Bản đồ khám phá” trên Biển Thời Gian hoặc ở sảnh chính. Mọi vùng đất nay đều là một <b style="color:var(--ink)">ghim dấu “?”</b>, và bản đồ đã <b style="color:var(--ink)">phân theo từng khối 6 · 7 · 8 · 9</b>: bấm vào một khối để bản đồ <b style="color:var(--ink)">phóng to vào vùng của khối đó</b> (ví dụ Khối 6 ở châu Á), bấm vào một ghim “?” để <b style="color:var(--ink)">zoom sát vào vùng đất</b> rồi bước vào <b style="color:var(--ink)">thế giới mở</b> của vùng đất đó để đi tự do và trả lời câu hỏi. Vùng đất nào bạn <b style="color:#a8d8ff">đã khám phá</b> thì <b style="color:var(--ink)">sáng lên</b> trên bản đồ, vùng nào <b style="color:var(--ink)">chưa tới</b> thì vẫn <b style="color:var(--ink)">chìm trong bóng tối</b>. Thế giới mở chính của game là <b style="color:var(--ink)">⛵ Biển Thời Gian</b>: bạn chính là skin1 trên thuyền buồm đầu rồng, góc nhìn 2D từ trên xuống bám theo nhân vật — bấm nút <b style="color:var(--ink)">⛵ Ra khơi</b> bên dưới để tự do dong thuyền trên biển rộng, khám phá các đảo và tấp vào bến cảng để vào thế giới mở của vùng đất đó.</p>
     <div class="xmap-tabs" id="xmapTabs"></div>
     <div class="xmap-wrap" id="xmapBox"></div>
     <div class="xmap-prog" id="xmapProg"></div>
@@ -2287,18 +2288,19 @@
     <h3 style="margin:20px 0 2px; font-size:18px">📍 Danh sách vùng đất theo khối</h3>
     <div id="wmapBox"></div>
     <div class="dialog-nav">
-      <button class="btn" id="wmapSeaBtn" type="button">⛵ Ra khơi — lái thuyền tới các bến cảng</button>
+      <button class="btn" id="wmapSeaBtn" type="button">⛵ Ra khơi — vào Biển Thời Gian (thế giới mở chính)</button>
       <button class="btn" id="wmapHomeBtn" type="button">Vào sảnh chính ▸</button>
       <button class="btn ghost" id="wmapHubBtn" type="button">Vào sảnh thế giới mở</button>
     </div>
   </section>
 
-  <!-- ============ BIỂN THỜI GIAN: LÁI THUYỀN GÓC NHÌN THỨ BA ============ -->
+  <!-- ============ BIỂN THỜI GIAN: THẾ GIỚI MỞ CHÍNH TRÊN BIỂN ============ -->
   <section class="screen" id="screen-sea">
-    <h2 class="map-title">⛵ Biển Thời Gian — Lái thuyền tới các bến cảng</h2>
-    <p class="map-sub">Chuyển sang <b style="color:var(--ink)">góc nhìn thứ ba</b>: camera bám theo sau thuyền của bạn như trong Roblox — bạn <b style="color:var(--ink)">tự điều khiển hoàn toàn</b>. Dùng phím <b style="color:var(--ink)">W A S D</b> hoặc phím mũi tên trên máy tính, còn trên điện thoại dùng <b style="color:var(--ink)">cần điều khiển ảo</b> ở góc trái để lái thuyền buồm đỏ đầu rồng của skin1 đi khắp biển. Cứ đi theo <b style="color:var(--ink)">mũi tên chỉ dẫn</b> và vòng la bàn trên bản đồ nhỏ để tới <b style="color:var(--ink)">bến cảng</b> đang phát sáng; khi thuyền tới gần bến, nhấn <b style="color:var(--ink)">E</b> hoặc nút <b style="color:var(--ink)">⚓ Tấp vào bến</b> để bước vào thế giới mở của vùng đất đó và trả lời câu hỏi. Bến nào còn tối là chưa mở đường — hãy qua bến ngay trước nó trong cùng khối trước nhé.</p>
+    <h2 class="map-title">⛵ Biển Thời Gian — Thế giới mở chính của game</h2>
+    <p class="map-sub">Đây là <b style="color:var(--ink)">thế giới mở chính</b> của cả chuyến du hành — không phải một đoạn chuyển cảnh nhỏ. <b style="color:var(--ink)">Bạn chính là nhân vật trong hình: skin1</b> tóc vàng, áo xanh lá cel-shaded, đứng lái chiếc thuyền buồm đỏ đầu rồng của chính mình, với Tí Nị ngồi ở mũi thuyền. Camera dùng <b style="color:var(--ink)">góc nhìn 2D từ trên xuống, luôn bám theo sau nhân vật</b> khi bạn tự do dong thuyền khắp vùng biển rộng: dùng phím <b style="color:var(--ink)">W A S D</b> hoặc phím mũi tên trên máy tính, còn trên điện thoại dùng <b style="color:var(--ink)">cần điều khiển ảo</b> ở góc trái. Trên biển có <b style="color:var(--ink)">56 đảo và bến cảng</b> ứng với 56 vùng đất của cả 4 khối — cứ tự do khám phá, đi theo <b style="color:var(--ink)">mũi tên chỉ dẫn</b> và bản đồ nhỏ tới bến đang phát sáng; khi thuyền tới gần bến, nhấn <b style="color:var(--ink)">E</b> hoặc nút <b style="color:var(--ink)">⚓ Tấp vào bến</b> để bước lên đảo, vào thế giới mở của vùng đất đó và trả lời câu hỏi. Chơi xong một vùng đất, bạn lại quay về bến và ra khơi tiếp. Bến nào còn tối là chưa mở đường — hãy qua bến ngay trước nó trong cùng khối trước nhé.</p>
     <div class="sea-hud-bar">
       <div class="sea-target" id="seaTarget">🧭 Đang tìm bến cảng tiếp theo…</div>
+      <div class="sea-target" id="seaProg">🌟 Đã thắp sáng 0/56 vùng đất</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap">
         <button class="btn ghost" id="seaMapBtn" type="button">🗺️ Bản đồ khám phá</button>
         <button class="btn ghost" id="seaHomeBtn" type="button">🏠 Sảnh chính</button>
@@ -2309,7 +2311,7 @@
         <div id="seaDecor"></div>
         <div id="seaPorts"></div>
         <div class="sea-boat" id="seaBoat" role="img" aria-label="skin1 tóc vàng, áo xanh lá, đang lái thuyền buồm đỏ đầu rồng trên biển">
-          <svg class="sea-boat-in" viewBox="0 0 120 150" width="104" height="130" aria-hidden="true">
+          <svg class="sea-boat-in" viewBox="0 0 120 150" width="124" height="155" aria-hidden="true">
             <ellipse cx="60" cy="84" rx="31" ry="57" fill="rgba(0,25,55,.20)"/>
             <path d="M60 16 C76 34 82 62 80 96 C79 118 70 134 60 138 C50 134 41 118 40 96 C38 62 44 34 60 16 Z" fill="#cf3527" stroke="#8e1f16" stroke-width="2.5"/>
             <path d="M60 31 C71 45 75 67 74 94 C73 110 67 122 60 125 C53 122 47 110 46 94 C45 67 49 45 60 31 Z" fill="#a06a35"/>
@@ -2348,6 +2350,7 @@
           </svg>
         </div>
       </div>
+      <div class="sea-name" id="seaName">skin1</div>
       <div class="sea-guide" id="seaGuide" style="display:none">➤</div>
       <canvas id="seaMini" width="176" height="124" aria-hidden="true"></canvas>
       <div class="sea-dock" id="seaDock" style="display:none">
@@ -2356,7 +2359,7 @@
       </div>
       <div class="sea-joy" id="seaJoy"><div class="sea-knob" id="seaKnob"></div></div>
     </div>
-    <p class="explore-help">Trên máy tính: lái thuyền bằng W A S D / phím mũi tên, nhấn E để tấp bến khi tới gần. Trên điện thoại: kéo cần điều khiển ảo ở góc trái để lái, bấm nút “⚓ Tấp vào bến” khi bến ở ngay trước mặt. Bản đồ nhỏ ở góc phải cho thấy vị trí thuyền (mũi tên vàng), các bến đã sáng (xanh dương), bến đã mở đường (ngọc) và bến còn tối (xám).</p>
+    <p class="explore-help">Bạn đang là skin1 trên thuyền — góc nhìn 2D từ trên xuống luôn bám theo nhân vật. Trên máy tính: lái thuyền bằng W A S D / phím mũi tên, nhấn E để tấp bến khi tới gần. Trên điện thoại: kéo cần điều khiển ảo ở góc trái để lái, bấm nút “⚓ Tấp vào bến” khi bến ở ngay trước mặt. Cứ tự do ra khơi đi bất cứ đâu trên biển; bản đồ nhỏ ở góc phải cho thấy vị trí thuyền của bạn (mũi tên vàng), các bến đã sáng (xanh dương), bến đã mở đường (ngọc) và bến còn tối (xám).</p>
   </section>
 
   <!-- ============ NHIỆM VỤ HẰNG NGÀY & QUÀ ĐĂNG NHẬP ============ -->
@@ -4014,6 +4017,7 @@ function eraResult(){
       exHtml+
       '<div class="btn-row">'+
         (S.era<4 ? '<button class="btn" type="button" id="resNext">Tiếp tục hành trình: '+ERAS[S.era+1].name+' ▸</button>' : '<button class="btn" type="button" id="resNext">Lắp lại cỗ máy Chrono ▸</button>')+
+        '<button class="btn teal" type="button" id="resSea">⛵ Ra bến — về Biển Thời Gian</button>'+
         '<button class="btn ghost" type="button" id="resJourney">Xem toàn cảnh hành trình</button>'+
         '<button class="btn ghost" type="button" id="resReplay">Chơi lại thời kỳ (lấy 3 sao)</button>'+
       '</div>';
@@ -4044,6 +4048,7 @@ function eraResult(){
     });
     $("resJourney").addEventListener("click", function(){ sndClick(); renderMap(); });
     $("resReplay").addEventListener("click", function(){ sndClick(); startStory(S.era); });
+    $("resSea").addEventListener("click", function(){ sndClick(); openSea(); });
   }
 }
 
@@ -11500,8 +11505,9 @@ function gResult(){
     +(gradeComplete && bossBeaten ? '<p style="color:var(--muted); line-height:1.6; margin:10px auto; max-width:520px">Boss cuối khối '+w.grade+' đã bị bạn hạ rồi — vẫn có thể đấu lại hắn bất cứ lúc nào ở sảnh thế giới mở để phá kỷ lục điểm trận đấu.</p>' : '')
     +exHtml
     +'<div class="btn-row">'
-    +'<button class="btn" type="button" id="gResHub">Về sảnh thế giới mở</button>'
+    +'<button class="btn" type="button" id="gResSea">⛵ Ra bến — về Biển Thời Gian</button>'
     +'<button class="btn teal" type="button" id="gResReplay">'+(pass?'Chơi lại thế giới này':'Thử lại thế giới này')+'</button>'
+    +'<button class="btn ghost" type="button" id="gResHub">Về sảnh thế giới mở</button>'
     +(gradeComplete ? '<button class="btn" type="button" id="gResBoss" style="background:linear-gradient(180deg,#ff9d9d,#ff6b6b); box-shadow:0 6px 0 #8a2f3f">Thách đấu Boss khối '+w.grade+' ▸</button>' : '')
     +'<button class="btn ghost" type="button" id="gResLib">Ôn Thư viện khối '+w.grade+'</button>'
     +'<button class="btn ghost" type="button" id="gResPrac">Luyện tập khối '+w.grade+'</button>'
@@ -11509,6 +11515,7 @@ function gResult(){
   $("gResultCard").innerHTML=html;
   show("screen-gresult");
   if(pass){ confetti(); sndGood(); } else { sndBad(); }
+  $("gResSea").addEventListener("click", function(){ sndClick(); openSea(); });
   $("gResHub").addEventListener("click", function(){ sndClick(); openGHub(); });
   var rb=$("gResBoss"); if(rb) rb.addEventListener("click", function(){ sndClick(); openBoss(w.grade); });
   $("gResReplay").addEventListener("click", function(){ sndClick(); startGStory(GV.gi); });
@@ -11789,7 +11796,7 @@ function enterGame(){
   authError("");
   if(typeof PROFILE!=="undefined" && PROFILE && typeof LB!=="undefined" && LB && typeof setLBPlayer==="function" && LB.player!==PROFILE.name) setLBPlayer(PROFILE.name);
   if(typeof checkDailyLogin==="function") checkDailyLogin();
-  openWorldMap(); /* vào game là hiện bản đồ khám phá trước: vùng đã đi qua sáng lên, vùng chưa tới còn tối — bấm "Vào sảnh chính" để vào sảnh */
+  openSea(); /* vào game là ra Biển Thời Gian luôn — thế giới mở chính: người chơi là skin1 trên thuyền, góc nhìn 2D từ trên xuống; bản đồ khám phá vẫn mở được từ nút "🗺️ Bản đồ khám phá" trên màn biển */
   if(typeof renderHomeLB==="function") renderHomeLB();
   if(typeof renderPetCard==="function") renderPetCard();
   if(typeof renderDailyCard==="function") renderDailyCard();
@@ -11870,7 +11877,7 @@ function initAuthGate(){
   if(PROFILE){
     $("authName").value=PROFILE.name;
     if(typeof checkDailyLogin==="function") checkDailyLogin();
-    openWorldMap(); /* mở lại game cũng hiện bản đồ khám phá trước */
+    openSea(); /* mở lại game cũng ra thẳng Biển Thời Gian — thế giới mở chính của game */
     if(typeof renderHomeLB==="function") renderHomeLB();
     if(typeof renderPetCard==="function") renderPetCard();
     if(typeof renderDailyCard==="function") renderDailyCard();
@@ -12603,17 +12610,19 @@ function renderWorldMap(){
   }); });
 }
 
-/* ================= BIỂN THỜI GIAN — LÁI THUYỀN GÓC NHÌN THỨ BA =================
-   Chế độ thế giới mở trên biển: người chơi TỰ ĐIỀU KHIỂN như Roblox —
-   WASD / phím mũi tên trên máy tính, cần điều khiển ảo trên điện thoại —
-   lái thuyền buồm đỏ đầu rồng của skin1 đi khắp một vùng biển lớn, camera
-   bám theo sau thuyền (góc nhìn thứ ba). Mũi tên chỉ dẫn + bản đồ nhỏ dẫn
-   tới bến cảng tiếp theo; tấp vào bến nào là bước vào thế giới mở của vùng
-   đất đó để trả lời câu hỏi (đi qua đúng lối vào xEnterItem của bản đồ). */
-var SEA_W=3200, SEA_H=2000;
-var SEA={running:false, raf:0, last:0, x:1600, y:1760, vx:0, vy:0, ang:-Math.PI/2, keys:{}, joy:{on:false, dx:0, dy:0}, ports:[], target:null, near:null, foamT:0, hudT:0, decorBuilt:false};
+/* ================= BIỂN THỜI GIAN — THẾ GIỚI MỞ CHÍNH CỦA GAME =================
+   Đây là thế giới mở chính: vào game là ra biển luôn. Người chơi CHÍNH LÀ
+   skin1 (tóc vàng, áo xanh lá cel-shaded như hình mẫu) đứng lái thuyền buồm
+   đỏ đầu rồng, góc nhìn 2D TỪ TRÊN XUỐNG với camera luôn bám theo nhân vật.
+   Người chơi TỰ ĐIỀU KHIỂN hoàn toàn — WASD / phím mũi tên trên máy tính,
+   cần điều khiển ảo trên điện thoại — tự do dong thuyền khắp vùng biển rộng,
+   khám phá 56 đảo/bến cảng; tấp vào bến nào là bước vào thế giới mở của vùng
+   đất đó để trả lời câu hỏi (đi qua đúng lối vào xEnterItem của bản đồ), chơi
+   xong lại quay về biển. Mũi tên chỉ dẫn + bản đồ nhỏ dẫn tới bến tiếp theo. */
+var SEA_W=4400, SEA_H=2600;
+var SEA={running:false, raf:0, last:0, x:2200, y:2150, vx:0, vy:0, ang:-Math.PI/2, keys:{}, joy:{on:false, dx:0, dy:0}, ports:[], target:null, near:null, foamT:0, hudT:0, decorBuilt:false};
 function seaPortPos(id){
-  var p=XPOS[id]; if(!p) return {x:1600, y:1000};
+  var p=XPOS[id]; if(!p) return {x:2200, y:1300};
   return { x: Math.round(260 + (p[0]/1000)*(SEA_W-520)), y: Math.round(240 + (p[1]/600)*(SEA_H-480)) };
 }
 function seaIslandSvg(state){
@@ -12641,7 +12650,7 @@ function buildSeaDecor(){
   function rnd(){ seed=(seed*9301+49297)%233280; return seed/233280; }
   var html="";
   var wave='<svg width="72" height="16" viewBox="0 0 72 16"><path d="M3 10 q8 -7 16 0 t16 0 t16 0 t16 0" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/></svg>';
-  for(var i=0;i<70;i++){
+  for(var i=0;i<120;i++){
     var wx=Math.round(40+rnd()*(SEA_W-120)), wy=Math.round(40+rnd()*(SEA_H-100));
     html+='<div class="sea-wave" style="left:'+wx+'px; top:'+wy+'px; animation-delay:'+(rnd()*3).toFixed(1)+'s">'+wave+'</div>';
   }
@@ -12650,7 +12659,7 @@ function buildSeaDecor(){
   var ports=SEA.ports;
   function farFromPorts(x, y){ for(var j=0;j<ports.length;j++){ if(Math.hypot(ports[j].x-x, ports[j].y-y)<190) return false; } return true; }
   var placed=0, tries=0;
-  while(placed<22 && tries<300){
+  while(placed<36 && tries<420){
     tries++;
     var rx=Math.round(90+rnd()*(SEA_W-180)), ry=Math.round(90+rnd()*(SEA_H-180));
     if(!farFromPorts(rx, ry)) continue;
@@ -12708,11 +12717,13 @@ function openSea(){
   show("screen-sea");
   var t=seaPickTarget();
   SEA.target=t;
-  if(t){ SEA.x=Math.max(90, Math.min(SEA_W-90, t.x)); SEA.y=Math.max(90, Math.min(SEA_H-90, t.y+250)); }
+  if(t && !SEA.keepPos){ SEA.x=Math.max(90, Math.min(SEA_W-90, t.x)); SEA.y=Math.max(90, Math.min(SEA_H-90, t.y+250)); }
+  SEA.keepPos=false;
+  SEA.x=Math.max(90, Math.min(SEA_W-90, SEA.x)); SEA.y=Math.max(90, Math.min(SEA_H-90, SEA.y));
   SEA.vx=0; SEA.vy=0; SEA.ang=-Math.PI/2; SEA.keys={}; SEA.joy.on=false; SEA.joy.dx=0; SEA.joy.dy=0; SEA.near=null;
   seaRender();
   startSeaLoop();
-  toast("⛵ Đã ra khơi! Lái thuyền theo mũi tên vàng tới bến cảng đang phát sáng, rồi tấp vào bến để vào thế giới mở trả lời câu hỏi nhé.", 3800);
+  toast("⛵ Bạn là skin1 trên Biển Thời Gian — thế giới mở chính của game! Tự do lái thuyền khám phá các đảo, tấp vào bến cảng đang phát sáng để vào thế giới mở trả lời câu hỏi nhé.", 4200);
 }
 function seaRender(){
   var vp=$("seaVp"); if(!vp) return;
@@ -12725,6 +12736,10 @@ function seaRender(){
   var boat=$("seaBoat");
   boat.style.left=SEA.x+"px"; boat.style.top=SEA.y+"px";
   boat.style.transform="translate(-50%,-50%) rotate("+Math.round((SEA.ang*180/Math.PI+90)*10)/10+"deg)";
+  /* Nhãn tên "skin1" nổi trên đầu nhân vật — không xoay theo thuyền, để
+     người chơi luôn thấy rõ mình chính là nhân vật trên thuyền */
+  var nm=$("seaName");
+  if(nm){ nm.style.left=Math.round(SEA.x-camX)+"px"; nm.style.top=Math.round(SEA.y-camY-88)+"px"; }
   /* Mũi tên chỉ dẫn: bay quanh thuyền, luôn chĩa về bến mục tiêu */
   var guide=$("seaGuide"), t=SEA.target;
   if(t){
@@ -12762,6 +12777,11 @@ function seaDrawMini(){
 }
 function seaUpdateHud(){
   var el=$("seaTarget"); if(!el) return;
+  var pg=$("seaProg");
+  if(pg){
+    var lit=0; SEA.ports.forEach(function(p){ if(p.it.state==="done") lit++; });
+    pg.innerHTML="🌟 Đã thắp sáng <b>"+lit+"/"+SEA.ports.length+"</b> vùng đất trên biển";
+  }
   var t=SEA.target;
   if(!t){ el.innerHTML="🧭 Bạn đã khám phá hết mọi bến cảng! 🎉"; return; }
   var d=Math.round(Math.hypot(t.x-SEA.x, t.y-SEA.y)/9);
@@ -12777,6 +12797,7 @@ function seaDock(){
   }
   sndClick();
   stopSeaLoop();
+  SEA.keepPos=true; /* khi chơi xong quay lại, thuyền vẫn neo ngay tại bến này */
   toast("⚓ Đã tấp vào bến "+n.it.name+" — vào thế giới mở thôi!", 1600);
   xEnterItem(n.it);
 }
