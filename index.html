@@ -422,14 +422,26 @@
   .sea-wave{position:absolute; pointer-events:none; opacity:.5; animation:seaWaveSlide 3.6s ease-in-out infinite}
   @keyframes seaWaveSlide{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
   .sea-rock{position:absolute; transform:translate(-50%,-50%); pointer-events:none}
-  .sea-port{position:absolute; transform:translate(-50%,-50%); width:170px; text-align:center; z-index:2}
+  .sea-port{position:absolute; transform:translate(-50%,-50%); width:170px; text-align:center; z-index:2; cursor:pointer}
+  .sea-port.dest .sea-pname{background:#ffd23e; color:#231a02; border-color:#fff3b0; box-shadow:0 0 16px rgba(255,210,62,.85)}
+  .sea-port.dest{filter:drop-shadow(0 0 13px rgba(255,210,62,.9))}
+  .sea-port.done.dest{filter:drop-shadow(0 0 13px rgba(255,210,62,.9))}
+  .sea-hero{position:absolute; width:46px; height:58px; z-index:6; pointer-events:none; will-change:left,top,transform; filter:drop-shadow(0 5px 5px rgba(0,30,60,.4))}
+  .sea-hero-in{transform-origin:50% 92%}
+  .sea-hero.walking .sea-hero-in{animation:seaHeroBob .32s ease-in-out infinite}
+  @keyframes seaHeroBob{0%,100%{transform:translateY(0) rotate(-1.6deg)}50%{transform:translateY(-2.6px) rotate(1.6deg)}}
+  .sh-leg{transform-box:fill-box; transform-origin:50% 0%}
+  .sea-hero.walking .sh-leg-l{animation:shLegA .32s ease-in-out infinite alternate}
+  .sea-hero.walking .sh-leg-r{animation:shLegB .32s ease-in-out infinite alternate}
+  @keyframes shLegA{from{transform:rotate(13deg)} to{transform:rotate(-13deg)}}
+  @keyframes shLegB{from{transform:rotate(-13deg)} to{transform:rotate(13deg)}}
   .sea-port .sea-pname{display:inline-block; margin-top:-16px; background:rgba(5,20,40,.82); color:#eaf6ff; border:1px solid rgba(255,255,255,.35); padding:3px 10px; border-radius:999px; font-size:12.5px; font-weight:800; line-height:1.3; max-width:190px}
   .sea-port.dark{filter:grayscale(.85) brightness(.62)}
   .sea-port.dark .sea-pname{background:rgba(10,12,20,.85); color:#9aa1b5}
   .sea-port.done .sea-pname{border-color:#7dd87d}
   .sea-port-pulse{transform-box:fill-box; transform-origin:center; animation:seaPulse 1.6s ease-in-out infinite}
   @keyframes seaPulse{0%,100%{transform:scale(.82); opacity:.95}50%{transform:scale(1.12); opacity:.45}}
-  .sea-boat{position:absolute; width:124px; height:155px; z-index:5; pointer-events:none; will-change:transform,left,top; filter:drop-shadow(0 10px 10px rgba(0,30,60,.35))}
+  .sea-boat{position:absolute; width:168px; height:210px; z-index:5; pointer-events:none; will-change:transform,left,top; filter:drop-shadow(0 10px 10px rgba(0,30,60,.35))}
   .sea-name{position:absolute; z-index:11; transform:translate(-50%,-100%); background:rgba(5,20,40,.85); color:#ffe9a8; border:1px solid var(--gold); border-radius:999px; padding:2px 11px; font-size:12.5px; font-weight:900; letter-spacing:.4px; pointer-events:none; white-space:nowrap; box-shadow:0 3px 10px rgba(0,0,0,.4)}
   .sea-boat-in{animation:seaBob 2.2s ease-in-out infinite; transform-origin:50% 60%}
   @keyframes seaBob{0%,100%{transform:translateY(0) rotate(-1.1deg)}50%{transform:translateY(-3.5px) rotate(1.1deg)}}
@@ -438,14 +450,14 @@
   .sea-foam{position:absolute; border-radius:50%; background:radial-gradient(ellipse at center, rgba(255,255,255,.85), rgba(255,255,255,0) 70%); z-index:1; pointer-events:none; transform:translate(-50%,-50%); animation:seaFoam .85s ease-out forwards}
   @keyframes seaFoam{from{opacity:.9; transform:translate(-50%,-50%) scale(.5)} to{opacity:0; transform:translate(-50%,-50%) scale(1.9)}}
   .sea-guide{position:absolute; z-index:11; font-size:32px; line-height:1; color:#ffd23e; text-shadow:0 0 10px rgba(255,180,0,.85), 0 2px 3px rgba(0,0,0,.5); pointer-events:none; transform:translate(-50%,-50%)}
-  #seaMini{position:absolute; right:10px; top:10px; z-index:11; width:176px; height:124px; border-radius:12px; border:1px solid rgba(255,255,255,.45); background:rgba(6,32,58,.78); pointer-events:none}
+  #seaMini{position:absolute; right:10px; top:10px; z-index:11; width:176px; height:124px; border-radius:12px; border:1px solid rgba(255,255,255,.45); background:rgba(6,32,58,.78); pointer-events:auto; cursor:pointer}
   .sea-dock{position:absolute; left:50%; bottom:16px; transform:translateX(-50%); z-index:12; display:flex; gap:10px; align-items:center; background:rgba(5,10,26,.92); border:1px solid var(--gold); border-radius:999px; padding:8px 10px 8px 18px; max-width:94%; box-shadow:0 8px 24px rgba(0,0,0,.45)}
   .sea-dock span{font-weight:800; font-size:14.5px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .sea-dock .btn{white-space:nowrap}
   .sea-joy{position:absolute; left:16px; bottom:16px; width:118px; height:118px; border-radius:50%; background:rgba(8,18,40,.5); border:2px solid rgba(255,255,255,.4); z-index:12; touch-action:none; display:none}
   .sea-knob{position:absolute; left:50%; top:50%; width:52px; height:52px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ffe9a8, var(--gold)); box-shadow:0 4px 10px rgba(0,0,0,.4); transform:translate(-50%,-50%); pointer-events:none}
   @media (pointer:coarse){ .sea-joy{display:block} .sea-dock{bottom:146px} }
-  @media (prefers-reduced-motion: reduce){ .sea-wave,.sea-boat-in,.sea-flag,.sea-port-pulse{animation:none} }
+  @media (prefers-reduced-motion: reduce){ .sea-wave,.sea-boat-in,.sea-flag,.sea-port-pulse,.sea-hero.walking .sea-hero-in,.sea-hero.walking .sh-leg-l,.sea-hero.walking .sh-leg-r{animation:none} }
 
   /* ---------- Butterfly effect (hiệu ứng cánh bướm) ---------- */
   .butterfly-box{margin-top:12px; border-radius:14px; padding:12px 15px; font-size:15px; line-height:1.6; background:rgba(255,107,107,.1); border:1px solid rgba(255,107,107,.55); animation:fadeIn .35s ease both}
@@ -1545,7 +1557,7 @@
     <p class="zone-note">Bấm <b style="color:var(--ink)">Bắt đầu</b> để chọn khối lớp của bạn rồi vào hành trình. Hoặc vào thẳng một khu vực học tập:</p>
     <div class="hub-row compact learn-grid">
       <button class="hub-btn gold" id="gworldsBtn" type="button" title="51 thế giới mở phiêu lưu theo cốt truyện cho cả 4 khối 6, 7, 8, 9: xem truyện, đi map WASD, 10 trạm câu hỏi mỗi thế giới">Thế giới mở 6 · 7 · 8 · 9</button>
-      <button class="hub-btn gold" id="seaBtn" type="button" title="Thế giới mở chính của game: bạn là skin1 tóc vàng áo xanh lá trên thuyền buồm đỏ đầu rồng, góc nhìn 2D từ trên xuống bám theo nhân vật — tự do lái thuyền trên biển rộng bằng WASD hoặc cần điều khiển ảo, khám phá 56 đảo và bến cảng, tấp vào bến nào thì vào thế giới mở ở đó trả lời câu hỏi">⛵ Biển Thời Gian — thế giới mở chính</button>
+      <button class="hub-btn gold" id="seaBtn" type="button" title="Thế giới mở chính của game: bạn là skin1 tóc vàng áo xanh lá đi lại trên boong thuyền buồm đỏ đầu rồng, góc nhìn 2D từ trên xuống — thuyền TỰ LÁI theo chỉ dẫn tới bến cảng bạn chọn (bấm vào bến cảng để chọn điểm đến), bạn chỉ điều khiển skin1 đi lại trên thuyền bằng WASD hoặc cần điều khiển ảo; tới bến thì tấp vào để vào thế giới mở ở đó trả lời câu hỏi">⛵ Biển Thời Gian — thế giới mở chính</button>
       <button class="hub-btn" id="libraryBtn" type="button" title="24 chủ điểm kiến thức · lọc theo lớp &amp; phân môn · tìm kiếm">Thư viện LSĐL 6–9</button>
       <button class="hub-btn" id="practiceBtn" type="button" title="32 câu hỏi riêng cho 4 lớp · giải thích ngay · tổng kết cuối buổi">Luyện tập 6–9</button>
       <button class="hub-btn gold" id="challengeBtn" type="button" title="Thử thách Vòng Xoáy Thời Gian: trọn 10 câu tổng hợp LSĐL 6–9 trong một màn, 25 giây/câu, tranh sao và lập kỷ lục">Thử thách 10 câu</button>
@@ -2297,11 +2309,12 @@
   <!-- ============ BIỂN THỜI GIAN: THẾ GIỚI MỞ CHÍNH TRÊN BIỂN ============ -->
   <section class="screen" id="screen-sea">
     <h2 class="map-title">⛵ Biển Thời Gian — Thế giới mở chính của game</h2>
-    <p class="map-sub">Đây là <b style="color:var(--ink)">thế giới mở chính</b> của cả chuyến du hành — không phải một đoạn chuyển cảnh nhỏ. <b style="color:var(--ink)">Bạn chính là nhân vật trong hình: skin1</b> tóc vàng, áo xanh lá cel-shaded, đứng lái chiếc thuyền buồm đỏ đầu rồng của chính mình, với Tí Nị ngồi ở mũi thuyền. Camera dùng <b style="color:var(--ink)">góc nhìn 2D từ trên xuống, luôn bám theo sau nhân vật</b> khi bạn tự do dong thuyền khắp vùng biển rộng: dùng phím <b style="color:var(--ink)">W A S D</b> hoặc phím mũi tên trên máy tính, còn trên điện thoại dùng <b style="color:var(--ink)">cần điều khiển ảo</b> ở góc trái. Trên biển có <b style="color:var(--ink)">56 đảo và bến cảng</b> ứng với 56 vùng đất của cả 4 khối — cứ tự do khám phá, đi theo <b style="color:var(--ink)">mũi tên chỉ dẫn</b> và bản đồ nhỏ tới bến đang phát sáng; khi thuyền tới gần bến, nhấn <b style="color:var(--ink)">E</b> hoặc nút <b style="color:var(--ink)">⚓ Tấp vào bến</b> để bước lên đảo, vào thế giới mở của vùng đất đó và trả lời câu hỏi. Chơi xong một vùng đất, bạn lại quay về bến và ra khơi tiếp. Bến nào còn tối là chưa mở đường — hãy qua bến ngay trước nó trong cùng khối trước nhé.</p>
+    <p class="map-sub">Đây là <b style="color:var(--ink)">thế giới mở chính</b> của cả chuyến du hành — không phải một đoạn chuyển cảnh nhỏ. <b style="color:var(--ink)">Bạn chính là nhân vật trong hình: skin1</b> tóc vàng, áo xanh lá cel-shaded, đi lại trên boong chiếc thuyền buồm đỏ đầu rồng của chính mình, với Tí Nị ngồi ở mũi thuyền. Từ nay <b style="color:var(--ink)">bạn không điều khiển thuyền nữa</b>: chiếc thuyền <b style="color:var(--ink)">tự lái theo chỉ dẫn</b> tới bến cảng đích — bạn chỉ cần <b style="color:var(--ink)">bấm vào một bến cảng</b> trên biển (hoặc trên bản đồ nhỏ) để chọn điểm đến, thuyền sẽ tự dong buồm tới đó. Trong lúc thuyền chạy, <b style="color:var(--ink)">bạn chỉ điều khiển skin1 đi lại trên boong thuyền</b>: dùng phím <b style="color:var(--ink)">W A S D</b> hoặc phím mũi tên trên máy tính, còn trên điện thoại dùng <b style="color:var(--ink)">cần điều khiển ảo</b> ở góc trái. Camera dùng <b style="color:var(--ink)">góc nhìn 2D từ trên xuống, luôn bám theo thuyền</b>, và <b style="color:var(--ink)">mũi tên chỉ dẫn</b> cùng bản đồ nhỏ luôn chỉ về bến đích đang phát sáng vàng. Khi thuyền tự tới nơi và neo lại, nhấn <b style="color:var(--ink)">E</b> hoặc nút <b style="color:var(--ink)">⚓ Tấp vào bến</b> để bước lên đảo, vào thế giới mở của vùng đất đó và trả lời câu hỏi. Chơi xong một vùng đất, bạn lại quay về bến và ra khơi tiếp. Trên biển có <b style="color:var(--ink)">56 đảo và bến cảng</b> ứng với 56 vùng đất của cả 4 khối; bến nào còn tối là chưa mở đường — hãy qua bến ngay trước nó trong cùng khối trước nhé.</p>
     <div class="sea-hud-bar">
       <div class="sea-target" id="seaTarget">🧭 Đang tìm bến cảng tiếp theo…</div>
       <div class="sea-target" id="seaProg">🌟 Đã thắp sáng 0/56 vùng đất</div>
       <div style="display:flex; gap:8px; flex-wrap:wrap">
+        <button class="btn ghost" id="seaNextBtn" type="button">🧭 Tới bến tiếp theo</button>
         <button class="btn ghost" id="seaMapBtn" type="button">🗺️ Bản đồ khám phá</button>
         <button class="btn ghost" id="seaHomeBtn" type="button">🏠 Sảnh chính</button>
       </div>
@@ -2310,56 +2323,75 @@
       <div class="sea-world" id="seaWorld">
         <div id="seaDecor"></div>
         <div id="seaPorts"></div>
-        <div class="sea-boat" id="seaBoat" role="img" aria-label="skin1 tóc vàng, áo xanh lá, đang lái thuyền buồm đỏ đầu rồng trên biển">
-          <svg class="sea-boat-in" viewBox="0 0 120 150" width="124" height="155" aria-hidden="true">
-            <ellipse cx="60" cy="84" rx="31" ry="57" fill="rgba(0,25,55,.20)"/>
-            <path d="M60 16 C76 34 82 62 80 96 C79 118 70 134 60 138 C50 134 41 118 40 96 C38 62 44 34 60 16 Z" fill="#cf3527" stroke="#8e1f16" stroke-width="2.5"/>
-            <path d="M60 31 C71 45 75 67 74 94 C73 110 67 122 60 125 C53 122 47 110 46 94 C45 67 49 45 60 31 Z" fill="#a06a35"/>
-            <path d="M52 44 V118 M68 44 V118 M60 34 V124" stroke="#7c4a21" stroke-width="1.6" opacity=".55"/>
-            <rect x="38.5" y="52" width="9" height="9" rx="1.6" fill="#8a5a2b"/><rect x="72.5" y="52" width="9" height="9" rx="1.6" fill="#8a5a2b"/>
-            <circle cx="43" cy="80" r="5" fill="#b5793a" stroke="#7c4a21" stroke-width="1.6"/>
+        <div class="sea-boat" id="seaBoat" role="img" aria-label="Thuyền buồm đỏ đầu rồng tự lái trên biển, skin1 đi lại trên boong thuyền">
+          <svg class="sea-boat-in" viewBox="0 0 140 175" width="168" height="210" aria-hidden="true">
+            <ellipse cx="70" cy="92" rx="35" ry="79" fill="rgba(0,25,55,.20)"/>
+            <path d="M70 6 C93 29 101 66 99 108 C98 141 85 161 70 166 C55 161 42 141 41 108 C39 66 47 29 70 6 Z" fill="#cf3527" stroke="#8e1f16" stroke-width="2.5"/>
+            <path d="M70 19 C88 38 94 68 93 106 C92 133 82 150 70 154 C58 150 48 133 47 106 C46 68 52 38 70 19 Z" fill="#b57e3e"/>
+            <path d="M59 30 V146 M70 24 V152 M81 30 V146 M52 62 V128 M88 62 V128" stroke="#8a5a24" stroke-width="1.7" opacity=".55"/>
+            <path d="M48 78 H92 M48 108 H92" stroke="#8a5a24" stroke-width="1.4" opacity=".4"/>
             <g>
-              <rect x="37" y="35" width="13" height="13" rx="4.5" fill="#9fb4c8" stroke="#5b6a8c" stroke-width="1.6"/>
-              <circle cx="43.5" cy="41.5" r="3" fill="#12303f"/><circle cx="43.5" cy="41.5" r="1.7" fill="#2dd4bf"/>
-              <path d="M43.5 35 V29" stroke="#5b6a8c" stroke-width="1.8" stroke-linecap="round"/><circle cx="43.5" cy="27.5" r="2" fill="#ffd23e"/>
-            </g>
-            <rect x="57.6" y="44" width="4.8" height="62" rx="2.2" fill="#6e4525"/>
-            <path d="M57 47 C37 57 30 79 35 103 L57 105 C49 85 49 64 57 47 Z" fill="#fff6da" stroke="#d9c98a" stroke-width="1.8"/>
-            <path d="M46 68 a10.5 10.5 0 1 1 3.5 7.5 a8 8 0 1 0 -2 -5.5 a5 5 0 1 1 1.5 3.5" stroke="#159a8c" stroke-width="3" fill="none" stroke-linecap="round"/>
-            <path class="sea-flag" d="M62.4 43 L80 48.5 L62.4 54.5 Z" fill="#d63a2e"/>
-            <g>
-              <path d="M50 6.5 L43.5 -1 L53.5 2.8 Z" fill="#f7c948"/>
-              <path d="M70 6.5 L76.5 -1 L66.5 2.8 Z" fill="#f7c948"/>
-              <path d="M51 24 Q46 12 52 5.5 Q60 0 68 5.5 Q74 12 69 24 L64.5 17 Q60 13.5 55.5 17 Z" fill="#d63a2e"/>
-              <path d="M55.5 17 Q60 13.5 64.5 17 L63 23 Q60 20.5 57 23 Z" fill="#a8231c"/>
-              <ellipse cx="55.8" cy="10.5" rx="2.5" ry="2.9" fill="#ffffff"/><circle cx="56.4" cy="11" r="1.4" fill="#12203a"/>
-              <g fill="#ffffff"><path d="M57 21.5 l2.6 0 -1.2 3.6 Z"/><path d="M60.6 21.8 l2.6 0 -1.2 3.6 Z"/></g>
-              <path d="M51.5 15.5 q-3.5 1 -4.5 4.5" stroke="#f08a2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              <path d="M56 12 L49 3 L60 7 Z" fill="#f7c948"/>
+              <path d="M84 12 L91 3 L80 7 Z" fill="#f7c948"/>
+              <path d="M57 27 Q52 14 59 8 Q70 3 81 8 Q88 14 83 27 L78 19 Q70 15 62 19 Z" fill="#d63a2e"/>
+              <path d="M62 19 Q70 15 78 19 L76.5 25 Q70 21.5 63.5 25 Z" fill="#a8231c"/>
+              <ellipse cx="64.5" cy="13.5" rx="2.6" ry="3" fill="#ffffff"/><circle cx="65.2" cy="14" r="1.5" fill="#12203a"/>
+              <ellipse cx="75.5" cy="13.5" rx="2.6" ry="3" fill="#ffffff"/><circle cx="76.2" cy="14" r="1.5" fill="#12203a"/>
+              <g fill="#ffffff"><path d="M65 24.5 l2.8 0 -1.3 3.8 Z"/><path d="M69 24.8 l2.8 0 -1.3 3.8 Z"/><path d="M73 24.5 l2.8 0 -1.3 3.8 Z"/></g>
+              <path d="M59.5 18.5 q-3.8 1 -4.8 4.8" stroke="#f08a2e" stroke-width="2.6" fill="none" stroke-linecap="round"/>
             </g>
             <g>
-              <path d="M52.5 121 Q60 112.5 67.5 121 L69.5 133.5 L50.5 133.5 Z" fill="#43a85c"/>
-              <rect x="50.5" y="127.5" width="19" height="3.2" fill="#7c4a21"/>
-              <path d="M53.5 119.5 L57 115.5 M66.5 119.5 L63 115.5" stroke="#ffd9a0" stroke-width="2.6" stroke-linecap="round"/>
-              <circle cx="60" cy="115" r="5.4" fill="none" stroke="#5d3a17" stroke-width="2.2"/>
-              <path d="M60 109.6 V120.4 M54.6 115 H65.4" stroke="#5d3a17" stroke-width="1.7"/>
-              <circle cx="60" cy="105.5" r="7.6" fill="#ffd9a0"/>
-              <path d="M52.4 104.8 Q51.8 97.3 60 97.2 Q68.2 97.3 67.6 104.8 L65.9 102.5 L64.7 105.3 L63.1 102.4 L61.4 105.1 L59.9 102.3 L58.1 105.3 L56.3 102.6 L54.7 105.1 Z" fill="#f7c948"/>
-              <rect x="51.3" y="103" width="2.7" height="7.5" rx="1.35" fill="#f7c948"/>
-              <rect x="66" y="103" width="2.7" height="7.5" rx="1.35" fill="#f7c948"/>
+              <rect x="44" y="34" width="13" height="13" rx="4.5" fill="#9fb4c8" stroke="#5b6a8c" stroke-width="1.6"/>
+              <circle cx="50.5" cy="40.5" r="3" fill="#12303f"/><circle cx="50.5" cy="40.5" r="1.7" fill="#2dd4bf"/>
+              <path d="M50.5 34 V28" stroke="#5b6a8c" stroke-width="1.8" stroke-linecap="round"/><circle cx="50.5" cy="26.5" r="2" fill="#ffd23e"/>
+            </g>
+            <path d="M70 84 L49 56 M70 84 L91 56 M70 84 L50 122 M70 84 L90 122" stroke="#5d3a17" stroke-width="1.3" opacity=".5"/>
+            <rect x="66.5" y="52" width="7" height="58" rx="3" fill="#f3e5bd" stroke="#c9b078" stroke-width="1.4" transform="rotate(4 70 81)"/>
+            <circle cx="70" cy="84" r="6" fill="#6e4525" stroke="#4c2c12" stroke-width="1.6"/>
+            <circle cx="70" cy="84" r="2.2" fill="#ffd23e"/>
+            <path class="sea-flag" d="M71.5 78.5 L87 82 L71.5 85.5 Z" fill="#d63a2e"/>
+            <rect x="49" y="118" width="13" height="13" rx="1.8" fill="#8a5a2b" stroke="#5d3a17" stroke-width="1.5"/>
+            <path d="M49 124.5 H62" stroke="#5d3a17" stroke-width="1.4"/>
+            <circle cx="86" cy="124" r="6.5" fill="#7c4a21" stroke="#5d3a17" stroke-width="1.5"/>
+            <ellipse cx="86" cy="121.5" rx="4.4" ry="2" fill="#a06a35"/>
+            <g>
+              <circle cx="70" cy="141" r="7.5" fill="none" stroke="#5d3a17" stroke-width="2.4"/>
+              <path d="M70 133.5 V148.5 M62.5 141 H77.5 M64.7 135.7 L75.3 146.3 M75.3 135.7 L64.7 146.3" stroke="#5d3a17" stroke-width="1.7"/>
+              <circle cx="70" cy="141" r="2.2" fill="#5d3a17"/>
             </g>
           </svg>
         </div>
-      </div>
+        <div class="sea-hero" id="seaHero" role="img" aria-label="skin1 tóc vàng, áo xanh lá — nhân vật bạn điều khiển đi lại trên boong thuyền">
+          <svg class="sea-hero-in" viewBox="0 0 48 60" width="46" height="58" aria-hidden="true">
+            <g class="sh-leg sh-leg-l"><rect x="19.2" y="43.5" width="4.4" height="9.5" fill="#f5efe0"/><rect x="18.4" y="52.2" width="6.6" height="3.4" rx="1.5" fill="#6e4525"/></g>
+            <g class="sh-leg sh-leg-r"><rect x="24.4" y="43.5" width="4.4" height="9.5" fill="#efe6cf"/><rect x="23.6" y="52.2" width="6.6" height="3.4" rx="1.5" fill="#6e4525"/></g>
+            <path d="M15.5 25 Q14 38 16.5 45.5 L31.5 45.5 Q34 38 32.5 25 Q24 21.5 15.5 25 Z" fill="#43a85c" stroke="#2c7a40" stroke-width="1.4"/>
+            <rect x="16.2" y="37.5" width="15.6" height="3.4" fill="#7c4a21"/>
+            <rect x="22.2" y="37.2" width="3.6" height="4" rx=".8" fill="#ffd23e"/>
+            <path d="M15.8 26.5 Q11.5 30 11.8 36.5 L15.6 37.5 Q16.6 31.5 17.6 28 Z" fill="#3c9a52"/>
+            <path d="M32.2 26.5 Q36.5 30 36.2 36.5 L32.4 37.5 Q31.4 31.5 30.4 28 Z" fill="#3c9a52"/>
+            <circle cx="12.6" cy="38.6" r="2.5" fill="#ffd9a0"/>
+            <circle cx="35.4" cy="38.6" r="2.5" fill="#ffd9a0"/>
+            <path d="M16.5 23.5 Q24 27.5 31.5 23.5 L30.6 27 Q24 29.6 17.4 27 Z" fill="#14b8a6"/>
+            <circle cx="24" cy="14.8" r="8.6" fill="#ffd9a0"/>
+            <path d="M15.4 13.8 Q14.6 4.8 24 4.6 Q33.4 4.8 32.6 13.8 L30.9 10.9 L29.6 13.6 L28 10.7 L26.3 13.4 L24.6 10.6 L22.9 13.5 L21.2 10.8 L19.6 13.3 L18.1 11 Z" fill="#f7c948"/>
+            <rect x="14.9" y="12.5" width="3" height="8.5" rx="1.5" fill="#f7c948"/>
+            <rect x="30.1" y="12.5" width="3" height="8.5" rx="1.5" fill="#f7c948"/>
+            <circle cx="20.8" cy="15.2" r="1.25" fill="#12203a"/>
+            <circle cx="27.2" cy="15.2" r="1.25" fill="#12203a"/>
+            <path d="M21.8 19.6 Q24 21 26.2 19.6" stroke="#b3543f" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
       <div class="sea-name" id="seaName">skin1</div>
       <div class="sea-guide" id="seaGuide" style="display:none">➤</div>
-      <canvas id="seaMini" width="176" height="124" aria-hidden="true"></canvas>
+      <canvas id="seaMini" width="176" height="124" title="Bản đồ nhỏ — bấm vào một chấm bến cảng để chọn điểm đến cho thuyền"></canvas>
       <div class="sea-dock" id="seaDock" style="display:none">
         <span id="seaDockTxt"></span>
         <button class="btn" id="seaDockBtn" type="button">⚓ Tấp vào bến</button>
       </div>
       <div class="sea-joy" id="seaJoy"><div class="sea-knob" id="seaKnob"></div></div>
     </div>
-    <p class="explore-help">Bạn đang là skin1 trên thuyền — góc nhìn 2D từ trên xuống luôn bám theo nhân vật. Trên máy tính: lái thuyền bằng W A S D / phím mũi tên, nhấn E để tấp bến khi tới gần. Trên điện thoại: kéo cần điều khiển ảo ở góc trái để lái, bấm nút “⚓ Tấp vào bến” khi bến ở ngay trước mặt. Cứ tự do ra khơi đi bất cứ đâu trên biển; bản đồ nhỏ ở góc phải cho thấy vị trí thuyền của bạn (mũi tên vàng), các bến đã sáng (xanh dương), bến đã mở đường (ngọc) và bến còn tối (xám).</p>
+    <p class="explore-help">Bạn không cần lái thuyền nữa: thuyền tự chạy theo chỉ dẫn tới bến đích. Việc của bạn: bấm vào một bến cảng để chọn điểm đến (bến đích sẽ sáng vàng), rồi điều khiển skin1 đi lại trên boong thuyền — trên máy tính dùng W A S D / phím mũi tên, trên điện thoại kéo cần điều khiển ảo ở góc trái. Khi thuyền tự tới bến và neo lại, nhấn E hoặc bấm nút “⚓ Tấp vào bến”. Bản đồ nhỏ ở góc phải cho thấy vị trí thuyền của bạn (mũi tên vàng), các bến đã sáng (xanh dương), bến đã mở đường (ngọc) và bến còn tối (xám); bấm vào bản đồ nhỏ cũng chọn được điểm đến đấy.</p>
   </section>
 
   <!-- ============ NHIỆM VỤ HẰNG NGÀY & QUÀ ĐĂNG NHẬP ============ -->
@@ -12024,7 +12056,7 @@ function renderPetCard(){
     +'<button class="pet-link" type="button" data-plink="weekly">📅 Nhiệm vụ tuần<small>'+th.name+' · đã xong '+ws.prog+'/'+th.target+' màn'+(ws.claimed?" · Đã nhận danh hiệu!":"")+'</small>'+(!ws.claimed?'<span class="dot"></span>':"")+'</button>'
     +'<button class="pet-link" type="button" data-plink="shop">🛍️ Cửa hàng trang phục<small>'+((EX.costume && costumeById(EX.costume)) ? "Đang mặc: "+costumeById(EX.costume).name : "Áo giáp hiệp sĩ · Áo dài · Đồ samurai")+'</small></button>'
     +'<button class="pet-link" type="button" data-plink="wmap">🗺️ Bản đồ khám phá thế giới<small>Đi tới đâu bản đồ sáng tới đó — vùng chưa tới còn tối</small></button>'
-    +'<button class="pet-link" type="button" data-plink="sea">⛵ Lái thuyền ra khơi<small>Góc nhìn thứ ba như Roblox: tự lái thuyền buồm đầu rồng tới các bến cảng theo mũi tên chỉ dẫn</small></button>'
+    +'<button class="pet-link" type="button" data-plink="sea">⛵ Ra khơi — Biển Thời Gian<small>Thuyền buồm đầu rồng tự lái theo chỉ dẫn tới bến bạn chọn; bạn chỉ điều khiển skin1 đi lại trên boong thuyền</small></button>'
     +'<button class="pet-link" type="button" data-plink="daily">📋 Nhiệm vụ hằng ngày<small>'+dailyCardSummary()+'</small>'+(dailyAnyClaimable()?'<span class="dot"></span>':"")+'</button>'
     +'<button class="pet-link" type="button" data-plink="badges">🏅 Thành tựu & huy hiệu<small>Đã mở khóa '+badgeCount()+'/8 huy hiệu</small></button>'
     +'<button class="pet-link" type="button" data-plink="skills">⚡ Kỹ năng nhân vật<small>Xem hình vẽ + hoạt hình từng kỹ năng đang hoạt động</small></button>'
@@ -12612,15 +12644,18 @@ function renderWorldMap(){
 
 /* ================= BIỂN THỜI GIAN — THẾ GIỚI MỞ CHÍNH CỦA GAME =================
    Đây là thế giới mở chính: vào game là ra biển luôn. Người chơi CHÍNH LÀ
-   skin1 (tóc vàng, áo xanh lá cel-shaded như hình mẫu) đứng lái thuyền buồm
-   đỏ đầu rồng, góc nhìn 2D TỪ TRÊN XUỐNG với camera luôn bám theo nhân vật.
-   Người chơi TỰ ĐIỀU KHIỂN hoàn toàn — WASD / phím mũi tên trên máy tính,
-   cần điều khiển ảo trên điện thoại — tự do dong thuyền khắp vùng biển rộng,
-   khám phá 56 đảo/bến cảng; tấp vào bến nào là bước vào thế giới mở của vùng
-   đất đó để trả lời câu hỏi (đi qua đúng lối vào xEnterItem của bản đồ), chơi
-   xong lại quay về biển. Mũi tên chỉ dẫn + bản đồ nhỏ dẫn tới bến tiếp theo. */
+   skin1 (tóc vàng, áo xanh lá cel-shaded như hình mẫu) trên thuyền buồm đỏ
+   đầu rồng, góc nhìn 2D TỪ TRÊN XUỐNG với camera luôn bám theo thuyền.
+   Từ bản này NGƯỜI CHƠI KHÔNG ĐIỀU KHIỂN THUYỀN NỮA: thuyền TỰ LÁI theo
+   chỉ dẫn (mũi tên vàng + bản đồ nhỏ) tới bến cảng đích. Người chơi chọn
+   điểm đến bằng cách BẤM VÀO BẾN CẢNG (trên biển hoặc trên bản đồ nhỏ),
+   và chỉ điều khiển skin1 ĐI LẠI TRÊN BOONG THUYỀN bằng WASD / phím mũi
+   tên / cần điều khiển ảo trong lúc thuyền tự chạy. Thuyền tự tới nơi thì
+   neo lại sát bến — bấm nút “⚓ Tấp vào bến” (hoặc phím E) để bước lên đảo,
+   vào thế giới mở của vùng đất đó trả lời câu hỏi, chơi xong lại về biển. */
 var SEA_W=4400, SEA_H=2600;
-var SEA={running:false, raf:0, last:0, x:2200, y:2150, vx:0, vy:0, ang:-Math.PI/2, keys:{}, joy:{on:false, dx:0, dy:0}, ports:[], target:null, near:null, foamT:0, hudT:0, decorBuilt:false};
+var SEA_STOP=163; /* thuyền tự neo lại khi còn cách tâm bến chừng này */
+var SEA={running:false, raf:0, last:0, x:2200, y:2150, vx:0, vy:0, ang:-Math.PI/2, keys:{}, joy:{on:false, dx:0, dy:0}, ports:[], target:null, near:null, arrived:false, hx:0, hy:44, hFace:1, hWalk:false, foamT:0, hudT:0, decorBuilt:false};
 function seaPortPos(id){
   var p=XPOS[id]; if(!p) return {x:2200, y:1300};
   return { x: Math.round(260 + (p[0]/1000)*(SEA_W-520)), y: Math.round(240 + (p[1]/600)*(SEA_H-480)) };
@@ -12670,10 +12705,10 @@ function buildSeaDecor(){
 }
 function buildSea(){
   var items=xBuildItems();
-  SEA.ports=items.map(function(it){ var pos=seaPortPos(it.id); return {it:it, x:pos.x, y:pos.y}; });
+  SEA.ports=items.map(function(it){ var pos=seaPortPos(it.id); return {it:it, x:pos.x, y:pos.y, el:null}; });
   /* Vài vùng đất trên bản đồ khám phá nằm rất sát nhau (cụm châu Á) — giãn
-     nhẹ các bến cảng cách nhau tối thiểu 150px để đảo không đè lên nhau và
-     thuyền len qua được giữa hai bến, vẫn giữ nguyên bố cục địa lí chung. */
+     nhẹ các bến cảng cách nhau tối thiểu 150px để đảo không đè lên nhau,
+     vẫn giữ nguyên bố cục địa lí chung. */
   for(var pass=0; pass<90; pass++){
     var moved=false;
     for(var a=0; a<SEA.ports.length; a++){
@@ -12697,11 +12732,17 @@ function buildSea(){
     var d=document.createElement("div");
     d.className="sea-port "+p.it.state;
     d.style.left=p.x+"px"; d.style.top=p.y+"px";
+    d.title = p.it.state==="dark"
+      ? "Bến "+p.it.name+" còn tối — chưa chọn làm điểm đến được"
+      : "Bấm để chọn bến "+p.it.name+" làm điểm đến — thuyền sẽ tự lái tới đó";
     var badge = p.it.state==="done" ? "✓ " : (p.it.state==="open" ? "⚓ " : "🔒 ");
     d.innerHTML=seaIslandSvg(p.it.state)+'<div><span class="sea-pname">'+badge+xesc(p.it.name)+'</span></div>';
+    d.addEventListener("click", function(){ seaSetDest(p, true); });
+    p.el=d;
     box.appendChild(d);
   });
   buildSeaDecor();
+  seaMarkDest();
 }
 function seaPickTarget(){
   var best=null, bd=1e12, bestDone=null, bdd=1e12;
@@ -12712,6 +12753,27 @@ function seaPickTarget(){
   });
   return best || bestDone || SEA.ports[0] || null;
 }
+function seaMarkDest(){
+  SEA.ports.forEach(function(p){ if(p.el) p.el.classList.toggle("dest", p===SEA.target); });
+}
+/* Chọn điểm đến: thuyền tự lái tới đó, người chơi không lái thuyền nữa */
+function seaSetDest(p, loud){
+  if(!p) return;
+  if(p.it.state==="dark"){
+    toast("Bến “"+p.it.name+"” còn chìm trong bóng tối — hãy qua bến ngay trước nó trong cùng khối để thắp sáng đường đi trước nhé!", 3200);
+    return;
+  }
+  var same = SEA.target===p;
+  SEA.target=p;
+  SEA.arrived = Math.hypot(p.x-SEA.x, p.y-SEA.y) <= SEA_STOP+6;
+  seaMarkDest();
+  seaUpdateHud();
+  if(loud && !same) toast("⛵ Đã chọn điểm đến: bến "+p.it.name+" — thuyền tự lái tới đó, bạn cứ cho skin1 đi lại trên boong thuyền nhé!", 2600);
+  else if(loud && same && SEA.arrived) seaDockHint();
+}
+function seaDockHint(){
+  if(SEA.target) toast("⚓ Thuyền đã neo ở bến "+SEA.target.it.name+" rồi — bấm nút “⚓ Tấp vào bến” để lên đảo nhé!", 2200);
+}
 function openSea(){
   buildSea();
   show("screen-sea");
@@ -12720,10 +12782,24 @@ function openSea(){
   if(t && !SEA.keepPos){ SEA.x=Math.max(90, Math.min(SEA_W-90, t.x)); SEA.y=Math.max(90, Math.min(SEA_H-90, t.y+250)); }
   SEA.keepPos=false;
   SEA.x=Math.max(90, Math.min(SEA_W-90, SEA.x)); SEA.y=Math.max(90, Math.min(SEA_H-90, SEA.y));
-  SEA.vx=0; SEA.vy=0; SEA.ang=-Math.PI/2; SEA.keys={}; SEA.joy.on=false; SEA.joy.dx=0; SEA.joy.dy=0; SEA.near=null;
+  SEA.vx=0; SEA.vy=0; SEA.keys={}; SEA.joy.on=false; SEA.joy.dx=0; SEA.joy.dy=0; SEA.near=null;
+  SEA.hx=0; SEA.hy=44; SEA.hFace=1; SEA.hWalk=false;
+  if(t){
+    var dx0=t.x-SEA.x, dy0=t.y-SEA.y, d0=Math.hypot(dx0, dy0);
+    SEA.ang = d0>1 ? Math.atan2(dy0, dx0) : -Math.PI/2;
+    SEA.arrived = d0 <= SEA_STOP+6;
+  } else SEA.arrived=false;
+  seaMarkDest();
+  seaUpdateHud();
   seaRender();
   startSeaLoop();
-  toast("⛵ Bạn là skin1 trên Biển Thời Gian — thế giới mở chính của game! Tự do lái thuyền khám phá các đảo, tấp vào bến cảng đang phát sáng để vào thế giới mở trả lời câu hỏi nhé.", 4200);
+  toast("⛵ Bạn là skin1 trên Biển Thời Gian — thuyền TỰ LÁI theo chỉ dẫn tới bến đích, bạn chỉ điều khiển skin1 đi lại trên boong thuyền thôi. Bấm vào bến cảng bất kỳ để chọn điểm đến nhé!", 4600);
+}
+/* Vị trí của skin1 trên mặt biển: vị trí thuyền + độ lệch trên boong,
+   xoay theo hướng thuyền (boong quay cùng thuyền, skin1 luôn đứng thẳng) */
+function seaHeroWorld(){
+  var th=SEA.ang+Math.PI/2, c=Math.cos(th), s=Math.sin(th);
+  return { x: SEA.x + SEA.hx*c - SEA.hy*s, y: SEA.y + SEA.hx*s + SEA.hy*c };
 }
 function seaRender(){
   var vp=$("seaVp"); if(!vp) return;
@@ -12736,18 +12812,23 @@ function seaRender(){
   var boat=$("seaBoat");
   boat.style.left=SEA.x+"px"; boat.style.top=SEA.y+"px";
   boat.style.transform="translate(-50%,-50%) rotate("+Math.round((SEA.ang*180/Math.PI+90)*10)/10+"deg)";
-  /* Nhãn tên "skin1" nổi trên đầu nhân vật — không xoay theo thuyền, để
-     người chơi luôn thấy rõ mình chính là nhân vật trên thuyền */
+  /* skin1 đứng trên boong: đi theo thuyền, không xoay theo thuyền */
+  var hw=seaHeroWorld(), hero=$("seaHero");
+  if(hero){
+    hero.style.left=hw.x+"px"; hero.style.top=hw.y+"px";
+    hero.style.transform="translate(-50%,-88%) scaleX("+SEA.hFace+")";
+  }
+  /* Nhãn tên "skin1" nổi trên đầu nhân vật để người chơi luôn thấy rõ mình */
   var nm=$("seaName");
-  if(nm){ nm.style.left=Math.round(SEA.x-camX)+"px"; nm.style.top=Math.round(SEA.y-camY-88)+"px"; }
-  /* Mũi tên chỉ dẫn: bay quanh thuyền, luôn chĩa về bến mục tiêu */
+  if(nm){ nm.style.left=Math.round(hw.x-camX)+"px"; nm.style.top=Math.round(hw.y-camY-56)+"px"; }
+  /* Mũi tên chỉ dẫn của thuyền: bay quanh thuyền, luôn chĩa về bến đích */
   var guide=$("seaGuide"), t=SEA.target;
-  if(t){
+  if(t && !SEA.arrived){
     var dx=t.x-SEA.x, dy=t.y-SEA.y, d=Math.hypot(dx, dy);
-    if(d>185){
+    if(d>215){
       var ux=dx/d, uy=dy/d;
-      var gx=Math.max(34, Math.min(vw-34, (SEA.x-camX)+ux*112));
-      var gy=Math.max(34, Math.min(vh-34, (SEA.y-camY)+uy*112));
+      var gx=Math.max(34, Math.min(vw-34, (SEA.x-camX)+ux*118));
+      var gy=Math.max(34, Math.min(vh-34, (SEA.y-camY)+uy*118));
       guide.style.display="block";
       guide.style.left=gx+"px"; guide.style.top=gy+"px";
       guide.style.transform="translate(-50%,-50%) rotate("+Math.round(Math.atan2(uy, ux)*180/Math.PI)+"deg)";
@@ -12784,13 +12865,13 @@ function seaUpdateHud(){
   }
   var t=SEA.target;
   if(!t){ el.innerHTML="🧭 Bạn đã khám phá hết mọi bến cảng! 🎉"; return; }
-  var d=Math.round(Math.hypot(t.x-SEA.x, t.y-SEA.y)/9);
-  el.innerHTML = SEA.near && SEA.near.it===t.it
-    ? "🧭 Đã tới bến <b>"+xesc(t.name)+"</b> — tấp vào bến thôi!"
-    : "🧭 Bến tiếp theo: <b>"+xesc(t.name)+"</b> · còn khoảng <b>"+d+" m</b> — đi theo mũi tên vàng nhé";
+  var d=Math.max(0, Math.round((Math.hypot(t.x-SEA.x, t.y-SEA.y)-SEA_STOP)/9));
+  el.innerHTML = SEA.arrived
+    ? "⚓ Thuyền đã tới bến <b>"+xesc(t.it.name)+"</b> — bấm “⚓ Tấp vào bến” để lên đảo!"
+    : "🧭 Thuyền đang tự lái tới bến <b>"+xesc(t.it.name)+"</b> · còn khoảng <b>"+d+" m</b> — bạn chỉ cần cho skin1 đi lại trên thuyền thôi";
 }
 function seaDock(){
-  var n=SEA.near; if(!n) return;
+  var n=SEA.near; if(!n){ if(SEA.target && !SEA.arrived) toast("Thuyền đang tự lái tới bến "+SEA.target.it.name+" — chờ thuyền neo lại đã nhé!", 2000); return; }
   if(n.it.state==="dark"){
     toast("Bến “"+n.it.name+"” còn chìm trong bóng tối — hãy qua bến ngay trước nó trong cùng khối để thắp sáng đường đi nhé!", 3200);
     return;
@@ -12807,60 +12888,95 @@ function startSeaLoop(){
     if(!SEA.running) return;
     if(!$("screen-sea").classList.contains("active")){ SEA.running=false; return; }
     var dt=Math.min(0.05, (t-SEA.last)/1000); SEA.last=t;
+    /* ---- 1) Người chơi CHỈ điều khiển skin1 đi lại trên boong thuyền ---- */
     var ix=0, iy=0, k=SEA.keys;
     if(k.left) ix-=1; if(k.right) ix+=1; if(k.up) iy-=1; if(k.down) iy+=1;
     if(SEA.joy.on){ ix+=SEA.joy.dx; iy+=SEA.joy.dy; }
     var il=Math.hypot(ix, iy);
     if(il>1){ ix/=il; iy/=il; }
-    var ACC=560, MAX=305;
-    SEA.vx+=ix*ACC*dt; SEA.vy+=iy*ACC*dt;
-    var damp=Math.exp(-(il>0.1 ? 0.55 : 1.7)*dt);
-    SEA.vx*=damp; SEA.vy*=damp;
-    var sp=Math.hypot(SEA.vx, SEA.vy);
-    if(sp>MAX){ SEA.vx*=MAX/sp; SEA.vy*=MAX/sp; sp=MAX; }
+    var heroEl=$("seaHero");
+    if(il>0.12){
+      /* Đổi hướng bấm (theo màn hình) sang hướng trên boong (boong xoay theo thuyền) */
+      var th=SEA.ang+Math.PI/2, c=Math.cos(th), s=Math.sin(th);
+      var lx=ix*c+iy*s, ly=-ix*s+iy*c;
+      var HSPD=100;
+      SEA.hx+=lx*HSPD*dt; SEA.hy+=ly*HSPD*dt;
+      /* Boong thuyền hình bầu dục: skin1 chỉ đi trong lòng thuyền */
+      var ex=SEA.hx/36, ey=SEA.hy/64, el2=ex*ex+ey*ey;
+      if(el2>1){ var sc=1/Math.sqrt(el2); SEA.hx*=sc; SEA.hy*=sc; }
+      if(lx<-0.25) SEA.hFace=-1; else if(lx>0.25) SEA.hFace=1;
+      if(heroEl && !heroEl.classList.contains("walking")) heroEl.classList.add("walking");
+    } else if(heroEl && heroEl.classList.contains("walking")) heroEl.classList.remove("walking");
+    /* ---- 2) Thuyền TỰ LÁI theo chỉ dẫn tới bến đích ---- */
+    var dest=SEA.target, sp=Math.hypot(SEA.vx, SEA.vy);
+    if(dest){
+      var dx=dest.x-SEA.x, dy=dest.y-SEA.y, d=Math.hypot(dx, dy);
+      if(d>SEA_STOP){
+        SEA.arrived=false;
+        var des=Math.atan2(dy, dx), diff=des-SEA.ang;
+        while(diff>Math.PI) diff-=Math.PI*2;
+        while(diff<-Math.PI) diff+=Math.PI*2;
+        var turn=1.7*dt;
+        SEA.ang+=Math.max(-turn, Math.min(turn, diff));
+        var align=Math.max(0.12, Math.cos(diff));
+        var want=Math.min(238, Math.max(38, (d-SEA_STOP)*0.85))*align;
+        var dvx=Math.cos(SEA.ang)*want-SEA.vx, dvy=Math.sin(SEA.ang)*want-SEA.vy;
+        var acc=Math.min(1, 1.6*dt);
+        SEA.vx+=dvx*acc; SEA.vy+=dvy*acc;
+      } else {
+        /* Đã tới nơi: thuyền tự hãm lại, ghé về đúng điểm neo sát bến rồi đứng yên */
+        SEA.arrived=true;
+        SEA.vx*=Math.exp(-2.6*dt); SEA.vy*=Math.exp(-2.6*dt);
+        if(d>0.01){
+          var axp=dest.x-dx/d*(SEA_STOP-8), ayp=dest.y-dy/d*(SEA_STOP-8);
+          var anch=Math.min(1, 1.8*dt);
+          SEA.x+=(axp-SEA.x)*anch; SEA.y+=(ayp-SEA.y)*anch;
+        }
+        if(sp>4){
+          var des2=Math.atan2(dy, dx), diff2=des2-SEA.ang;
+          while(diff2>Math.PI) diff2-=Math.PI*2;
+          while(diff2<-Math.PI) diff2+=Math.PI*2;
+          var turn2=1.2*dt;
+          SEA.ang+=Math.max(-turn2, Math.min(turn2, diff2));
+        }
+      }
+    } else {
+      SEA.vx*=Math.exp(-1.7*dt); SEA.vy*=Math.exp(-1.7*dt);
+    }
     SEA.x+=SEA.vx*dt; SEA.y+=SEA.vy*dt;
     SEA.x=Math.max(66, Math.min(SEA_W-66, SEA.x));
     SEA.y=Math.max(66, Math.min(SEA_H-66, SEA.y));
-    /* Đảo cảng nhô lên mặt nước: thuyền không leo lên đảo, chỉ ghé sát bến */
+    sp=Math.hypot(SEA.vx, SEA.vy);
+    /* Các đảo khác nhô lên mặt nước: thuyền tự né, không leo lên đảo */
     for(var ci=0; ci<SEA.ports.length; ci++){
-      var cp=SEA.ports[ci], cdx=SEA.x-cp.x, cdy=SEA.y-cp.y, cd=Math.hypot(cdx, cdy);
-      if(cd<62 && cd>0.01){ SEA.x=cp.x+cdx/cd*62; SEA.y=cp.y+cdy/cd*62; }
+      var cp=SEA.ports[ci]; if(cp===dest) continue;
+      var cdx=SEA.x-cp.x, cdy=SEA.y-cp.y, cd=Math.hypot(cdx, cdy);
+      if(cd<80 && cd>0.01){ SEA.x=cp.x+cdx/cd*80; SEA.y=cp.y+cdy/cd*80; }
     }
-    if(sp>24){
-      var des=Math.atan2(SEA.vy, SEA.vx), diff=des-SEA.ang;
-      while(diff>Math.PI) diff-=Math.PI*2;
-      while(diff<-Math.PI) diff+=Math.PI*2;
-      var turn=3.4*dt;
-      SEA.ang+=Math.max(-turn, Math.min(turn, diff));
-    }
-    /* Bọt sóng sau đuôi thuyền */
+    /* Bọt sóng sau đuôi thuyền khi thuyền đang chạy */
     SEA.foamT+=dt;
     if(sp>55 && SEA.foamT>0.09){
       SEA.foamT=0;
       var world=$("seaWorld");
       if(world){
         var f=document.createElement("div"); f.className="sea-foam";
-        var bx=SEA.x-Math.cos(SEA.ang)*52+(Math.random()*16-8), by=SEA.y-Math.sin(SEA.ang)*52+(Math.random()*16-8);
+        var bx=SEA.x-Math.cos(SEA.ang)*58+(Math.random()*16-8), by=SEA.y-Math.sin(SEA.ang)*58+(Math.random()*16-8);
         f.style.left=bx+"px"; f.style.top=by+"px";
         var fs=16+Math.random()*20; f.style.width=fs+"px"; f.style.height=(fs*0.6)+"px";
         world.appendChild(f);
         (function(el){ setTimeout(function(){ if(el.parentNode) el.parentNode.removeChild(el); }, 880); })(f);
       }
     }
-    /* Bến gần nhất trong tầm tấp bến */
-    var near=null, nd=1e12;
-    SEA.ports.forEach(function(p){ var d2=Math.hypot(p.x-SEA.x, p.y-SEA.y); if(d2<nd){ nd=d2; near=p; } });
-    SEA.near = (near && nd<140) ? near : null;
+    /* Tấp bến: chỉ khi thuyền đã tự neo ở bến đích */
+    SEA.near = (SEA.arrived && dest) ? dest : null;
     var dock=$("seaDock");
     if(SEA.near){
       dock.style.display="flex";
-      $("seaDockTxt").textContent = SEA.near.it.state==="dark"
-        ? "🔒 Bến "+SEA.near.it.name+" còn tối"
-        : "⚓ Đã tới bến "+SEA.near.it.name;
-      $("seaDockBtn").textContent = SEA.near.it.state==="dark" ? "Chưa mở đường" : "⚓ Tấp vào bến";
+      $("seaDockTxt").textContent="⚓ Đã tới bến "+SEA.near.it.name;
+      $("seaDockBtn").textContent="⚓ Tấp vào bến";
     } else dock.style.display="none";
     SEA.hudT+=dt;
-    if(SEA.hudT>0.15){ SEA.hudT=0; SEA.target=seaPickTarget(); seaUpdateHud(); }
+    if(SEA.hudT>0.15){ SEA.hudT=0; seaUpdateHud(); }
     seaRender();
     SEA.raf=requestAnimationFrame(frame);
   })(SEA.last);
@@ -12894,7 +13010,19 @@ document.addEventListener("keyup", function(e){
   joy.addEventListener("pointercancel", endJ);
   joy.addEventListener("contextmenu", function(e){ e.preventDefault(); });
 })();
+/* Bấm vào bản đồ nhỏ cũng chọn được điểm đến */
+(function(){
+  var cv=$("seaMini"); if(!cv) return;
+  cv.addEventListener("click", function(e){
+    var r=cv.getBoundingClientRect(); if(!r.width || !r.height) return;
+    var wx=(e.clientX-r.left)/r.width*SEA_W, wy=(e.clientY-r.top)/r.height*SEA_H;
+    var best=null, bd=1e12;
+    SEA.ports.forEach(function(p){ var d=Math.hypot(p.x-wx, p.y-wy); if(d<bd){ bd=d; best=p; } });
+    if(best && bd<300) seaSetDest(best, true);
+  });
+})();
 $("seaDockBtn").addEventListener("click", function(){ seaDock(); });
+$("seaNextBtn").addEventListener("click", function(){ sndClick(); seaSetDest(seaPickTarget(), true); });
 $("seaMapBtn").addEventListener("click", function(){ sndClick(); stopSeaLoop(); openWorldMap(); });
 $("seaHomeBtn").addEventListener("click", function(){ sndClick(); stopSeaLoop(); backHome(); });
 $("seaBtn").addEventListener("click", function(){ sndClick(); openSea(); });
