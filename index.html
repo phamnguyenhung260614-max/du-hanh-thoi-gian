@@ -977,6 +977,23 @@
   .save-box .btn.ghost{font-size:13.5px; padding:9px 15px; white-space:nowrap}
   .save-box .btn.ghost.armed{background:#5b2333; border-color:#ff6b6b; color:#ffb3b3}
   @media (max-width:560px){ .save-box .save-txt{text-align:center} }
+  /* ---------- Màn Sao lưu tiến trình (mã sao lưu trong menu ☰) ---------- */
+  .bk-card{max-width:680px; margin:14px auto 0; background:linear-gradient(180deg,#1a2350,#131a3c); border:1px solid var(--line); border-radius:var(--radius); padding:16px; box-shadow:0 10px 26px rgba(0,0,0,.35)}
+  .bk-card h3{margin:0 0 6px; font-size:19px}
+  .bk-card p{color:var(--muted); line-height:1.6; margin:0 0 10px; font-size:14.5px}
+  .bk-card p b{color:var(--ink)}
+  .bk-code{width:100%; background:#0d1330; border:1.5px solid var(--line); border-radius:12px; padding:12px; font-size:13px; line-height:1.55; color:var(--gold2); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; word-break:break-all; resize:vertical; outline:none}
+  .bk-code:focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(45,212,191,.25)}
+  .bk-row{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+  .bk-msg{display:none; margin-top:12px; border-radius:12px; padding:11px 14px; font-size:14.5px; font-weight:700; line-height:1.55}
+  .bk-msg.ok{display:block; background:rgba(74,222,128,.12); border:1px solid rgba(74,222,128,.6); color:#b7f4c9}
+  .bk-msg.err{display:block; background:rgba(255,107,107,.12); border:1px solid rgba(255,107,107,.6); color:#ffb3b3}
+  .bk-confirm{display:none; margin-top:12px; background:rgba(245,185,66,.1); border:1.5px solid var(--gold); border-radius:14px; padding:14px}
+  .bk-confirm.on{display:block}
+  .bk-confirm p{color:var(--ink); margin:0}
+  .bk-summary{color:var(--muted); font-size:14.5px; line-height:1.65}
+  .bk-summary b{color:var(--gold2)}
+  @media (max-width:560px){ .bk-row .btn{flex:1 1 100%} }
   #gHeroSvg.react-good{animation:cheerJump .55s ease-in-out 2}
   #gHeroSvg.react-bad{animation:shake .45s ease}
   @media (prefers-reduced-motion: reduce){ #gHeroSvg.react-good,#gHeroSvg.react-bad{animation:none} }
@@ -1515,6 +1532,7 @@
       <div class="auth-err" id="authErr" style="display:none"></div>
       <button class="btn auth-go" id="authGoBtn" type="button">Đăng nhập ▸</button>
       <button class="btn ghost auth-guest" id="authGuestBtn" type="button">Chơi ngay không cần đăng nhập</button>
+      <button class="btn ghost auth-guest" id="backupLoginBtn" type="button" title="Đổi điện thoại hoặc lỡ xóa dữ liệu trang web? Dán mã sao lưu vào để khôi phục toàn bộ tiến trình và hồ sơ của bạn">💾 Khôi phục tiến trình từ mã sao lưu</button>
       <p class="auth-note">Hồ sơ được lưu ngay trên máy này cùng với tiến độ game — lần sau mở lại, game tự nhận ra bạn.</p>
     </div>
   </section>
@@ -1605,6 +1623,7 @@
         <button class="hub-btn" id="styleBtn" type="button" title="Đổi trang phục, kiểu tóc và phụ kiện cho Bạn — áp dụng ở mọi màn có nhân vật và được lưu trên máy">Phong cách nhân vật</button>
         <button class="hub-btn gold" id="wmapBtn" type="button" title="Bản đồ khám phá kiểu ảnh mẫu: cả 51 thế giới mở và 5 thời kỳ trên một bản đồ thế giới — vùng đã khám phá sáng lên, vùng chưa tới còn tối">🗺️ Bản đồ khám phá thế giới</button>
         <button class="hub-btn gold" id="lbBtn" type="button" title="Lưu điểm cao nhất trên máy này và so sao, so điểm, so số Boss đã hạ với bạn bè chơi cùng trên một máy">🏆 Bảng xếp hạng bạn bè</button>
+        <button class="hub-btn gold" id="backupBtn" type="button" style="grid-column:1/-1" title="Tạo mã sao lưu chứa toàn bộ tiến trình (sao, Mảnh Thời Gian, nhật ký, nhiệm vụ ngày, điểm, huy hiệu, thẻ nhân vật và hồ sơ đăng nhập) để copy giữ hộ — dán mã vào là khôi phục y nguyên, kể cả trên máy khác">💾 Sao lưu tiến trình</button>
       </div>
     </div>
     <details class="more-info">
@@ -1766,6 +1785,7 @@
         <button class="hub-btn gold" id="mapChallengeBtn" type="button" title="Thử thách Vòng Xoáy Thời Gian: 10 câu tổng hợp LSĐL 6–9, tranh sao &amp; kỷ lục">Thử thách 10 câu</button>
         <button class="hub-btn gold" id="mapGuideBtn" type="button" title="Ôn lại cách chơi qua 5 bước thực hành">Hướng dẫn chơi</button>
         <button class="hub-btn" id="mapStyleBtn" type="button" title="Đổi trang phục, kiểu tóc và phụ kiện cho Bạn ngay giữa hành trình">Phong cách nhân vật</button>
+        <button class="hub-btn gold" id="backupBtn2" type="button" style="grid-column:1/-1" title="Tạo mã sao lưu chứa toàn bộ tiến trình (sao, Mảnh Thời Gian, nhật ký, nhiệm vụ ngày, điểm, huy hiệu, thẻ nhân vật và hồ sơ đăng nhập) để copy giữ hộ — dán mã vào là khôi phục y nguyên, kể cả trên máy khác">💾 Sao lưu tiến trình</button>
       </div>
     </div>
   </section>
@@ -2374,6 +2394,45 @@
     <div class="dialog-nav">
       <button class="btn ghost" id="badgesHomeBtn" type="button">Về màn hình chính</button>
       <button class="btn ghost" id="badgesHubBtn" type="button">Vào sảnh thế giới mở — chinh phục tiếp</button>
+    </div>
+  </section>
+
+  <!-- ============ SAO LƯU TIẾN TRÌNH (MÃ SAO LƯU) ============ -->
+  <section class="screen" id="screen-backup">
+    <h2 class="map-title">💾 Sao lưu tiến trình</h2>
+    <p class="map-sub">Mã sao lưu gói trọn <b style="color:var(--ink)">toàn bộ tiến trình</b> của bạn: sao, Mảnh Thời Gian, nhật ký lịch sử, nhiệm vụ ngày, điểm, huy hiệu, thẻ nhân vật và cả hồ sơ đăng nhập trên máy. Copy mã gửi giữ hộ hoặc lưu vào ghi chú — đổi điện thoại hay lỡ xóa dữ liệu trang web, chỉ cần dán mã vào đây là <b style="color:var(--gold2)">khôi phục y nguyên, kể cả trên máy khác</b>.</p>
+    <div class="bk-card">
+      <h3>📤 Mã sao lưu của bạn</h3>
+      <p class="bk-summary" id="bkSummary"></p>
+      <label class="auth-label" for="bkOut">Mã sao lưu (copy toàn bộ ô này)</label>
+      <textarea class="bk-code" id="bkOut" rows="5" readonly spellcheck="false" aria-label="Mã sao lưu tiến trình hiện tại"></textarea>
+      <div class="bk-row">
+        <button class="btn teal" id="bkCopyBtn" type="button">📋 Copy mã sao lưu</button>
+        <button class="btn ghost" id="bkMakeBtn" type="button">Tạo lại mã mới</button>
+      </div>
+      <div class="bk-msg" id="bkCopyMsg" role="status"></div>
+      <p style="margin-top:12px">⚠️ Mã này chứa cả hồ sơ đăng nhập của bạn — chỉ gửi cho người bạn thật tin tưởng để giữ hộ, đừng đăng công khai nhé.</p>
+    </div>
+    <div class="bk-card">
+      <h3>📥 Khôi phục từ mã sao lưu</h3>
+      <p>Dán mã sao lưu vào ô dưới rồi bấm <b>Khôi phục tiến trình</b>. Game sẽ cho bạn xem trước mã đó chứa tiến trình nào và <b>hỏi xác nhận</b> trước khi thay thế tiến trình hiện tại. Mã sai hoặc hỏng sẽ bị báo lỗi và không làm mất tiến trình của bạn.</p>
+      <label class="auth-label" for="bkIn">Dán mã sao lưu vào đây</label>
+      <textarea class="bk-code" id="bkIn" rows="5" spellcheck="false" placeholder="DHTG-SAO-LUU-v1.…" aria-label="Dán mã sao lưu để khôi phục"></textarea>
+      <div class="bk-row">
+        <button class="btn" id="bkRestoreBtn" type="button">Khôi phục tiến trình</button>
+      </div>
+      <div class="bk-confirm" id="bkConfirm">
+        <p id="bkConfirmTxt"></p>
+        <div class="bk-row">
+          <button class="btn" id="bkConfirmYes" type="button">Đúng rồi, khôi phục và thay thế</button>
+          <button class="btn ghost" id="bkConfirmNo" type="button">Hủy, giữ tiến trình hiện tại</button>
+        </div>
+      </div>
+      <div class="bk-msg" id="bkMsg" role="status"></div>
+    </div>
+    <div class="dialog-nav">
+      <button class="btn ghost" id="bkBackBtn" type="button">← Quay lại</button>
+      <button class="btn teal" id="bkEnterBtn" type="button" style="display:none">Vào game ▸</button>
     </div>
   </section>
 
@@ -3244,14 +3303,11 @@ function refreshSaveUI(){
   if(sb) sb.textContent = hasProgress() ? "Tiếp tục hành trình ▸" : "Bắt đầu cuộc phiêu lưu";
   if(typeof refreshPlayerUI==="function") refreshPlayerUI();
 }
-function loadProgress(){
-  var raw=null;
-  try{ raw=localStorage.getItem(SAVE_KEY); }catch(e){ SAVE_OK=false; }
-  SAVE_READY=true;
-  if(!raw){ HAS_SAVE=false; refreshSaveUI(); return; }
-  var d=null;
-  try{ d=JSON.parse(raw); }catch(e){ d=null; }
-  if(!d || typeof d!=="object" || d.v!==1){ HAS_SAVE=false; refreshSaveUI(); return; }
+/* Nạp một bản lưu (đã đọc từ máy hoặc từ mã sao lưu) vào trạng thái game:
+   mọi trường đều qua các hàm clean* làm sạch như khi mở game. Trả false nếu
+   bản lưu không đúng định dạng — khi đó không đụng gì tới tiến trình hiện tại. */
+function applySaveData(d){
+  if(!d || typeof d!=="object" || d.v!==1) return false;
   HAS_SAVE=true;
   var sc=parseInt(d.score,10); S.score=(sc>=0)?sc:0;
   S.stars=cleanStarsMap(d.stars);
@@ -3284,6 +3340,16 @@ function loadProgress(){
   if(typeof d.hstyle==="string" && typeof heroStyleById==="function" && heroStyleById(d.hstyle)) HSTYLE=d.hstyle;
   updateHUD();
   refreshSaveUI();
+  return true;
+}
+function loadProgress(){
+  var raw=null;
+  try{ raw=localStorage.getItem(SAVE_KEY); }catch(e){ SAVE_OK=false; }
+  SAVE_READY=true;
+  if(!raw){ HAS_SAVE=false; refreshSaveUI(); return; }
+  var d=null;
+  try{ d=JSON.parse(raw); }catch(e){ d=null; }
+  if(!applySaveData(d)){ HAS_SAVE=false; refreshSaveUI(); return; }
   if(hasProgress()) toast("Đã khôi phục tiến độ đã lưu trên máy — chào mừng trở lại, Bạn!", 3200);
 }
 
@@ -14011,6 +14077,191 @@ $("vTouchPad").querySelectorAll("button").forEach(function(b){
   b.addEventListener("pointerleave", off);
   b.addEventListener("pointercancel", off);
 });
+
+/* ================= SAO LƯU TIẾN TRÌNH BẰNG MÃ (menu ☰ → 💾 Sao lưu) =================
+   Mã sao lưu = toàn bộ saveSnapshot() (sao, mảnh, nhật ký, nhiệm vụ ngày, điểm,
+   huy hiệu, thẻ nhân vật, hồ sơ đăng nhập và mọi dữ liệu đang lưu trên máy)
+   gói base64url kèm mã kiểm tra (checksum) ở cuối. Khôi phục: kiểm tra tiền tố,
+   checksum và định dạng TRƯỚC; mã sai/hỏng thì báo lỗi rõ ràng và không đụng gì
+   tới tiến trình hiện tại. Mã hợp lệ cũng phải qua bước hỏi xác nhận (tiến trình
+   hiện tại sẽ bị thay thế) rồi mới nạp bằng applySaveData() — cùng đường làm sạch
+   dữ liệu như khi mở game — và lưu lại trên máy này. Không cần tài khoản online. */
+var BK_PREFIX="DHTG-SAO-LUU-v1.";
+var BK_RETURN="screen-start"; /* màn hình quay lại khi bấm ← Quay lại */
+var BK_PENDING=null;          /* {createdAt, save} đã kiểm tra hợp lệ, chờ người chơi xác nhận */
+
+function bkChecksum(s){
+  var h=2166136261; /* FNV-1a 32-bit */
+  for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+  return ("0000000"+(h>>>0).toString(16)).slice(-8);
+}
+function bkB64UrlEncode(str){
+  return btoa(unescape(encodeURIComponent(str))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function bkB64UrlDecode(s){
+  var b64=s.replace(/-/g,"+").replace(/_/g,"/");
+  while(b64.length%4) b64+="=";
+  return decodeURIComponent(escape(atob(b64)));
+}
+function bkMakeCode(){
+  saveProgress(); /* chốt số liệu mới nhất (kể cả bảng xếp hạng) trước khi gói mã */
+  var payload=JSON.stringify({
+    app:"du-hanh-thoi-gian", kind:"sao-luu-tien-trinh", v:1,
+    createdAt:new Date().toISOString(), save:saveSnapshot()
+  });
+  var body=bkB64UrlEncode(payload);
+  return BK_PREFIX+body+"."+bkChecksum(body);
+}
+function bkParseCode(text){
+  var raw=String(text||"");
+  var at=raw.indexOf(BK_PREFIX);
+  if(at<0) return {error:"Mã này không phải mã sao lưu của Du Hành Thời Gian (mã đúng bắt đầu bằng “"+BK_PREFIX+"”). Bạn kiểm tra lại xem đã copy đúng mã chưa nhé — tiến trình hiện tại vẫn nguyên vẹn."};
+  /* Cho phép mã bị dính chữ/dấu câu xung quanh khi dán từ tin nhắn: lấy từ tiền tố,
+     bỏ mọi khoảng trắng/xuống dòng và dấu câu thừa ở cuối. */
+  var code=raw.slice(at).replace(/\s+/g,"").replace(/[.,;:)\]}>"'“”‘’]+$/,"");
+  var rest=code.slice(BK_PREFIX.length);
+  var dot=rest.lastIndexOf(".");
+  if(dot<=0) return {error:"Mã sao lưu bị thiếu phần cuối nên không đọc được. Hãy copy lại toàn bộ mã rồi dán lại nhé — tiến trình hiện tại vẫn nguyên vẹn."};
+  var body=rest.slice(0,dot), sum=rest.slice(dot+1).toLowerCase();
+  if(!/^[A-Za-z0-9\-_]+$/.test(body) || bkChecksum(body)!==sum)
+    return {error:"Mã sao lưu bị sai hoặc thiếu ký tự (có thể do copy chưa hết mã). Hãy copy lại toàn bộ mã rồi thử lại nhé — tiến trình hiện tại vẫn nguyên vẹn."};
+  var data=null;
+  try{ data=JSON.parse(bkB64UrlDecode(body)); }catch(e){ data=null; }
+  if(!data || data.app!=="du-hanh-thoi-gian" || data.kind!=="sao-luu-tien-trinh" || data.v!==1 ||
+     !data.save || typeof data.save!=="object" || data.save.v!==1)
+    return {error:"Mã này không chứa tiến trình Du Hành Thời Gian hợp lệ nên game không khôi phục. Tiến trình hiện tại vẫn nguyên vẹn."};
+  return {createdAt:data.createdAt||"", save:data.save};
+}
+function bkSummaryText(save, createdAt){
+  var score=parseInt(save.score,10)||0, stars=0, shards=0, worlds=0, badges=0, cards=0, k;
+  if(save.stars) for(k in save.stars) stars+=parseInt(save.stars[k],10)||0;
+  if(save.done) for(k in save.done) if(save.done[k]) shards++;
+  if(save.gw) for(k in save.gw) if(save.gw[k]){ worlds++; score+=parseInt(save.gw[k].score,10)||0; stars+=parseInt(save.gw[k].stars,10)||0; }
+  var ex=save.ex||{};
+  stars+=parseInt(ex.bonusStars,10)||0;
+  if(ex.badges) for(k in ex.badges) if(ex.badges[k]) badges++;
+  if(ex.cards) for(k in ex.cards) if(ex.cards[k]) cards++;
+  var diarySeen=(ex.diary && parseInt(ex.diary.seen,10))||0;
+  var who=(save.profile && save.profile.name) ? "hồ sơ “"+save.profile.name+"”" : "chơi khách (chưa có hồ sơ)";
+  var when="";
+  if(createdAt){
+    var d=new Date(createdAt);
+    if(!isNaN(d.getTime())) when=" · mã tạo lúc "+d.toLocaleString("vi-VN");
+  }
+  return who+" · "+score+" điểm · "+stars+" sao · "+shards+"/5 Mảnh Thời Gian · "+
+    worlds+" thế giới mở đã qua · nhật ký "+diarySeen+"/20 trang · "+badges+" huy hiệu · "+cards+" thẻ nhân vật"+when;
+}
+function bkMsg(id, text, ok){
+  var el=$(id); if(!el) return;
+  el.textContent=text||"";
+  el.className="bk-msg"+(text ? (ok ? " ok" : " err") : "");
+}
+function bkRefreshCode(){
+  $("bkOut").value=bkMakeCode();
+  $("bkSummary").innerHTML="Tiến trình hiện tại: <b></b> — mã dưới đây chứa toàn bộ tiến trình này, copy gửi giữ hộ hoặc lưu vào ghi chú nhé.";
+  $("bkSummary").querySelector("b").textContent=bkSummaryText(saveSnapshot(),"");
+}
+function openBackup(from){
+  BK_RETURN=from||"screen-start";
+  BK_PENDING=null;
+  bkMsg("bkMsg",""); bkMsg("bkCopyMsg","");
+  $("bkConfirm").classList.remove("on");
+  $("bkEnterBtn").style.display="none";
+  bkRefreshCode(); /* bấm vào là game tạo mã ngay, hiện sẵn trong ô để copy */
+  show("screen-backup");
+}
+function bkCopy(){
+  var ta=$("bkOut");
+  ta.focus(); ta.select();
+  try{ ta.setSelectionRange(0, ta.value.length); }catch(e){}
+  function done(){ bkMsg("bkCopyMsg","Đã copy mã sao lưu ✓ Giờ bạn dán mã vào ghi chú hoặc gửi cho người giữ hộ là xong.", true); sndGood(); }
+  function fail(){ bkMsg("bkCopyMsg","Trình duyệt chưa cho copy tự động — mã đã được bôi chọn sẵn, bạn nhấn giữ vào ô mã (hoặc bấm Ctrl+C) để copy toàn bộ mã nhé.", false); }
+  function legacy(){ try{ if(document.execCommand("copy")) done(); else fail(); }catch(e){ fail(); } }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(done, legacy);
+  } else legacy();
+}
+function bkAskRestore(){
+  bkMsg("bkMsg","");
+  $("bkConfirm").classList.remove("on");
+  BK_PENDING=null;
+  var parsed=bkParseCode($("bkIn").value);
+  if(parsed.error){ bkMsg("bkMsg", parsed.error, false); sndBad(); return; }
+  BK_PENDING=parsed;
+  $("bkConfirmTxt").innerHTML="Mã này chứa tiến trình: <b id=\"bkConfirmNew\"></b>.<br>"+
+    "Khôi phục sẽ <b>thay thế toàn bộ tiến trình hiện tại trên máy này</b> (<span id=\"bkConfirmOld\"></span>) "+
+    "bằng tiến trình trong mã. Bạn chắc chắn chứ?";
+  $("bkConfirmNew").textContent=bkSummaryText(parsed.save, parsed.createdAt);
+  $("bkConfirmOld").textContent=bkSummaryText(saveSnapshot(),"");
+  $("bkConfirm").classList.add("on");
+  try{ $("bkConfirm").scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
+}
+function bkDoRestore(){
+  if(!BK_PENDING) return;
+  var save=BK_PENDING.save;
+  BK_PENDING=null;
+  $("bkConfirm").classList.remove("on");
+  /* Chỉ đặt lại trạng thái chơi dở (không nằm trong bản lưu); tiến trình thật
+     được applySaveData nạp đè toàn bộ và lưu lại trên máy này. */
+  clearInterval(S.timer);
+  S.era=0; S.q=0; S.hearts=3; S.eraCorrect=0; S.eraScore=0; S.eraButterfly=0; S.answered=false;
+  if(!applySaveData(save)){
+    bkMsg("bkMsg","Mã sao lưu không hợp lệ nên game không khôi phục. Tiến trình hiện tại vẫn nguyên vẹn.", false);
+    sndBad(); return;
+  }
+  applyHeroStyle();
+  refreshPlayerUI();
+  if(PROFILE) $("authName").value=PROFILE.name;
+  if(typeof renderHomeLB==="function") renderHomeLB();
+  if(typeof renderPetCard==="function") renderPetCard();
+  if(typeof renderDailyCard==="function") renderDailyCard();
+  if(typeof refreshDiaryBtn==="function") refreshDiaryBtn();
+  saveProgress();
+  $("bkIn").value="";
+  bkRefreshCode();
+  $("bkEnterBtn").style.display="";
+  bkMsg("bkMsg","Khôi phục thành công ✓ Toàn bộ tiến trình trong mã đã trở lại"+
+    (PROFILE ? " cùng hồ sơ “"+PROFILE.name+"”" : "")+". Bấm “Vào game” để chơi tiếp nhé!"+
+    (SAVE_OK ? "" : " (Lưu ý: trình duyệt này đang chặn lưu dữ liệu nên tiến trình chỉ còn trong lúc đang mở game.)"), true);
+  sndGood();
+}
+function bkBack(){
+  sndClick();
+  if(BK_RETURN==="screen-login"){
+    setAuthMode(PROFILE ? "login" : "register");
+    if(PROFILE) $("authName").value=PROFILE.name;
+    show("screen-login");
+  } else if(BK_RETURN==="screen-map"){
+    renderMap();
+  } else {
+    show("screen-start");
+    if(typeof renderHomeLB==="function") renderHomeLB();
+    if(typeof renderPetCard==="function") renderPetCard();
+    if(typeof renderDailyCard==="function") renderDailyCard();
+    if(typeof refreshDiaryBtn==="function") refreshDiaryBtn();
+  }
+}
+$("backupBtn").addEventListener("click", function(){ sndClick(); openBackup("screen-start"); });
+$("backupBtn2").addEventListener("click", function(){ sndClick(); openBackup("screen-map"); });
+$("backupLoginBtn").addEventListener("click", function(){ sndClick(); openBackup("screen-login"); });
+$("bkCopyBtn").addEventListener("click", function(){ sndClick(); bkCopy(); });
+$("bkMakeBtn").addEventListener("click", function(){
+  sndClick(); bkRefreshCode();
+  bkMsg("bkCopyMsg","Đã tạo mã mới theo đúng tiến trình hiện tại ✓", true);
+});
+$("bkRestoreBtn").addEventListener("click", function(){ sndClick(); bkAskRestore(); });
+$("bkConfirmYes").addEventListener("click", function(){ sndClick(); bkDoRestore(); });
+$("bkConfirmNo").addEventListener("click", function(){
+  sndClick(); BK_PENDING=null;
+  $("bkConfirm").classList.remove("on");
+  bkMsg("bkMsg","Đã hủy — tiến trình hiện tại được giữ nguyên.", true);
+});
+$("bkIn").addEventListener("input", function(){
+  /* Sửa mã sau khi đã hiện hộp xác nhận thì hủy xác nhận cũ, tránh khôi phục nhầm mã khác */
+  if(BK_PENDING){ BK_PENDING=null; $("bkConfirm").classList.remove("on"); }
+});
+$("bkBackBtn").addEventListener("click", bkBack);
+$("bkEnterBtn").addEventListener("click", function(){ sndClick(); enterGame(); });
 
 /* ================= KHỞI ĐỘNG: khôi phục tiến độ đã lưu & nút xóa tiến độ ================= */
 $("wipeSaveBtn").addEventListener("click", function(){
